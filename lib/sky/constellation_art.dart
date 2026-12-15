@@ -7,6 +7,9 @@ import 'package:flutter/foundation.dart' show FlutterError;
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+/// 별자리 그림을 하늘에 겹쳐 그릴지. 그림 문제는 앱을 완성한 뒤 다시 정하기로 해서 끈다(도구와 자산은 남겨 둔다).
+const bool showConstellationArt = false;
+
 /// 별자리 그림 한 장. 별 위치 기준점(anchors)을 화면의 그 별들에 맞춰 놓는다.
 class ConstellationArt {
   ConstellationArt({required this.id, required this.picture, required this.anchors});

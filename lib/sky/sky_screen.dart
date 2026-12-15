@@ -168,6 +168,12 @@ class _SkyViewState extends State<SkyView> with TickerProviderStateMixin {
 
   @override
   void initState() {
+    if (showConstellationArt) _loadArt();
+    super.initState();
+    _initView();
+  }
+
+  void _loadArt() {
     _art = ArtLibrary.loaded;
     if (_art != null) _artFade.forward(from: 0);
     ArtLibrary.load().then((lib) {
@@ -176,7 +182,9 @@ class _SkyViewState extends State<SkyView> with TickerProviderStateMixin {
       setState(() => _art = lib);
       _artFade.forward(from: 0);
     }, onError: (Object _) {});
-    super.initState();
+  }
+
+  void _initView() {
     if (widget.focus != null) {
       final v = _viewFor(widget.focus!);
       _azimuth = v.azimuth;

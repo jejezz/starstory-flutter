@@ -64,10 +64,7 @@ Horizontal toHorizontal({
   final sinAlt = math.sin(d) * math.sin(phi) + math.cos(d) * math.cos(phi) * math.cos(ha);
   final y = -math.cos(d) * math.sin(ha);
   final x = math.sin(d) * math.cos(phi) - math.cos(d) * math.sin(phi) * math.cos(ha);
-  return (
-    azimuth: math.atan2(y, x) * radToDeg % 360.0,
-    altitude: math.asin(sinAlt.clamp(-1.0, 1.0)) * radToDeg,
-  );
+  return (azimuth: math.atan2(y, x) * radToDeg % 360.0, altitude: math.asin(sinAlt.clamp(-1.0, 1.0)) * radToDeg);
 }
 
 /// "월-일 시:분" (관측지 현지 시각)을 [year]년의 UTC 시각으로 바꾼다. 형식이 틀리면 null.

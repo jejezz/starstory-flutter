@@ -10,14 +10,7 @@ import 'package:flutter/services.dart';
 typedef SkyPoint = ({double ra, double dec});
 
 class Star {
-  const Star({
-    required this.hip,
-    required this.ra,
-    required this.dec,
-    required this.mag,
-    required this.bv,
-    this.name,
-  });
+  const Star({required this.hip, required this.ra, required this.dec, required this.mag, required this.bv, this.name});
 
   /// 히파르코스 카탈로그 번호.
   final int hip;

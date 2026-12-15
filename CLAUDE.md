@@ -54,4 +54,5 @@ https://github.com/jejezz/application-release-templates/tree/main/conventions
 - 앱은 기준 별(anchors)들이 화면에서 있는 곳에 맞춰 그림을 회전·확대·이동한다(`lib/sky/constellation_art.dart`, 닮음 변환 최소제곱). 렌더링은 `flutter_svg`.
 - 그림 규칙(flutter_svg 호환): `<g> <path> <ellipse> <circle> <rect> <polygon> <polyline> <defs> <use> 그라디언트`, fill/stroke/opacity/transform 만. style·filter·mask·clipPath·text·image·외부 참조 금지. 배경색으로 덮지 않고, 몸 전체를 `<g opacity>` 한 겹에 넣어 반투명으로 고르게 하며 테두리는 그 안에서 맨 아래 층으로 그린다.
 - 새 별자리 그림 만들기: `python3 tool/art/make_tasks.py <작업폴더> <id...>` 로 별 좌표(task.json)와 `render.py` 를 만들고, 그린 조각을 `render.py <폴더> 조각.svg out.png` 로 별 위에 얹어 보며 다듬는다. 이번 17개는 Opus 모델로 그렸다(모두 직접 그린 그림이라 외부 저작권 없음).
+- **지금은 그림을 끈다**(`showConstellationArt = false`, `constellation_art.dart`). 앱을 완성한 뒤 그림 문제를 다시 정한다. 후보: 하늘과 떼어 카드에 보여 주기, 선을 이어 가는 애니메이션, 생성 AI·외주 그림. 큰곰·사자·페가수스는 옛 도판(Urania's Mirror, 퍼블릭 도메인)을 `tool/art/plate.py` 로 변환해 시험했다.
 - 이야기에 나오는 별자리에 그림이 없으면 `test/constellation_art_test.dart` 가 실패한다.
