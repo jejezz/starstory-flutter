@@ -28,7 +28,7 @@ on:
 env:
   # Pin Flutter so re-running a tag rebuilds the same thing
   # (conventions/workflow.md §3). Bump it in a PR.
-  FLUTTER_VERSION: "3.47.1"
+  FLUTTER_VERSION: "3.47.8"
 
 jobs:
   # conventions/versioning.md: the tag must equal pubspec.yaml's version.
