@@ -4,6 +4,7 @@
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart' show DateFormat;
 
 import '../l10n/app_localizations.dart';
 import '../sky/sky_data.dart';
@@ -111,6 +112,13 @@ class _StoryReaderState extends State<_StoryReader> {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final cue = _scene.sky;
+    final timeText = cue.time ?? _story.skyTime;
+    final skyTime = parseSkyTime(timeText, year: widget.clock().year, observer: widget.observer);
+    final timeLabel = skyTime == null
+        ? null
+        : DateFormat.MMMd(Localizations.localeOf(context).toString())
+            .add_Hm()
+            .format(skyTime.add(Duration(minutes: (widget.observer.utcOffsetHours * 60).round())));
     return Column(
       children: [
         Expanded(
@@ -124,8 +132,20 @@ class _StoryReaderState extends State<_StoryReader> {
                 clock: widget.clock,
                 autoRefresh: widget.autoRefresh,
                 showBelowHorizon: true,
+                time: skyTime,
                 focus: SkyFocus(constellations: cue.constellations.toSet(), stars: cue.stars.toSet()),
               ),
+              if (timeLabel != null)
+                Positioned(
+                  left: 16,
+                  top: 10,
+                  child: IgnorePointer(
+                    child: Text(
+                      l10n.storySkyTime(timeLabel),
+                      style: const TextStyle(color: Colors.white60, fontSize: 12, shadows: [Shadow(color: Colors.black, blurRadius: 4)]),
+                    ),
+                  ),
+                ),
               if (cue.caption.isNotEmpty)
                 Positioned(
                   left: 16,

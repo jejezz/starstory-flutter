@@ -18,6 +18,8 @@ Markdown format (see content/stories/ko/*.md):
   - 별자리: Cas, Cet, ...      (IAU abbreviations the story is about)
   - 분량: 4                    (minutes)
   - 판: 1                      (rev)
+  - 하늘 때: 01-15 22:00       (month-day hh:mm, observer's local time: when the story's sky is drawn;
+                                a scene may override with 때=...)
   (any other "- ..." line is a free note and ignored)
   ---
   ## 1. Scene title
@@ -46,8 +48,17 @@ def fail(file: Path, msg: str):
     sys.exit(f"{file.relative_to(ROOT)}: {msg}")
 
 
+TIME = re.compile(r"^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01]) ([01]\d|2[0-3]):[0-5]\d$")
+
+
+def check_time(file: Path, value: str) -> str:
+    if not TIME.match(value):
+        fail(file, f"때는 '월-일 시:분' 형식이어야 합니다: {value}")
+    return value
+
+
 def parse_cue(file: Path, line: str, constellations: set, hips: set) -> dict:
-    cue = {"constellations": [], "stars": [], "caption": ""}
+    cue = {"constellations": [], "stars": [], "caption": "", "time": None}
     for part in line.split(":", 1)[1].split(";"):
         key, _, value = part.strip().partition("=")
         key, value = key.strip(), value.strip()
@@ -57,6 +68,8 @@ def parse_cue(file: Path, line: str, constellations: set, hips: set) -> dict:
             cue["stars"] = [int(v) for v in value.split(",") if v.strip()]
         elif key == "설명":
             cue["caption"] = value
+        elif key == "때":
+            cue["time"] = check_time(file, value)
         elif key:
             fail(file, f"알 수 없는 하늘 표기 항목: {key}")
     for c in cue["constellations"]:
@@ -103,6 +116,7 @@ def parse(file: Path, constellations: set, hips: set) -> dict:
             fail(file, f"없는 별자리 약호: {c}")
     story["minutes"] = int(meta.get("분량", "0")) or fail(file, "'- 분량:' 필요")
     story["rev"] = int(meta.get("판", "1"))
+    story["skyTime"] = check_time(file, meta["하늘 때"]) if "하늘 때" in meta else None
 
     sections, current = [], None
     for ln in body:

@@ -14,7 +14,8 @@
      "Cas"
     ],
     "stars": [],
-    "caption": "알파벳 더블유처럼 보이는 다섯 별"
+    "caption": "알파벳 더블유처럼 보이는 다섯 별",
+    "time": null
    }
   },
   {
@@ -28,7 +29,8 @@
      "Cet"
     ],
     "stars": [],
-    "caption": "바다 쪽 낮은 하늘의 괴물 고래"
+    "caption": "바다 쪽 낮은 하늘의 괴물 고래",
+    "time": null
    }
   },
   {
@@ -44,7 +46,8 @@
     "stars": [
      14576
     ],
-    "caption": "알골, 메두사의 눈"
+    "caption": "알골, 메두사의 눈",
+    "time": null
    }
   },
   {
@@ -58,7 +61,8 @@
      "And"
     ],
     "stars": [],
-    "caption": "사슬에 묶인 공주"
+    "caption": "사슬에 묶인 공주",
+    "time": null
    }
   },
   {
@@ -74,7 +78,8 @@
      "Peg"
     ],
     "stars": [],
-    "caption": "괴물과 영웅, 날아오르는 말"
+    "caption": "괴물과 영웅, 날아오르는 말",
+    "time": null
    }
   },
   {
@@ -95,7 +100,8 @@
     "stars": [
      14576
     ],
-    "caption": "별이 된 사람들, 깜빡이는 알골"
+    "caption": "별이 된 사람들, 깜빡이는 알골",
+    "time": null
    }
   }
  ],
@@ -132,5 +138,6 @@
   "Peg"
  ],
  "minutes": 4,
- "rev": 1
+ "rev": 1,
+ "skyTime": "11-15 22:00"
 }

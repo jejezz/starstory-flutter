@@ -149,4 +149,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storyLoadError => 'Couldn\'t load the story';
+
+  @override
+  String storySkyTime(String time) {
+    return 'Sky on $time';
+  }
 }

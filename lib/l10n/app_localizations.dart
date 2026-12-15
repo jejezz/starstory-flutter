@@ -361,6 +361,12 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'이야기를 불러오지 못했어요'**
   String get storyLoadError;
+
+  /// No description provided for @storySkyTime.
+  ///
+  /// In ko, this message translates to:
+  /// **'{time}의 하늘'**
+  String storySkyTime(String time);
 }
 
 class _AppLocalizationsDelegate

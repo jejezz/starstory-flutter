@@ -100,6 +100,7 @@ class SkyView extends StatefulWidget {
     required this.clock,
     this.autoRefresh = true,
     this.focus,
+    this.time,
     this.showBelowHorizon = false,
     this.stories = const {},
     this.onOpenStory,
@@ -109,6 +110,9 @@ class SkyView extends StatefulWidget {
   final Observer observer;
   final DateTime Function() clock;
   final bool autoRefresh;
+
+  /// 하늘을 그릴 시각(UTC). 주어지면 지금 시각 대신 이 시각을 쓴다 (이야기가 정한 때).
+  final DateTime? time;
 
   /// 이야기 장면이 비추는 곳. 주어지면 별자리 선택 대신 이 곳을 강조하고 시야가 그리로 움직인다.
   final SkyFocus? focus;
@@ -127,7 +131,7 @@ class SkyView extends StatefulWidget {
 class _SkyViewState extends State<SkyView> with SingleTickerProviderStateMixin {
   static const _minFov = 20.0, _maxFov = 120.0;
 
-  late DateTime _time = widget.clock();
+  late DateTime _time = widget.time ?? widget.clock();
   late final SkyScene _scene = SkyScene(data: widget.data, date: _time);
   Timer? _timer;
   late final AnimationController _move = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
@@ -155,7 +159,7 @@ class _SkyViewState extends State<SkyView> with SingleTickerProviderStateMixin {
       _fov = v.fov;
     }
     if (widget.autoRefresh) {
-      _timer = Timer.periodic(const Duration(seconds: 30), (_) => setState(() => _time = widget.clock()));
+      _timer = Timer.periodic(const Duration(seconds: 30), (_) => setState(() => _time = widget.time ?? widget.clock()));
     }
   }
 
@@ -175,8 +179,22 @@ class _SkyViewState extends State<SkyView> with SingleTickerProviderStateMixin {
   @override
   void didUpdateWidget(SkyView old) {
     super.didUpdateWidget(old);
+    final timeChanged = widget.time != null && widget.time != old.time;
+    if (timeChanged) {
+      _move.stop();
+      _time = widget.time!;
+    }
     final focus = widget.focus;
-    if (focus != null && focus != old.focus) _flyTo(_viewFor(focus));
+    if (focus == null || (focus == old.focus && !timeChanged)) return;
+    if (timeChanged) {
+      // 하늘의 날짜가 바뀌면 별이 한꺼번에 움직이므로, 시야도 날아가지 않고 바로 옮긴다.
+      final v = _viewFor(focus);
+      _azimuth = v.azimuth;
+      _altitude = v.altitude;
+      _fov = v.fov;
+    } else {
+      _flyTo(_viewFor(focus));
+    }
   }
 
   /// 지금 시야에서 [target] 으로 부드럽게 옮긴다. 방위는 가까운 쪽으로 돈다.

@@ -149,4 +149,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get storyLoadError => '이야기를 불러오지 못했어요';
+
+  @override
+  String storySkyTime(String time) {
+    return '$time의 하늘';
+  }
 }

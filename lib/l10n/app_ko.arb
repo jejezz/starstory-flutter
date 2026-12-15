@@ -80,5 +80,13 @@
         "type": "int"
       }
     }
+  },
+  "storySkyTime": "{time}의 하늘",
+  "@storySkyTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   }
 }

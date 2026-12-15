@@ -43,5 +43,6 @@
   "storyPrev": "Previous",
   "storyNext": "Next",
   "storySceneOf": "{current} / {total}",
-  "storyLoadError": "Couldn't load the story"
+  "storyLoadError": "Couldn't load the story",
+  "storySkyTime": "Sky on {time}"
 }

@@ -8,13 +8,16 @@ const double radToDeg = 180 / math.pi;
 
 /// 관측 지점. 위도는 북쪽이 +, 경도는 동쪽이 +.
 class Observer {
-  const Observer({required this.latitude, required this.longitude});
+  const Observer({required this.latitude, required this.longitude, this.utcOffsetHours = 0});
 
   final double latitude;
   final double longitude;
 
+  /// 현지 시각과 UTC의 차이(시간). 이야기가 정한 "현지 시각"을 UTC로 바꿀 때 쓴다.
+  final double utcOffsetHours;
+
   /// 위치 권한 없이 쓰는 기본값 (서울).
-  static const seoul = Observer(latitude: 37.5665, longitude: 126.9780);
+  static const seoul = Observer(latitude: 37.5665, longitude: 126.9780, utcOffsetHours: 9);
 }
 
 /// UTC 시각의 율리우스 일. J2000.0 = 2451545.0.
@@ -65,4 +68,13 @@ Horizontal toHorizontal({
     azimuth: math.atan2(y, x) * radToDeg % 360.0,
     altitude: math.asin(sinAlt.clamp(-1.0, 1.0)) * radToDeg,
   );
+}
+
+/// "월-일 시:분" (관측지 현지 시각)을 [year]년의 UTC 시각으로 바꾼다. 형식이 틀리면 null.
+DateTime? parseSkyTime(String? text, {required int year, required Observer observer}) {
+  if (text == null) return null;
+  final m = RegExp(r'^(\d\d)-(\d\d) (\d\d):(\d\d)$').firstMatch(text);
+  if (m == null) return null;
+  final local = DateTime.utc(year, int.parse(m[1]!), int.parse(m[2]!), int.parse(m[3]!), int.parse(m[4]!));
+  return local.subtract(Duration(minutes: (observer.utcOffsetHours * 60).round()));
 }

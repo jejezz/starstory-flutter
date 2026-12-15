@@ -2,6 +2,29 @@
  "v": 1,
  "stories": [
   {
+   "id": "bukdu-namdu",
+   "title": "열아홉을 아흔으로 — 북두칠성과 남두육성",
+   "culture": "korean",
+   "constellations": [
+    "UMa",
+    "Sgr"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "bukdu-namdu.json"
+  },
+  {
+   "id": "gemini-twins",
+   "title": "하늘에서 함께하는 형제 — 카스토르와 폴룩스",
+   "culture": "western",
+   "constellations": [
+    "Gem"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "gemini-twins.json"
+  },
+  {
    "id": "gyeonu-jiknyeo",
    "title": "일 년에 한 번, 까치다리 — 견우와 직녀",
    "culture": "korean",
@@ -13,6 +36,40 @@
    "minutes": 4,
    "rev": 1,
    "file": "gyeonu-jiknyeo.json"
+  },
+  {
+   "id": "leo-nemea",
+   "title": "맨손으로 맞선 사자 — 헤라클레스와 네메아의 사자",
+   "culture": "western",
+   "constellations": [
+    "Leo"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "leo-nemea.json"
+  },
+  {
+   "id": "orion-scorpius",
+   "title": "하늘에서 만날 수 없는 두 사람 — 오리온과 전갈",
+   "culture": "western",
+   "constellations": [
+    "Ori",
+    "Sco"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "orion-scorpius.json"
+  },
+  {
+   "id": "persephone-virgo",
+   "title": "이야기가 만든 계절 — 데메테르와 페르세포네",
+   "culture": "western",
+   "constellations": [
+    "Vir"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "persephone-virgo.json"
   },
   {
    "id": "perseus-andromeda",
@@ -29,6 +86,18 @@
    "minutes": 4,
    "rev": 1,
    "file": "perseus-andromeda.json"
+  },
+  {
+   "id": "ursa-major-minor",
+   "title": "하늘에서 쉬지 않는 곰 — 칼리스토와 아르카스",
+   "culture": "western",
+   "constellations": [
+    "UMa",
+    "UMi"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "ursa-major-minor.json"
   }
  ]
 }

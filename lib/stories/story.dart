@@ -5,7 +5,7 @@ enum StoryCulture { western, korean }
 
 /// 한 장면이 하늘 화면에 보여 줄 것.
 class SkyCue {
-  const SkyCue({required this.constellations, required this.stars, required this.caption});
+  const SkyCue({required this.constellations, required this.stars, required this.caption, this.time});
 
   /// 강조할 별자리(IAU 약호).
   final List<String> constellations;
@@ -16,10 +16,14 @@ class SkyCue {
   /// 하늘 화면 아래에 붙는 한 줄 설명. 없으면 빈 문자열.
   final String caption;
 
+  /// 이 장면의 하늘을 그릴 날짜와 시각 ("월-일 시:분", 관측지 현지 시각). 없으면 이야기 전체의 [Story.skyTime].
+  final String? time;
+
   factory SkyCue.fromJson(Map<String, dynamic> j) => SkyCue(
         constellations: (j['constellations'] as List<dynamic>).cast<String>(),
         stars: (j['stars'] as List<dynamic>).cast<num>().map((n) => n.toInt()).toList(),
         caption: j['caption'] as String? ?? '',
+        time: j['time'] as String?,
       );
 }
 
@@ -95,6 +99,7 @@ class Story {
     required this.rev,
     required this.scenes,
     required this.parents,
+    this.skyTime,
   });
 
   final String id;
@@ -103,6 +108,9 @@ class Story {
   final List<String> constellations;
   final int minutes;
   final int rev;
+
+  /// 이야기의 하늘을 그릴 기본 날짜·시각 ("월-일 시:분"). 별자리가 잘 보이는 때로 정한다. 없으면 지금 시각.
+  final String? skyTime;
   final List<StoryScene> scenes;
   final List<ParentNote> parents;
 
@@ -113,6 +121,7 @@ class Story {
         constellations: (j['constellations'] as List<dynamic>).cast<String>(),
         minutes: (j['minutes'] as num).toInt(),
         rev: (j['rev'] as num).toInt(),
+        skyTime: j['skyTime'] as String?,
         scenes: [for (final s in (j['scenes'] as List<dynamic>).cast<Map<String, dynamic>>()) StoryScene.fromJson(s)],
         parents: [for (final p in (j['parents'] as List<dynamic>).cast<Map<String, dynamic>>()) ParentNote.fromJson(p)],
       );

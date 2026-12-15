@@ -1,10 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:star_story/sky/sky_data.dart';
+import 'package:star_story/sky/sky_math.dart';
+import 'package:star_story/sky/sky_scene.dart';
 import 'package:star_story/stories/story.dart';
 import 'package:star_story/stories/story_repository.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  skyTimeTests();
 
   group('번들된 이야기', () {
     late SkyData sky;
@@ -16,7 +19,10 @@ void main() {
       index = await repo.index();
     });
 
-    test('목록에 시범 이야기 두 편이 있다', () {
+    test('목록에 이야기 여덟 편이 있고 서양 여섯 한국 둘로 나뉜다', () {
+      expect(index, hasLength(8));
+      expect(index.where((s) => s.culture == StoryCulture.western), hasLength(6));
+      expect(index.where((s) => s.culture == StoryCulture.korean).map((s) => s.id), unorderedEquals(['gyeonu-jiknyeo', 'bukdu-namdu']));
       expect(index.map((s) => s.id), containsAll(['perseus-andromeda', 'gyeonu-jiknyeo']));
       expect(index.firstWhere((s) => s.id == 'gyeonu-jiknyeo').culture, StoryCulture.korean);
       expect(index.firstWhere((s) => s.id == 'perseus-andromeda').culture, StoryCulture.western);
@@ -62,7 +68,10 @@ void main() {
       final map = StoryRepository.byConstellation(index);
       expect(map['Lyr']!.map((s) => s.id), ['gyeonu-jiknyeo']);
       expect(map['Per']!.map((s) => s.id), ['perseus-andromeda']);
-      expect(map['Ori'], isNull);
+      expect(map['Ori']!.map((s) => s.id), ['orion-scorpius']);
+      expect(map['Sgr']!.map((s) => s.id), ['bukdu-namdu']);
+      expect(map['UMa']!.map((s) => s.id), unorderedEquals(['ursa-major-minor', 'bukdu-namdu']));
+      expect(map['Tau'], isNull, reason: '이야기가 없는 별자리');
     });
   });
 
@@ -73,5 +82,39 @@ void main() {
       }),
       throwsFormatException,
     );
+  });
+}
+
+void skyTimeTests() {
+  group('이야기가 정한 하늘 때', () {
+    test('월-일 시:분을 서울 현지 시각으로 읽어 UTC 로 바꾼다', () {
+      final t = parseSkyTime('01-15 22:00', year: 2026, observer: Observer.seoul)!;
+      expect(t, DateTime.utc(2026, 1, 15, 13, 0));
+      expect(parseSkyTime('01-15 02:30', year: 2026, observer: Observer.seoul), DateTime.utc(2026, 1, 14, 17, 30));
+      expect(parseSkyTime(null, year: 2026, observer: Observer.seoul), isNull);
+      expect(parseSkyTime('엉터리', year: 2026, observer: Observer.seoul), isNull);
+    });
+
+    test('모든 이야기에 기본 하늘 때가 있고, 모든 장면의 별자리가 그 때 지평선 위에서 보인다', () async {
+      final sky = await SkyData.load();
+      final repo = StoryRepository();
+      final scene = SkyScene(data: sky, date: DateTime.utc(2026, 6, 1));
+      const o = Observer.seoul;
+      for (final meta in await repo.index()) {
+        final story = await repo.load(meta);
+        expect(story.skyTime, isNotNull, reason: '${meta.id}: 하늘 때가 필요하다');
+        for (var i = 0; i < story.scenes.length; i++) {
+          final cue = story.scenes[i].sky;
+          final time = parseSkyTime(cue.time ?? story.skyTime, year: 2026, observer: o);
+          expect(time, isNotNull, reason: '${meta.id} #${i + 1}');
+          final view = scene.focusView(
+            SkyFocus(constellations: cue.constellations.toSet(), stars: cue.stars.toSet()),
+            lstDegrees: localSiderealDegrees(time!, o.longitude),
+            latitude: o.latitude,
+          );
+          expect(view.altitude, greaterThan(5), reason: '${meta.id} #${i + 1} ${cue.constellations}: 시야 중심이 지평선 아래');
+        }
+      }
+    });
   });
 }
