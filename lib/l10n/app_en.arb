@@ -25,7 +25,17 @@
   "settingsPaletteHighContrast": "High contrast",
   "aboutTagline": "A night-sky storybook for kids and parents",
   "aboutDescription": "Find the constellations in tonight's sky and read the Greek, Roman and Korean tales behind them. No accounts, no ads: everything stays on your device.",
-  "homeEmptyTitle": "Tonight's sky stories are on their way",
+  "homeEmptyTitle": "Shall we look at tonight's sky?",
   "homeEmptyAction": "View the night sky",
-  "updateCheckMenuItem": "Check for Updates"
+  "updateCheckMenuItem": "Check for Updates",
+  "skyTitle": "Tonight's Sky",
+  "skyDirectionNorth": "N",
+  "skyDirectionEast": "E",
+  "skyDirectionSouth": "S",
+  "skyDirectionWest": "W",
+  "skyPlaceSeoul": "Seoul",
+  "skyObserverInfo": "{place} · {time}",
+  "skyHint": "Drag to look around, tap a constellation",
+  "skyStoryComingSoon": "This constellation's story is coming soon",
+  "skyLoadError": "Couldn't load the sky data"
 }

@@ -22,3 +22,10 @@ https://github.com/jejezz/application-release-templates/tree/main/conventions
   원본은 d3-celestial(BSD-3, 커밋 고정)의 XHIP/히파르코스 별 5,044개(6등급 이하), IAU 별 이름과 88개 별자리 선.
   Stellarium의 코드·데이터는 GPL이라 가져오지 않는다.
 - 로딩은 `lib/sky/sky_data.dart`(`SkyData.load()`). 좌표는 적경·적위(도), J2000.
+
+## 하늘 화면
+
+- `lib/sky/`: `sky_math.dart`(항성시·세차·방위고도) → `sky_scene.dart`(세차 보정한 단위벡터, 별자리 누르기 판정) →
+  `sky_transform.dart`(입체각 투영, 동쪽이 오른쪽) → `sky_painter.dart`(그리기) → `sky_screen.dart`(끌기·핀치·카드).
+- 관측 지점은 위치 권한 없이 `Observer.seoul` 고정이다. 도시 선택은 아직 없다 — 넣을 때도 기기 안에서만 저장한다.
+- 하늘은 테마와 상관없이 항상 어둡게 그린다(밤 시력 보호).

@@ -90,11 +90,43 @@ class AppLocalizationsEn extends AppLocalizations {
       'Find the constellations in tonight\'s sky and read the Greek, Roman and Korean tales behind them. No accounts, no ads: everything stays on your device.';
 
   @override
-  String get homeEmptyTitle => 'Tonight\'s sky stories are on their way';
+  String get homeEmptyTitle => 'Shall we look at tonight\'s sky?';
 
   @override
   String get homeEmptyAction => 'View the night sky';
 
   @override
   String get updateCheckMenuItem => 'Check for Updates';
+
+  @override
+  String get skyTitle => 'Tonight\'s Sky';
+
+  @override
+  String get skyDirectionNorth => 'N';
+
+  @override
+  String get skyDirectionEast => 'E';
+
+  @override
+  String get skyDirectionSouth => 'S';
+
+  @override
+  String get skyDirectionWest => 'W';
+
+  @override
+  String get skyPlaceSeoul => 'Seoul';
+
+  @override
+  String skyObserverInfo(String place, String time) {
+    return '$place · $time';
+  }
+
+  @override
+  String get skyHint => 'Drag to look around, tap a constellation';
+
+  @override
+  String get skyStoryComingSoon => 'This constellation\'s story is coming soon';
+
+  @override
+  String get skyLoadError => 'Couldn\'t load the sky data';
 }

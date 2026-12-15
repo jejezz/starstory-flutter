@@ -90,11 +90,43 @@ class AppLocalizationsKo extends AppLocalizations {
       '오늘 밤 하늘의 별자리를 찾아보고, 그리스·로마 신화와 우리나라 설화를 함께 읽어요. 계정도 광고도 없이 기기 안에서만 동작합니다.';
 
   @override
-  String get homeEmptyTitle => '오늘 밤 하늘의 이야기가 곧 찾아와요';
+  String get homeEmptyTitle => '오늘 밤 하늘을 열어 볼까요?';
 
   @override
   String get homeEmptyAction => '밤하늘 보기';
 
   @override
   String get updateCheckMenuItem => '업데이트 확인';
+
+  @override
+  String get skyTitle => '오늘 밤 하늘';
+
+  @override
+  String get skyDirectionNorth => '북';
+
+  @override
+  String get skyDirectionEast => '동';
+
+  @override
+  String get skyDirectionSouth => '남';
+
+  @override
+  String get skyDirectionWest => '서';
+
+  @override
+  String get skyPlaceSeoul => '서울';
+
+  @override
+  String skyObserverInfo(String place, String time) {
+    return '$place · $time';
+  }
+
+  @override
+  String get skyHint => '끌어서 하늘을 돌려 보고, 별자리를 눌러 보세요';
+
+  @override
+  String get skyStoryComingSoon => '이 별자리의 이야기는 곧 준비돼요';
+
+  @override
+  String get skyLoadError => '하늘 데이터를 불러오지 못했어요';
 }

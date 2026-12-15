@@ -20,6 +20,7 @@ import 'app_identity.dart';
 import 'l10n/app_localizations.dart';
 import 'settings/app_settings.dart';
 import 'settings/settings_dialog.dart';
+import 'sky/sky_screen.dart';
 import 'theme/app_theme.dart';
 import 'window/focus_tint.dart';
 import 'window/window_placement.dart';
@@ -214,8 +215,10 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: AppSpacing.lg),
             Text(l10n.homeEmptyTitle, style: theme.textTheme.titleMedium),
             const SizedBox(height: AppSpacing.lg),
-            // 기능이 생기면 주 행동을 연결한다. 그 전까지는 비활성.
-            FilledButton(onPressed: null, child: Text(l10n.homeEmptyAction)),
+            FilledButton(
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SkyScreen())),
+              child: Text(l10n.homeEmptyAction),
+            ),
           ],
         ),
       ),

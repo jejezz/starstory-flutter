@@ -251,7 +251,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeEmptyTitle.
   ///
   /// In ko, this message translates to:
-  /// **'오늘 밤 하늘의 이야기가 곧 찾아와요'**
+  /// **'오늘 밤 하늘을 열어 볼까요?'**
   String get homeEmptyTitle;
 
   /// No description provided for @homeEmptyAction.
@@ -265,6 +265,66 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'업데이트 확인'**
   String get updateCheckMenuItem;
+
+  /// No description provided for @skyTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'오늘 밤 하늘'**
+  String get skyTitle;
+
+  /// No description provided for @skyDirectionNorth.
+  ///
+  /// In ko, this message translates to:
+  /// **'북'**
+  String get skyDirectionNorth;
+
+  /// No description provided for @skyDirectionEast.
+  ///
+  /// In ko, this message translates to:
+  /// **'동'**
+  String get skyDirectionEast;
+
+  /// No description provided for @skyDirectionSouth.
+  ///
+  /// In ko, this message translates to:
+  /// **'남'**
+  String get skyDirectionSouth;
+
+  /// No description provided for @skyDirectionWest.
+  ///
+  /// In ko, this message translates to:
+  /// **'서'**
+  String get skyDirectionWest;
+
+  /// No description provided for @skyPlaceSeoul.
+  ///
+  /// In ko, this message translates to:
+  /// **'서울'**
+  String get skyPlaceSeoul;
+
+  /// No description provided for @skyObserverInfo.
+  ///
+  /// In ko, this message translates to:
+  /// **'{place} · {time}'**
+  String skyObserverInfo(String place, String time);
+
+  /// No description provided for @skyHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'끌어서 하늘을 돌려 보고, 별자리를 눌러 보세요'**
+  String get skyHint;
+
+  /// No description provided for @skyStoryComingSoon.
+  ///
+  /// In ko, this message translates to:
+  /// **'이 별자리의 이야기는 곧 준비돼요'**
+  String get skyStoryComingSoon;
+
+  /// No description provided for @skyLoadError.
+  ///
+  /// In ko, this message translates to:
+  /// **'하늘 데이터를 불러오지 못했어요'**
+  String get skyLoadError;
 }
 
 class _AppLocalizationsDelegate

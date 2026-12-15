@@ -42,7 +42,27 @@
   "settingsPaletteHighContrast": "고대비",
   "aboutTagline": "별자리와 옛이야기를 아이와 함께 읽는 밤하늘 이야기책",
   "aboutDescription": "오늘 밤 하늘의 별자리를 찾아보고, 그리스·로마 신화와 우리나라 설화를 함께 읽어요. 계정도 광고도 없이 기기 안에서만 동작합니다.",
-  "homeEmptyTitle": "오늘 밤 하늘의 이야기가 곧 찾아와요",
+  "homeEmptyTitle": "오늘 밤 하늘을 열어 볼까요?",
   "homeEmptyAction": "밤하늘 보기",
-  "updateCheckMenuItem": "업데이트 확인"
+  "updateCheckMenuItem": "업데이트 확인",
+  "skyTitle": "오늘 밤 하늘",
+  "skyDirectionNorth": "북",
+  "skyDirectionEast": "동",
+  "skyDirectionSouth": "남",
+  "skyDirectionWest": "서",
+  "skyPlaceSeoul": "서울",
+  "skyObserverInfo": "{place} · {time}",
+  "skyHint": "끌어서 하늘을 돌려 보고, 별자리를 눌러 보세요",
+  "skyStoryComingSoon": "이 별자리의 이야기는 곧 준비돼요",
+  "skyLoadError": "하늘 데이터를 불러오지 못했어요",
+  "@skyObserverInfo": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }
