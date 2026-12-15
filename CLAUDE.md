@@ -71,3 +71,7 @@ https://github.com/jejezz/application-release-templates/tree/main/conventions
 - `lib/sky/place.dart`: 나라 13곳(`Country`)과 도시 23곳(`Place`, 좌표 내장, 위치 권한·네트워크 없음). 메인 화면의 `PlacePicker`(`lib/sky/place_picker.dart`, 나라→도시 드롭다운)에서 고르고 `AppSettings.place`(키 `place_id`)에 저장한다. 설정 창에는 두지 않는다. 하늘 화면(`SkyScreen`)만 고른 도시를 쓴다.
 - 이야기 속 하늘은 언제나 서울 기준(`Observer.seoul`) — 이야기의 하늘 때와 별자리 가시성 시험이 서울 기준이다.
 - 일광절약시간이 있는 도시는 `utcOffsetHours` 가 null 이라 현지 시각을 적지 않고 날짜만 적는다(시간대 데이터베이스를 넣지 않았다).
+
+## 이야기 추가 방법
+- 이야기는 한국어(`content/stories/ko`)와 영어(`content/stories/en`) 쌍으로 쓴다. 하늘 가시성은 `PYTHONIOENCODING=utf-8 python tool/stories/sky_check.py alt "MM-DD HH:MM" <별자리...>` 로 먼저 본다(서울 기준, 15도 이상 권장). `star <이름>` 으로 별 번호, `ids` 로 별자리 약호를 찾는다.
+- 현재 21편(서양 16, 한국 5). 새 원고는 구전·신화 출처 확인이 끝나지 않았다(원고 끝 `초안 메모` 참고). 출시 전 검수 필요: 좀생이별 속담의 지역별 차이, 닻별·칠성 이본, 영어 원어민 검수.

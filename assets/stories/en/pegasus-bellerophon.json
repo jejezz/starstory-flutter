@@ -1,0 +1,133 @@
+{
+ "v": 1,
+ "lang": "en",
+ "id": "pegasus-bellerophon",
+ "title": "The White Horse That Flew Among the Stars — Pegasus and Bellerophon",
+ "scenes": [
+  {
+   "title": "The Horse Born from Medusa",
+   "text": [
+    "Long, long ago, in the land of Greece, there lived a white horse with wings. His name was Pegasus. It is told that he was born from the monster Medusa. When the hero Perseus defeated Medusa, a white horse spread his wings beside her and rose into the sky.",
+    "After that, Pegasus was caught by no one. He flew freely over mountains and fields."
+   ],
+   "sky": {
+    "constellations": [
+     "Peg"
+    ],
+    "stars": [],
+    "caption": "The great square in the autumn sky, the constellation Pegasus",
+    "time": null
+   }
+  },
+  {
+   "title": "The Hoof That Made a Spring",
+   "text": [
+    "One day Pegasus landed on Mount Helicon to rest his tired wings. He struck a rock once with his hoof, and clear spring water came bubbling up. The Muses, the goddesses who watch over poetry and music, are said to have loved that spring.",
+    "So people also called Pegasus the horse of beautiful songs and poems."
+   ],
+   "sky": {
+    "constellations": [
+     "Peg"
+    ],
+    "stars": [],
+    "caption": "The mountain where the winged horse landed",
+    "time": null
+   }
+  },
+  {
+   "title": "A Young Man Who Wanted a Horse",
+   "text": [
+    "In the city of Corinth there lived a brave young man named Bellerophon. He heard stories about the horse that could fly. He thought that, with such a horse, he could do great things.",
+    "But the winged horse would not let anyone come near. Bellerophon asked Athena, the goddess of wisdom, for help. When he woke from his sleep, a golden bridle lay beside him."
+   ],
+   "sky": {
+    "constellations": [
+     "Peg"
+    ],
+    "stars": [],
+    "caption": "A young man looking up at the horse running through the sky",
+    "time": null
+   }
+  },
+  {
+   "title": "The Golden Bridle",
+   "text": [
+    "Bellerophon quietly walked up to Pegasus, who was drinking at a spring. He gently held out the golden bridle that Athena had given him. The wild horse grew gentle. Pegasus lowered his head and let the young man climb onto his back.",
+    "From that day on, the two were of one heart. It is said that Pegasus knew where to go even when Bellerophon said nothing."
+   ],
+   "sky": {
+    "constellations": [
+     "Peg"
+    ],
+    "stars": [],
+    "caption": "Bellerophon with the golden bridle",
+    "time": null
+   }
+  },
+  {
+   "title": "The Fire-Breathing Chimera",
+   "text": [
+    "At that time, in a land called Lycia, there lived a monster called the Chimera. It had the head of a lion, the body of a goat, and the tail of a snake, and it breathed fire. The people were too afraid to go out into the fields.",
+    "Bellerophon rode Pegasus high into the sky. From high up, where the flames could not reach, he shot his arrows and drove the Chimera away. The people of Lycia could go out into their fields again."
+   ],
+   "sky": {
+    "constellations": [
+     "Peg",
+     "And"
+    ],
+    "stars": [],
+    "caption": "The horse soaring up, with Andromeda close by",
+    "time": null
+   }
+  },
+  {
+   "title": "The Winged Horse in the Sky",
+   "text": [
+    "After that, Pegasus was called to the home of Zeus, the king of the gods. Zeus gave the horse the work of carrying his thunderbolts, and later, it is said, placed him in the sky as a constellation. That is the constellation Pegasus.",
+    "On an autumn evening, look high in the sky for a great square of four stars. That is the horse's body. The stars that stretch out from the square are his neck and legs. The horse flies upside down, so only the front half of him shines in the sky. Nearby, the constellations Andromeda and Cygnus shine too."
+   ],
+   "sky": {
+    "constellations": [
+     "Peg",
+     "And",
+     "Cyg"
+    ],
+    "stars": [],
+    "caption": "The constellation Pegasus in the autumn evening sky",
+    "time": null
+   }
+  }
+ ],
+ "parents": [
+  {
+   "title": "Where this differs from the sources",
+   "body": [
+    "Some parts were shortened for children.",
+    "Bellerophon had left his home city after killing a man, and the fight with the Chimera was a hard task given to him in a king's plot. The story above leaves this out.",
+    "In the sources (Pindar's odes, Apollodorus's Library, Hyginus), Bellerophon later grew proud and tried to ride Pegasus up to the home of the gods. He fell from the horse and lived an unhappy life afterward, while Pegasus reached Olympus alone and became the horse of Zeus. Because this story is meant for bedtime, it does not tell Bellerophon's end, and it closes with Pegasus going to the sky.",
+    "That Pegasus was born from Medusa (Hesiod's Theogony) is told only as born from Medusa. The spring story (Hippocrene) is found in Ovid's Metamorphoses."
+   ]
+  },
+  {
+   "title": "Finding it in the sky",
+   "body": [
+    "On an autumn evening, look high in the southeast for a great square. It is sometimes called the Great Square of Pegasus. One corner star of the square is also the head star of Andromeda. From that star, a line of Andromeda's stars stretches to the east, and Cygnus can be seen high in the west."
+   ]
+  },
+  {
+   "title": "Real astronomy",
+   "body": [
+    "The Great Square of Pegasus is so large that it works as a signpost in the autumn sky. Near it, the Andromeda Galaxy (about 2.5 million light-years away) can be found as a faint smudge from a dark place. The first planet found around a Sun-like star, in 1995, was around the star 51 Pegasi."
+   ]
+  }
+ ],
+ "culture": "western",
+ "constellations": [
+  "Peg",
+  "And",
+  "Cyg"
+ ],
+ "minutes": 4,
+ "rev": 1,
+ "skyTime": "10-15 21:00"
+}

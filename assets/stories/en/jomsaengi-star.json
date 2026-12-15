@@ -1,0 +1,137 @@
+{
+ "v": 1,
+ "lang": "en",
+ "id": "jomsaengi-star",
+ "title": "The Little Stars Beside the Moon — Watching the Jomsaengi",
+ "scenes": [
+  {
+   "title": "Out to the Yard After Supper",
+   "text": [
+    "It was a late winter evening, and the wind was still cold. In a mountain village, a child stepped out into the yard, holding Grandmother's hand. It was the sixth day of the second lunar month.",
+    "Grandmother said that there was one evening each year when she always looked at the sky after supper. The child pulled a scarf closer and asked what kind of day it was. Grandmother said that it was the day for watching the moon and the Jomsaengi stars."
+   ],
+   "sky": {
+    "constellations": [
+     "Tau"
+    ],
+    "stars": [],
+    "caption": "The western sky on a late winter evening",
+    "time": null
+   }
+  },
+  {
+   "title": "Finding the Moon and the Stars",
+   "text": [
+    "A thin moon hung in the western sky. It was still a long way from being full. Grandmother told the child to look quietly at the space beside it.",
+    "A little way from the moon, a small handful of stars sat close together. They looked like tiny grains. Grandmother said that this cluster is called the Jomsaengi, the little stars."
+   ],
+   "sky": {
+    "constellations": [
+     "Tau"
+    ],
+    "stars": [],
+    "caption": "A thin crescent moon in the western sky",
+    "time": null
+   }
+  },
+  {
+   "title": "The Name Jomsaengi",
+   "text": [
+    "The child thought the name sounded funny. Grandmother laughed and explained that jomsaengi is a word for things that are tiny and fine and small. The little stars were packed so tightly together that the name had stuck.",
+    "She said that people with good eyes could count six or seven of them. The child narrowed both eyes and counted them one by one."
+   ],
+   "sky": {
+    "constellations": [
+     "Tau"
+    ],
+    "stars": [
+     17702
+    ],
+    "caption": "The Jomsaengi, a crowd of small stars",
+    "time": null
+   }
+  },
+  {
+   "title": "The Distance Between Moon and Stars",
+   "text": [
+    "Grandmother said that long ago, farmers looked at how far the moon was from the Jomsaengi on this evening. From that gap, they tried to guess how the barley harvest would turn out. If the moon and the Jomsaengi traveled close together, the year would be a good one. If they traveled far apart, the year would be a poor one.",
+    "The child stretched out an arm and measured the gap in finger widths. Grandmother added that this was only an old saying of the elders. She said that the saying was a little different from village to village."
+   ],
+   "sky": {
+    "constellations": [
+     "Tau"
+    ],
+    "stars": [
+     17702
+    ],
+    "caption": "Judging the gap between the moon and the Jomsaengi",
+    "time": null
+   }
+  },
+  {
+   "title": "Grandmother's Wish",
+   "text": [
+    "Grandmother said that in the old days, people watched the sky and worried about the food for the year. The barley that had lived through the winter had to grow green before the family could get through the spring.",
+    "So watching the stars was both a worry and a prayer. People stood in their yards and looked up, hoping that the harvest would be plentiful. The child stood beside Grandmother and looked at the stars with the same wish."
+   ],
+   "sky": {
+    "constellations": [
+     "Tau"
+    ],
+    "stars": [],
+    "caption": "The cluster of stars following the moon",
+    "time": null
+   }
+  },
+  {
+   "title": "What About Tonight",
+   "text": [
+    "The child said that tonight the moon and the Jomsaengi looked quite close. Grandmother said that in that case it would be a good year, and she patted the child's shoulder. The two of them stood together for a long while without a word.",
+    "The wind was cold, but their hearts were warm. As the moon slowly sank toward the west, the little stars kept shining quietly beside it. Tonight, try to find the small crowd of stars near the moon."
+   ],
+   "sky": {
+    "constellations": [
+     "Tau"
+    ],
+    "stars": [
+     17702
+    ],
+    "caption": "The Jomsaengi shining beside the moon",
+    "time": null
+   }
+  }
+ ],
+ "parents": [
+  {
+   "title": "Where this comes from",
+   "body": [
+    "This is not an invented legend. It retells, as a village evening, the custom of comparing the moon with the Jomsaengi (the Pleiades) on the evening of the sixth day of the second lunar month, to guess the year's farming. The custom is called jomsaengi bogi, watching the Jomsaengi. The word jomsaengi means something small and petty. The conversation and scenes are newly written."
+   ]
+  },
+  {
+   "title": "Where this differs from the sources",
+   "body": [
+    "The saying varies by region. The story follows the version in which a close moon and Pleiades mean a good harvest and a distant pair means a poor one. Some places tell it the other way around, or care about whether the moon is ahead of or behind the stars, or name a crop other than barley. Please read it as a way of sharing old hopes, not as a rule about which is right. Side customs, such as eating less rice on this day, are uncertain, so they were left out."
+   ]
+  },
+  {
+   "title": "Finding it in the sky",
+   "body": [
+    "On an early spring evening, find the thin crescent moon in the western sky, then look for the small cluster of stars near it. The naked eye usually shows about six. The brightest is Alcyone."
+   ]
+  },
+  {
+   "title": "In the real sky",
+   "body": [
+    "The Jomsaengi is the Pleiades cluster in Taurus, a group of young stars about 440 light years away. The moon moves about thirteen degrees across the sky each day, so its gap from the cluster changes every night. In Japan the same stars are called Subaru."
+   ]
+  }
+ ],
+ "culture": "korean",
+ "constellations": [
+  "Tau"
+ ],
+ "minutes": 4,
+ "rev": 1,
+ "skyTime": "03-08 19:30"
+}

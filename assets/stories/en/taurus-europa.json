@@ -1,0 +1,139 @@
+{
+ "v": 1,
+ "lang": "en",
+ "id": "taurus-europa",
+ "title": "On the Back of a White Bull — Zeus and Europa",
+ "scenes": [
+  {
+   "title": "The Princess by the Sea",
+   "text": [
+    "Long, long ago, at the eastern end of the sea, there was a land called Phoenicia. A princess named Europa lived there. She was kind, and she loved flowers. Every morning she went with her friends to a meadow by the sea to pick flowers and play.",
+    "A god was watching her from high above. He was Zeus, the king of the gods. Zeus liked the princess. But he thought that if he came to her in a frightening shape, she would be startled."
+   ],
+   "sky": {
+    "constellations": [
+     "Tau"
+    ],
+    "stars": [],
+    "caption": "Taurus, high in the winter sky",
+    "time": null
+   }
+  },
+  {
+   "title": "The White Bull in the Meadow",
+   "text": [
+    "One day a bull as white as snow appeared in the meadow. Zeus had changed his shape. The bull's horns curved softly like a half moon, and his eyes were very gentle.",
+    "The princess and her friends were surprised at first. But the bull came up quietly and lay down in the grass, and they felt calm. The princess hung a garland of flowers around his neck, and she stroked his back."
+   ],
+   "sky": {
+    "constellations": [
+     "Tau"
+    ],
+    "stars": [],
+    "caption": "Zeus, who came down as a white bull",
+    "time": null
+   }
+  },
+  {
+   "title": "The Bull Who Walked into the Sea",
+   "text": [
+    "Out of curiosity, the princess climbed gently onto the bull's back. Then the bull slowly stood up and began to walk toward the sea. Her friends were alarmed and called after her, but the bull did not stop.",
+    "He stepped onto the waves. Strangely, the water did not wet his feet, and he glided across the sea. The princess held on tightly to his horns with both hands."
+   ],
+   "sky": {
+    "constellations": [
+     "Tau"
+    ],
+    "stars": [],
+    "caption": "The white bull crossing the waves",
+    "time": null
+   }
+  },
+  {
+   "title": "The Long Sea Road Under the Stars",
+   "text": [
+    "The sun set, and night came. One by one, stars rose over the sea. The princess was afraid. But the bull walked so softly that, little by little, her heart grew calm.",
+    "It is told that sea nymphs lifted their faces out of the waves and followed along. Dolphins swam beside them. It was a long way, but the sea stayed quiet all the while."
+   ],
+   "sky": {
+    "constellations": [
+     "Tau"
+    ],
+    "stars": [
+     21421
+    ],
+    "caption": "Aldebaran, the red eye of the bull",
+    "time": null
+   }
+  },
+  {
+   "title": "On the Island of Crete",
+   "text": [
+    "At last the bull reached a large island called Crete. He set the princess down gently on the beach. Then he turned back into Zeus and told her who he was.",
+    "It is said that Zeus promised to look after the princess so that she would be safe and honored on the island. She missed her home. Still, she made a new life there. Later, it is told, her son became a king of Crete."
+   ],
+   "sky": {
+    "constellations": [
+     "Tau"
+    ],
+    "stars": [],
+    "caption": "The princess arrives on a strange island",
+    "time": null
+   }
+  },
+  {
+   "title": "The Bull in the Sky and the Name of Europe",
+   "text": [
+    "Zeus placed the white bull among the stars. That is the constellation Taurus. On winter evenings the bull can be seen high in the sky, running with his horns held forward.",
+    "The bull's red eye is the star Aldebaran. Close by, a small cluster of stars twinkles. Long afterward, the princess's name became the name of a wide land to the west of the sea. We call that land Europe. On a winter evening, try to find the bull running high across the sky."
+   ],
+   "sky": {
+    "constellations": [
+     "Tau"
+    ],
+    "stars": [
+     21421,
+     17702
+    ],
+    "caption": "Aldebaran, the eye of the bull, and the Pleiades",
+    "time": null
+   }
+  }
+ ],
+ "parents": [
+  {
+   "title": "Where this differs from the sources",
+   "body": [
+    "Some parts were shortened and softened for children.",
+    "In the sources (Ovid's Metamorphoses and Moschus's Europa), Zeus's interest in Europa is told as a love story, and in Crete she bears children by Zeus. The story above says only that he promised to look after her and that her son became a king.",
+    "In the sources, Europa shows great fear and sadness at being carried away. The story above treats those feelings briefly. When reading with a child, you might talk about how taking someone away without permission is never right in real life.",
+    "The placing of the bull among the stars is the thread told in the star lore. Some traditions connect the origin of the constellation to other myths, such as the story of Io."
+   ]
+  },
+  {
+   "title": "The name of Europe",
+   "body": [
+    "The explanation that Europe is named after Europa is widely told, but scholars hold other views about the origin of the word."
+   ]
+  },
+  {
+   "title": "Finding it in the sky",
+   "body": [
+    "On a winter evening, first find Orion in the southeast. Follow the line of his three belt stars upward, and you reach the red star Aldebaran. Farther on, you will see the small cluster called the Pleiades."
+   ]
+  },
+  {
+   "title": "In the real sky",
+   "body": [
+    "Aldebaran is an orange giant about 65 light years away. Its name comes from Arabic and is said to mean the follower, because it seems to follow the Pleiades across the sky. It appears against the V shaped group of stars called the Hyades, but Aldebaran itself is much closer to us than that group."
+   ]
+  }
+ ],
+ "culture": "western",
+ "constellations": [
+  "Tau"
+ ],
+ "minutes": 4,
+ "rev": 1,
+ "skyTime": "12-20 21:00"
+}
