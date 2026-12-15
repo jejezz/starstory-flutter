@@ -13,7 +13,8 @@ https://github.com/jejezz/application-release-templates/tree/main/conventions
   위치는 쓰더라도 기기 안에서만 계산하고, 권한은 대략적 위치(coarse)만 요청한다. 새 SDK를 넣기 전에 이 원칙을 먼저 확인한다.
 - **카메라·ARCore 미사용**: 하늘은 위치·시각으로 계산해 직접 그린다. 폰을 들어 보는 모드는 나중에 센서(회전 벡터)만으로 추가한다.
 - 콘텐츠(이야기 문장)는 직접 쓴다. 출간된 번역·각색본의 문장과 그림은 가져오지 않는다. 한국 별자리·설화는 근거 출처를 남긴다.
-- 아이콘은 임시 별 글리프다 (`assets/icon/source_glyph.png`). Icons8 글리프로 교체 예정.
+- 아이콘 소품은 직접 그린 "별과 펼친 책" 글리프다(`python tool/icon/make_glyph.py` → `assets/icon/source_glyph.png`). 판 hue는 356°로 고정(해시값 332°는 allwinner-phoenix 336°와 겹침). 다시 만들 때: `python tool/icon/generate_icons.py tool/icon/icons8-grinning-cat-1024.png` (유료 고양이 원본은 gitignore, 커밋 금지). Icons8 글리프로 바꾸려면 `source_glyph.png`만 교체하고 같은 명령을 실행한다.
+- README 스크린샷·데모는 영어 UI로 Windows 앱 창을 캡처해 `tool/readme/frame.py`로 다듬었다(창 바깥 투명 테두리 8px는 미리 잘라낸다). `docs/screenshots/raw/`에 원본이 있다.
 - `tool/icon/icons8-grinning-cat-1024.png`는 유료 원본이라 커밋하지 않는다(.gitignore).
 
 ## 하늘 데이터
