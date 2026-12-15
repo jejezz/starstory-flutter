@@ -4,6 +4,7 @@
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show KeyDownEvent, LogicalKeyboardKey;
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../l10n/app_localizations.dart';
@@ -119,11 +120,7 @@ class _StoryReaderState extends State<_StoryReader> {
         : DateFormat.MMMd(Localizations.localeOf(context).toString())
             .add_Hm()
             .format(skyTime.add(Duration(minutes: (widget.observer.utcOffsetHours * 60).round())));
-    return Column(
-      children: [
-        Expanded(
-          flex: 5,
-          child: Stack(
+    final sky = Stack(
             fit: StackFit.expand,
             children: [
               SkyView(
@@ -160,20 +157,16 @@ class _StoryReaderState extends State<_StoryReader> {
                   ),
                 ),
             ],
-          ),
-        ),
-        Expanded(
-          flex: 5,
-          child: PageView.builder(
+    );
+    final pages = PageView.builder(
             controller: _pages,
             itemCount: _pageCount,
             onPageChanged: (p) => setState(() => _page = p),
             itemBuilder: (context, i) => i < _story.scenes.length
                 ? _ScenePage(scene: _story.scenes[i], theme: theme)
                 : _ParentsPage(notes: _story.parents, title: l10n.storyParents, theme: theme),
-          ),
-        ),
-        SafeArea(
+    );
+    final nav = SafeArea(
           top: false,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -199,8 +192,43 @@ class _StoryReaderState extends State<_StoryReader> {
               ],
             ),
           ),
-        ),
-      ],
+    );
+    // 넓은 창(데스크톱)에서는 하늘과 글을 좌우로 나눈다. 좁은 화면(폰)은 위아래.
+    return Focus(
+      onKeyEvent: (node, event) {
+        if (event is! KeyDownEvent) return KeyEventResult.ignored;
+        if (event.logicalKey == LogicalKeyboardKey.arrowRight && _page < _pageCount - 1) {
+          _go(_page + 1);
+          return KeyEventResult.handled;
+        }
+        if (event.logicalKey == LogicalKeyboardKey.arrowLeft && _page > 0) {
+          _go(_page - 1);
+          return KeyEventResult.handled;
+        }
+        return KeyEventResult.ignored;
+      },
+      child: LayoutBuilder(
+        builder: (context, c) {
+          if (c.maxWidth >= 900) {
+            return Row(
+              children: [
+                Expanded(flex: 6, child: sky),
+                Expanded(
+                  flex: 4,
+                  child: Column(children: [Expanded(child: pages), nav]),
+                ),
+              ],
+            );
+          }
+          return Column(
+            children: [
+              Expanded(child: sky),
+              Expanded(child: pages),
+              nav,
+            ],
+          );
+        },
+      ),
     );
   }
 }

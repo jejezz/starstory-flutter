@@ -1,0 +1,114 @@
+name: Release · Windows
+
+# Windows 설치 파일을 만든다 (jejezz/application-release-templates desktop/ @ conventions-v1 를 Windows 만 남겨 줄임).
+# 저장소가 공개라서 CI 방식이다. 태그를 푸시해도 아무것도 돌지 않고, 사람이 직접 실행한다.
+#
+#   gh workflow run release-windows.yml --ref main                       # 빌드 확인만 (게시 안 함)
+#   gh workflow run release-windows.yml --ref vX.Y.Z -f publish=true     # 태그에서 GitHub Release 게시
+#
+# 릴리스는 사용자의 몫이다. 에이전트는 시키지 않는 한 태그를 만들거나 게시하지 않는다.
+# 안드로이드 릴리스(release-android.yml)와 태그를 어떻게 나눌지는 아직 정하지 않았다.
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Create the GitHub Release (run on a vX.Y.Z tag)
+        type: boolean
+        default: false
+
+env:
+  FLUTTER_VERSION: "3.47.8"
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Read version and names
+        id: meta
+        shell: bash
+        run: |
+          PUBSPEC_VERSION=$(grep '^version:' pubspec.yaml | head -1 | sed -E 's/^version:[[:space:]]*([^+[:space:]]+).*/\1/')
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+            if [ "$VERSION" != "$PUBSPEC_VERSION" ]; then
+              echo "::error::Tag $GITHUB_REF_NAME does not match pubspec.yaml version $PUBSPEC_VERSION"
+              exit 1
+            fi
+          else
+            VERSION="$PUBSPEC_VERSION"
+          fi
+          DISPLAY_NAME=$(grep -oE "displayName = '[^']+'" lib/app_identity.dart | sed -E "s/.*'(.*)'.*/\1/")
+          test -n "$DISPLAY_NAME"
+          case "$VERSION" in *-*) PRERELEASE=true ;; *) PRERELEASE=false ;; esac
+          {
+            echo "version=$VERSION"
+            echo "display_name=$DISPLAY_NAME"
+            echo "prerelease=$PRERELEASE"
+          } >> "$GITHUB_OUTPUT"
+
+      - run: flutter pub get
+
+      - name: Every translation present
+        shell: bash
+        run: |
+          mkdir -p build
+          flutter gen-l10n
+          if [ -s build/untranslated.json ] && [ "$(tr -d '[:space:]' < build/untranslated.json)" != "{}" ]; then
+            echo "::error::Untranslated messages:"
+            cat build/untranslated.json
+            exit 1
+          fi
+
+      - run: flutter analyze
+      - run: flutter test --reporter=failures-only
+
+      - run: flutter build windows --release --dart-define=APP_VERSION=${{ steps.meta.outputs.version }}
+
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Package installer
+        shell: bash
+        # Git Bash 가 ISCC 의 /D... 옵션을 POSIX 경로로 보고 바꿔 버리지 않게 한다.
+        env:
+          MSYS_NO_PATHCONV: "1"
+          MSYS2_ARG_CONV_EXCL: "*"
+          VERSION: ${{ steps.meta.outputs.version }}
+          DISPLAY_NAME: ${{ steps.meta.outputs.display_name }}
+        run: |
+          BINARY_NAME=$(grep -oE 'set\(BINARY_NAME "[^"]+"\)' windows/CMakeLists.txt | sed -E 's/.*"(.*)".*/\1/' | tr -d '\r')
+          test -n "$BINARY_NAME"
+          "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" \
+            "/DMyAppName=$DISPLAY_NAME" \
+            "/DMyFileName=StarStory" \
+            "/DMyAppVersion=$VERSION" \
+            "/DMyAppNumericVersion=${VERSION%%-*}" \
+            "/DMyAppExeName=$BINARY_NAME.exe" \
+            installer/windows/app.iss
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: dist/*-windows-x64-setup.exe
+          if-no-files-found: error
+
+      - name: Create GitHub Release
+        if: github.ref_type == 'tag' && inputs.publish
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          DISPLAY_NAME: ${{ steps.meta.outputs.display_name }}
+          PRERELEASE: ${{ steps.meta.outputs.prerelease }}
+        run: |
+          (cd dist && sha256sum *-windows-x64-setup.exe > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          ARGS=(--title "$DISPLAY_NAME $GITHUB_REF_NAME" --generate-notes)
+          if [ "$PRERELEASE" = "true" ]; then ARGS+=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" dist/* "${ARGS[@]}"

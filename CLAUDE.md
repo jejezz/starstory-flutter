@@ -1,13 +1,13 @@
 릴리스·버전·패키징·정보 창·아이콘·라이선스·UI/UX·글꼴·언어·테마는
 https://github.com/jejezz/application-release-templates/tree/main/conventions
-규약을 따른다. 이 앱에 적용된 규약 버전: conventions-v1 (모바일 전용: macOS·Windows·Linux·iOS 항목과 앱 안 업데이트는 해당 없음)
+규약을 따른다. 이 앱에 적용된 규약 버전: conventions-v1 (Android와 Windows를 지원한다. macOS·Linux·iOS 항목과 앱 안 업데이트는 해당 없음)
 
 릴리스(버전·태그·업로드·게시)는 사용자가 Daylight Taskbench에서 한다.
 시키지 않는 한 하지 않는다.
 
 ## 이 앱
 
-- **별자리이야기** (`art.zoomon.starstory`, 패키지 `star_story`): 아이와 부모가 함께 읽는 안드로이드 전용 별자리 이야기 앱.
+- **별자리이야기** (`art.zoomon.starstory`, 패키지 `star_story`): 아이와 부모가 함께 읽는 별자리 이야기 앱. Android(폰)와 Windows(데스크톱)에서 동작한다.
   별자리 + 그리스·로마 신화 + 우리나라 설화. 한국어 기본, 영어 병행.
 - **수집 없음(변경 금지 원칙)**: 계정, 광고, 분석·크래시 SDK, 서버 전송을 두지 않는다. 모든 것이 기기 안에서 동작한다.
   위치는 쓰더라도 기기 안에서만 계산하고, 권한은 대략적 위치(coarse)만 요청한다. 새 SDK를 넣기 전에 이 원칙을 먼저 확인한다.
@@ -39,3 +39,11 @@ https://github.com/jejezz/application-release-templates/tree/main/conventions
 - 낭독 규칙(테스트가 검사): 장면 본문에 따옴표 대사, 괄호, 영문을 쓰지 않는다. 말은 "~라고 말했습니다"로 옮긴다. 부모님 칸은 낭독 대상이 아니라 예외.
 - 이야기는 앱에 내장한다. 서버는 두지 않는다. 나중에 새 판을 받더라도 정적 호스팅의 `index.json`에서 `rev`만 비교하고, 아무것도 보내지 않으며, 내장 이야기는 접속 없이 항상 열려야 한다.
 - 화면: 별자리 카드 → `StoryScreen`(위 하늘, 아래 장면 글, 마지막 쪽 부모님 칸). 코드는 `lib/stories/`.
+
+## Windows (데스크톱)
+- `windows/` 플랫폼이 있다. 위치 정보를 쓰지 않으므로(서울 고정) 하늘 계산·그리기·이야기 화면은 폰과 같은 코드다.
+- 데스크톱 조작: 마우스 끌기=시야 회전, 휠=확대·축소, 방향키=회전(이야기 화면에서는 좌우=장면 넘기기), `+`/`-`=확대·축소.
+- 이야기 화면은 너비 900 이상이면 하늘(왼쪽)과 글(오른쪽)로 나눈다.
+- 설치 파일은 `installer/windows/app.iss`(Inno Setup), 릴리스는 `.github/workflows/release-windows.yml`(공개 저장소 = CI 방식, 직접 실행하는 workflow_dispatch). 릴리스와 태그는 사용자의 몫이다. 안드로이드(`v*.*.*` 태그에서 자동 시작)와 태그 규칙을 어떻게 나눌지는 아직 정하지 않았다.
+- `windows/runner/flutter_window.cpp`의 자동 `Show()`는 지웠다(창은 main.dart가 위치를 잡은 뒤 보인다).
+- macOS는 이 PC에서 빌드할 수 없어 아직 추가하지 않았다.

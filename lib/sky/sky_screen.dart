@@ -4,7 +4,9 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart' show PointerScrollEvent, PointerSignalEvent;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show KeyDownEvent, KeyRepeatEvent, LogicalKeyboardKey;
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../l10n/app_localizations.dart';
@@ -49,8 +51,10 @@ class _SkyScreenState extends State<SkyScreen> {
   late final StoryRepository _repository = widget.repository ?? StoryRepository();
 
   /// 별자리별 이야기 목록. 읽지 못해도 하늘은 보이도록 오류는 빈 목록으로 둔다.
-  late final Future<Map<String, List<StoryMeta>>> _stories =
-      _repository.index().then(StoryRepository.byConstellation, onError: (_) => <String, List<StoryMeta>>{});
+  late final Future<Map<String, List<StoryMeta>>> _stories = _repository.index().then(
+    StoryRepository.byConstellation,
+    onError: (_) => <String, List<StoryMeta>>{},
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +66,9 @@ class _SkyScreenState extends State<SkyScreen> {
         future: _data,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
-            return Center(child: Text(l10n.skyLoadError, style: const TextStyle(color: Colors.white70)));
+            return Center(
+              child: Text(l10n.skyLoadError, style: const TextStyle(color: Colors.white70)),
+            );
           }
           if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
           final data = snapshot.data!;
@@ -74,16 +80,18 @@ class _SkyScreenState extends State<SkyScreen> {
               clock: widget.clock,
               autoRefresh: widget.autoRefresh,
               stories: stories.data ?? const {},
-              onOpenStory: (meta) => Navigator.of(context).push(MaterialPageRoute<void>(
-                builder: (_) => StoryScreen(
-                  meta: meta,
-                  data: data,
-                  repository: _repository,
-                  observer: widget.observer,
-                  clock: widget.clock,
-                  autoRefresh: widget.autoRefresh,
+              onOpenStory: (meta) => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => StoryScreen(
+                    meta: meta,
+                    data: data,
+                    repository: _repository,
+                    observer: widget.observer,
+                    clock: widget.clock,
+                    autoRefresh: widget.autoRefresh,
+                  ),
                 ),
-              )),
+              ),
             ),
           );
         },
@@ -159,7 +167,10 @@ class _SkyViewState extends State<SkyView> with SingleTickerProviderStateMixin {
       _fov = v.fov;
     }
     if (widget.autoRefresh) {
-      _timer = Timer.periodic(const Duration(seconds: 30), (_) => setState(() => _time = widget.time ?? widget.clock()));
+      _timer = Timer.periodic(
+        const Duration(seconds: 30),
+        (_) => setState(() => _time = widget.time ?? widget.clock()),
+      );
     }
   }
 
@@ -171,10 +182,10 @@ class _SkyViewState extends State<SkyView> with SingleTickerProviderStateMixin {
   }
 
   FocusView _viewFor(SkyFocus focus) => _scene.focusView(
-        focus,
-        lstDegrees: localSiderealDegrees(_time, widget.observer.longitude),
-        latitude: widget.observer.latitude,
-      );
+    focus,
+    lstDegrees: localSiderealDegrees(_time, widget.observer.longitude),
+    latitude: widget.observer.latitude,
+  );
 
   @override
   void didUpdateWidget(SkyView old) {
@@ -203,11 +214,11 @@ class _SkyViewState extends State<SkyView> with SingleTickerProviderStateMixin {
     final dAz = ((target.azimuth - az0 + 540) % 360) - 180;
     final curve = CurvedAnimation(parent: _move, curve: Curves.easeInOut);
     void tick() => setState(() {
-          final t = curve.value;
-          _azimuth = (az0 + dAz * t) % 360.0;
-          _altitude = alt0 + (target.altitude - alt0) * t;
-          _fov = fov0 + (target.fov - fov0) * t;
-        });
+      final t = curve.value;
+      _azimuth = (az0 + dAz * t) % 360.0;
+      _altitude = alt0 + (target.altitude - alt0) * t;
+      _fov = fov0 + (target.fov - fov0) * t;
+    });
     curve.addListener(tick);
     _move.forward(from: 0).whenComplete(() {
       curve.removeListener(tick);
@@ -229,11 +240,18 @@ class _SkyViewState extends State<SkyView> with SingleTickerProviderStateMixin {
     _labelKey = key;
     final korean = locale.languageCode == 'ko';
     final base = Theme.of(context).textTheme.bodyMedium ?? const TextStyle();
-    TextPainter make(String text, TextStyle style) =>
-        TextPainter(text: TextSpan(text: text, style: style), textDirection: TextDirection.ltr)..layout();
+    TextPainter make(String text, TextStyle style) => TextPainter(
+      text: TextSpan(text: text, style: style),
+      textDirection: TextDirection.ltr,
+    )..layout();
     const shadow = [Shadow(color: Colors.black, blurRadius: 4)];
     final normal = base.copyWith(fontSize: 12, color: const Color(0xCCDDE6FF), shadows: shadow);
-    final strong = base.copyWith(fontSize: 17, color: const Color(0xFFFFC857), shadows: shadow, fontWeight: FontWeight.w700);
+    final strong = base.copyWith(
+      fontSize: 17,
+      color: const Color(0xFFFFC857),
+      shadows: shadow,
+      fontWeight: FontWeight.w700,
+    );
     final names = [for (final c in widget.data.constellations) korean ? c.koreanName : c.englishName];
     _labels = [for (final n in names) make(n, normal)];
     _selectedLabels = [for (final n in names) make(n, strong)];
@@ -266,6 +284,43 @@ class _SkyViewState extends State<SkyView> with SingleTickerProviderStateMixin {
     });
   }
 
+  /// 마우스 휠: 위로 굴리면 확대(시야각 감소), 아래로 굴리면 축소.
+  void _onPointerSignal(PointerSignalEvent event) {
+    if (event is! PointerScrollEvent) return;
+    _move.stop();
+    setState(() => _fov = (_fov * (event.scrollDelta.dy > 0 ? 1.1 : 1 / 1.1)).clamp(_minFov, _maxFov));
+  }
+
+  /// 키보드: 방향키로 시야를 돌리고, + / - 로 확대·축소한다.
+  KeyEventResult _onKey(FocusNode node, KeyEvent event) {
+    if (event is! KeyDownEvent && event is! KeyRepeatEvent) return KeyEventResult.ignored;
+    // 이야기 화면에서는 좌우 방향키가 장면 넘기기이므로 시야 조작 키는 받지 않는다.
+    if (widget.focus != null) return KeyEventResult.ignored;
+    final key = event.logicalKey;
+    final step = _fov * 0.08;
+    setState(() {
+      if (key == LogicalKeyboardKey.arrowLeft) {
+        _azimuth = (_azimuth - step) % 360.0;
+      } else if (key == LogicalKeyboardKey.arrowRight) {
+        _azimuth = (_azimuth + step) % 360.0;
+      } else if (key == LogicalKeyboardKey.arrowUp) {
+        _altitude = (_altitude + step).clamp(-10.0, 90.0);
+      } else if (key == LogicalKeyboardKey.arrowDown) {
+        _altitude = (_altitude - step).clamp(-10.0, 90.0);
+      } else if (key == LogicalKeyboardKey.equal ||
+          key == LogicalKeyboardKey.add ||
+          key == LogicalKeyboardKey.numpadAdd) {
+        _fov = (_fov / 1.15).clamp(_minFov, _maxFov);
+      } else if (key == LogicalKeyboardKey.minus || key == LogicalKeyboardKey.numpadSubtract) {
+        _fov = (_fov * 1.15).clamp(_minFov, _maxFov);
+      } else {
+        return;
+      }
+      _move.stop();
+    });
+    return KeyEventResult.handled;
+  }
+
   void _onTapUp(TapUpDetails details) {
     final t = SkyTransform(
       lstDegrees: localSiderealDegrees(_time, widget.observer.longitude),
@@ -288,77 +343,86 @@ class _SkyViewState extends State<SkyView> with SingleTickerProviderStateMixin {
     final storyMode = widget.focus != null;
     final selected = _selected == null || storyMode ? null : widget.data.constellations[_selected!];
     final highlighted = storyMode
-        ? {
-            for (final id in widget.focus!.constellations) ?_scene.constellationIndexById[id],
-          }
+        ? {for (final id in widget.focus!.constellations) ?_scene.constellationIndexById[id]}
         : {?_selected};
-    final marked = storyMode
-        ? [
-            for (final hip in widget.focus!.stars) ?_scene.starIndexByHip[hip],
-          ]
-        : const <int>[];
+    final marked = storyMode ? [for (final hip in widget.focus!.stars) ?_scene.starIndexByHip[hip]] : const <int>[];
     return Stack(
       fit: StackFit.expand,
       children: [
         LayoutBuilder(
           builder: (context, constraints) {
             _size = constraints.biggest;
-            return GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onScaleStart: _onScaleStart,
-              onScaleUpdate: _onScaleUpdate,
-              onTapUp: _onTapUp,
-              child: CustomPaint(
-                painter: SkyPainter(
-                  scene: _scene,
-                  time: _time,
-                  observer: widget.observer,
-                  azimuth: _azimuth,
-                  altitude: _altitude,
-                  fov: _fov,
-                  constellationLabels: _labels,
-                  selectedLabel: _selectedLabels,
-                  directionLabels: _directions,
-                  highlighted: highlighted,
-                  markedStars: marked,
-                  showBelowHorizon: widget.showBelowHorizon,
+            return Focus(
+              autofocus: true,
+              onKeyEvent: _onKey,
+              child: Listener(
+                onPointerSignal: _onPointerSignal,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onScaleStart: _onScaleStart,
+                  onScaleUpdate: _onScaleUpdate,
+                  onTapUp: _onTapUp,
+                  child: CustomPaint(
+                    painter: SkyPainter(
+                      scene: _scene,
+                      time: _time,
+                      observer: widget.observer,
+                      azimuth: _azimuth,
+                      altitude: _altitude,
+                      fov: _fov,
+                      constellationLabels: _labels,
+                      selectedLabel: _selectedLabels,
+                      directionLabels: _directions,
+                      highlighted: highlighted,
+                      markedStars: marked,
+                      showBelowHorizon: widget.showBelowHorizon,
+                    ),
+                  ),
                 ),
               ),
             );
           },
         ),
         if (!storyMode)
-        Positioned(
-          left: 16,
-          top: 12,
-          child: IgnorePointer(
-            child: Text(
-              l10n.skyObserverInfo(place, when),
-              style: const TextStyle(color: Colors.white70, fontSize: 13, shadows: [Shadow(color: Colors.black, blurRadius: 4)]),
+          Positioned(
+            left: 16,
+            top: 12,
+            child: IgnorePointer(
+              child: Text(
+                l10n.skyObserverInfo(place, when),
+                style: const TextStyle(
+                  color: Colors.white70,
+                  fontSize: 13,
+                  shadows: [Shadow(color: Colors.black, blurRadius: 4)],
+                ),
+              ),
             ),
           ),
-        ),
         if (!storyMode)
-        Positioned(
-          left: 16,
-          right: 16,
-          bottom: 16 + MediaQuery.paddingOf(context).bottom,
-          child: selected == null
-              ? IgnorePointer(
-                  child: Text(
-                    l10n.skyHint,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(color: Colors.white60, fontSize: 14, shadows: [Shadow(color: Colors.black, blurRadius: 4)]),
+          Positioned(
+            left: 16,
+            right: 16,
+            bottom: 16 + MediaQuery.paddingOf(context).bottom,
+            child: selected == null
+                ? IgnorePointer(
+                    child: Text(
+                      l10n.skyHint,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: Colors.white60,
+                        fontSize: 14,
+                        shadows: [Shadow(color: Colors.black, blurRadius: 4)],
+                      ),
+                    ),
+                  )
+                : _ConstellationCard(
+                    constellation: selected,
+                    stories: widget.stories[selected.id] ?? const [],
+                    onOpenStory: widget.onOpenStory,
+                    korean: Localizations.localeOf(context).languageCode == 'ko',
+                    onClose: () => setState(() => _selected = null),
                   ),
-                )
-              : _ConstellationCard(
-                  constellation: selected,
-                  stories: widget.stories[selected.id] ?? const [],
-                  onOpenStory: widget.onOpenStory,
-                  korean: Localizations.localeOf(context).languageCode == 'ko',
-                  onClose: () => setState(() => _selected = null),
-                ),
-        ),
+          ),
       ],
     );
   }
