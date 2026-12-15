@@ -45,7 +45,7 @@ https://github.com/jejezz/application-release-templates/tree/main/conventions
 - `windows/` 플랫폼이 있다. 위치 정보를 쓰지 않으므로(서울 고정) 하늘 계산·그리기·이야기 화면은 폰과 같은 코드다.
 - 데스크톱 조작: 마우스 끌기=시야 회전, 휠=확대·축소, 방향키=회전(이야기 화면에서는 좌우=장면 넘기기), `+`/`-`=확대·축소.
 - 이야기 화면은 너비 900 이상이면 하늘(왼쪽)과 글(오른쪽)로 나눈다.
-- 설치 파일은 `installer/windows/app.iss`(Inno Setup), 릴리스는 `.github/workflows/release-windows.yml`(공개 저장소 = CI 방식, 직접 실행하는 workflow_dispatch). 릴리스와 태그는 사용자의 몫이다. 안드로이드(`v*.*.*` 태그에서 자동 시작)와 태그 규칙을 어떻게 나눌지는 아직 정하지 않았다.
+- 설치 파일은 `installer/windows/app.iss`(Inno Setup), 릴리스는 `.github/workflows/release-windows.yml`(공개 저장소 = CI 방식). 안드로이드와 같은 `vX.Y.Z` 태그 하나를 쓰고, 태그를 푸시하면 안드로이드(Play 내부 테스트)와 Windows(GitHub Release에 설치 파일 + SHA256SUMS)가 함께 돈다. `-rc` 같은 접미사가 붙으면 Windows 릴리스는 프리릴리스가 된다. 직접 실행(workflow_dispatch)은 publish=false면 빌드 확인만 한다. 릴리스와 태그는 사용자의 몫이다.
 - `windows/runner/flutter_window.cpp`의 자동 `Show()`는 지웠다(창은 main.dart가 위치를 잡은 뒤 보인다).
 - macOS는 이 PC에서 빌드할 수 없어 아직 추가하지 않았다.
 
