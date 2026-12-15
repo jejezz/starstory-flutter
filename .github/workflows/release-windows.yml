@@ -21,6 +21,10 @@ on:
         type: boolean
         default: false
 
+# 태그에서 GitHub Release 를 만들려면 쓰기 권한이 필요하다(기본 GITHUB_TOKEN 은 읽기 전용이면 403).
+permissions:
+  contents: write
+
 env:
   FLUTTER_VERSION: "3.47.8"
 
