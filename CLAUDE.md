@@ -15,3 +15,10 @@ https://github.com/jejezz/application-release-templates/tree/main/conventions
 - 콘텐츠(이야기 문장)는 직접 쓴다. 출간된 번역·각색본의 문장과 그림은 가져오지 않는다. 한국 별자리·설화는 근거 출처를 남긴다.
 - 아이콘은 임시 별 글리프다 (`assets/icon/source_glyph.png`). Icons8 글리프로 교체 예정.
 - `tool/icon/icons8-grinning-cat-1024.png`는 유료 원본이라 커밋하지 않는다(.gitignore).
+
+## 하늘 데이터
+
+- `assets/data/{stars,star_names,constellations}.json`은 `python3 tool/stars/build_star_data.py`가 만든다(직접 고치지 않는다).
+  원본은 d3-celestial(BSD-3, 커밋 고정)의 XHIP/히파르코스 별 5,044개(6등급 이하), IAU 별 이름과 88개 별자리 선.
+  Stellarium의 코드·데이터는 GPL이라 가져오지 않는다.
+- 로딩은 `lib/sky/sky_data.dart`(`SkyData.load()`). 좌표는 적경·적위(도), J2000.

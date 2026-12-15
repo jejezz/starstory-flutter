@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 
 const _entries = <(List<String> packages, String asset)>[
   (['GowunDodum'], 'assets/licenses/gowun-dodum.txt'),
+  (['d3-celestial (별·별자리 데이터: XHIP/Hipparcos, IAU)'], 'assets/licenses/d3-celestial-data.txt'),
   // (['Phosphor Icons'], 'assets/licenses/phosphor.txt'),
   // (['libserialport'], 'assets/licenses/libserialport-lgpl-3.0.txt'),
 ];

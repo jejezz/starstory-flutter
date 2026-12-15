@@ -49,3 +49,5 @@ app.*.map.json
 
 # Icons8 cat original — paid asset, never committed (conventions/icons.md)
 /tool/icon/icons8-grinning-cat-1024.png
+
+/tool/stars/cache/
