@@ -66,13 +66,13 @@ void main() {
 
   group('SkyTransform', () {
     SkyTransform at(double az, double alt, {double fov = 90}) => SkyTransform(
-          lstDegrees: 0,
-          latitude: 37.5665,
-          azimuth: az,
-          altitude: alt,
-          fov: fov,
-          size: const Size(400, 800),
-        );
+      lstDegrees: 0,
+      latitude: 37.5665,
+      azimuth: az,
+      altitude: alt,
+      fov: fov,
+      size: const Size(400, 800),
+    );
 
     test('바라보는 방향이 화면 가운데에 놓인다', () {
       final t = at(120, 35);
@@ -110,8 +110,7 @@ void main() {
     final data = SkyData.parse(
       starsJson: '{"v":1,"stars":[]}',
       starNamesJson: '{}',
-      constellationsJson:
-          '[{"id":"Tst","la":"Test","en":"Test","ko":"시험자리","ra":0,"dec":0,"lines":[[[0,0],[10,0]]]}]',
+      constellationsJson: '[{"id":"Tst","la":"Test","en":"Test","ko":"시험자리","ra":0,"dec":0,"lines":[[[0,0],[10,0]]]}]',
     );
     final date = DateTime.utc(2000, 1, 1, 12);
     final scene = SkyScene(data: data, date: date);
@@ -137,7 +136,11 @@ void focusViewTests() {
 
     test('거문고자리를 비추면 시야 가운데 가까이에 그 별자리 이름표가 온다', () {
       final lst = localSiderealDegrees(time, Observer.seoul.longitude);
-      final v = scene.focusView(const SkyFocus(constellations: {'Lyr'}), lstDegrees: lst, latitude: Observer.seoul.latitude);
+      final v = scene.focusView(
+        const SkyFocus(constellations: {'Lyr'}),
+        lstDegrees: lst,
+        latitude: Observer.seoul.latitude,
+      );
       expect(v.fov, inInclusiveRange(40, 110));
       final t = SkyTransform(
         lstDegrees: lst,
@@ -154,7 +157,11 @@ void focusViewTests() {
 
     test('별 하나만 비추면 그 별이 정확히 가운데에 온다', () {
       final lst = localSiderealDegrees(time, Observer.seoul.longitude);
-      final v = scene.focusView(const SkyFocus(stars: {32349}), lstDegrees: lst, latitude: Observer.seoul.latitude);
+      final v = scene.focusView(
+        const SkyFocus(stars: {32349}),
+        lstDegrees: lst,
+        latitude: Observer.seoul.latitude,
+      );
       final t = SkyTransform(
         lstDegrees: lst,
         latitude: Observer.seoul.latitude,
@@ -170,7 +177,10 @@ void focusViewTests() {
     });
 
     test('SkyFocus 는 같은 내용이면 같다', () {
-      expect(const SkyFocus(constellations: {'A', 'B'}, stars: {1}), const SkyFocus(constellations: {'B', 'A'}, stars: {1}));
+      expect(
+        const SkyFocus(constellations: {'A', 'B'}, stars: {1}),
+        const SkyFocus(constellations: {'B', 'A'}, stars: {1}),
+      );
       expect(const SkyFocus(constellations: {'A'}) == const SkyFocus(constellations: {'B'}), isFalse);
     });
   });

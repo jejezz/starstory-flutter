@@ -16,10 +16,10 @@ import 'app_settings.dart';
 const _languages = [(Locale('ko'), '한국어'), (Locale('en'), 'English')];
 
 IconData _themeIcon(ThemeMode mode) => switch (mode) {
-      ThemeMode.system => Icons.brightness_auto_rounded,
-      ThemeMode.light => Icons.light_mode_rounded,
-      ThemeMode.dark => Icons.dark_mode_rounded,
-    };
+  ThemeMode.system => Icons.brightness_auto_rounded,
+  ThemeMode.light => Icons.light_mode_rounded,
+  ThemeMode.dark => Icons.dark_mode_rounded,
+};
 
 /// 설정 화면 "외형" 구역의 모드(시스템/라이트/다크) 단추 (settings-screen.md §3).
 class ModeSegmentedButton extends StatelessWidget {
@@ -37,8 +37,16 @@ class ModeSegmentedButton extends StatelessWidget {
           icon: Icon(_themeIcon(ThemeMode.system), size: 16),
           label: Text(l10n.settingsModeSystem),
         ),
-        ButtonSegment(value: ThemeMode.light, icon: Icon(_themeIcon(ThemeMode.light), size: 16), label: Text(l10n.themeLight)),
-        ButtonSegment(value: ThemeMode.dark, icon: Icon(_themeIcon(ThemeMode.dark), size: 16), label: Text(l10n.themeDark)),
+        ButtonSegment(
+          value: ThemeMode.light,
+          icon: Icon(_themeIcon(ThemeMode.light), size: 16),
+          label: Text(l10n.themeLight),
+        ),
+        ButtonSegment(
+          value: ThemeMode.dark,
+          icon: Icon(_themeIcon(ThemeMode.dark), size: 16),
+          label: Text(l10n.themeDark),
+        ),
       ],
       selected: {settings.themeMode},
       onSelectionChanged: (s) => settings.setThemeMode(s.first),
@@ -52,13 +60,13 @@ class AccentPaletteChips extends StatelessWidget {
   const AccentPaletteChips({super.key});
 
   static String _label(AppLocalizations l10n, AccentPalette p) => switch (p) {
-        AccentPalette.saturn => l10n.settingsPaletteSaturn,
-        AccentPalette.teal => l10n.settingsPaletteTeal,
-        AccentPalette.amber => l10n.settingsPaletteAmber,
-        AccentPalette.rose => l10n.settingsPaletteRose,
-        AccentPalette.slate => l10n.settingsPaletteSlate,
-        AccentPalette.highContrast => l10n.settingsPaletteHighContrast,
-      };
+    AccentPalette.saturn => l10n.settingsPaletteSaturn,
+    AccentPalette.teal => l10n.settingsPaletteTeal,
+    AccentPalette.amber => l10n.settingsPaletteAmber,
+    AccentPalette.rose => l10n.settingsPaletteRose,
+    AccentPalette.slate => l10n.settingsPaletteSlate,
+    AccentPalette.highContrast => l10n.settingsPaletteHighContrast,
+  };
 
   @override
   Widget build(BuildContext context) {

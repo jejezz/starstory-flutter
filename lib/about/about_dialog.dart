@@ -142,19 +142,9 @@ class AppAboutDialog extends StatelessWidget {
           ),
           child: Text(l10n.aboutOpenSourceLicenses),
         ),
-        TextButton(
-          onPressed: () => launchUrl(Uri.parse(AppIdentity.repositoryUrl)),
-          child: Text(l10n.aboutRepository),
-        ),
-        if (onCheckForUpdates != null)
-          TextButton(
-            onPressed: onCheckForUpdates,
-            child: Text(l10n.updateCheckMenuItem),
-          ),
-        FilledButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.commonClose),
-        ),
+        TextButton(onPressed: () => launchUrl(Uri.parse(AppIdentity.repositoryUrl)), child: Text(l10n.aboutRepository)),
+        if (onCheckForUpdates != null) TextButton(onPressed: onCheckForUpdates, child: Text(l10n.updateCheckMenuItem)),
+        FilledButton(onPressed: () => Navigator.of(context).pop(), child: Text(l10n.commonClose)),
       ],
     );
   }

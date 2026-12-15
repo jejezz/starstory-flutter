@@ -2,6 +2,29 @@
  "v": 1,
  "stories": [
   {
+   "id": "aquila-ganymede",
+   "title": "하늘의 잔을 따르는 소년 — 가니메데스와 독수리",
+   "culture": "western",
+   "constellations": [
+    "Aql",
+    "Aqr"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "aquila-ganymede.json"
+  },
+  {
+   "id": "aries-golden-fleece",
+   "title": "하늘을 날아간 황금 양 — 양자리와 황금 양털",
+   "culture": "western",
+   "constellations": [
+    "Ari"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "aries-golden-fleece.json"
+  },
+  {
    "id": "bukdu-namdu",
    "title": "열아홉을 아흔으로 — 북두칠성과 남두육성",
    "culture": "korean",
@@ -12,6 +35,58 @@
    "minutes": 4,
    "rev": 1,
    "file": "bukdu-namdu.json"
+  },
+  {
+   "id": "chilseong-brothers",
+   "title": "어머니의 발을 지켜 준 징검다리 — 북두칠성이 된 일곱 형제",
+   "culture": "korean",
+   "constellations": [
+    "UMa",
+    "UMi"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "chilseong-brothers.json"
+  },
+  {
+   "id": "corona-borealis-ariadne",
+   "title": "실타래와 별 왕관 — 아리아드네와 북쪽왕관자리",
+   "culture": "western",
+   "constellations": [
+    "CrB",
+    "Boo",
+    "Her"
+   ],
+   "minutes": 5,
+   "rev": 1,
+   "file": "corona-borealis-ariadne.json"
+  },
+  {
+   "id": "dakbyeol",
+   "title": "닻별을 따라 돌아온 밤 — 닻별과 북극성",
+   "culture": "korean",
+   "constellations": [
+    "Cas",
+    "UMi",
+    "UMa"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "dakbyeol.json"
+  },
+  {
+   "id": "delphinus-arion",
+   "title": "노래를 사랑한 돌고래 — 아리온과 돌고래자리",
+   "culture": "western",
+   "constellations": [
+    "Del",
+    "Cyg",
+    "Lyr",
+    "Aql"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "delphinus-arion.json"
   },
   {
    "id": "gemini-twins",
@@ -38,6 +113,29 @@
    "file": "gyeonu-jiknyeo.json"
   },
   {
+   "id": "hercules-hydra",
+   "title": "자꾸 자라난 머리 — 헤라클레스와 레르네의 물뱀",
+   "culture": "western",
+   "constellations": [
+    "Hya",
+    "Cnc"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "hercules-hydra.json"
+  },
+  {
+   "id": "jomsaengi-star",
+   "title": "달 곁의 작은 별들 — 좀생이별 보는 밤",
+   "culture": "korean",
+   "constellations": [
+    "Tau"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "jomsaengi-star.json"
+  },
+  {
    "id": "leo-nemea",
    "title": "맨손으로 맞선 사자 — 헤라클레스와 네메아의 사자",
    "culture": "western",
@@ -47,6 +145,18 @@
    "minutes": 4,
    "rev": 1,
    "file": "leo-nemea.json"
+  },
+  {
+   "id": "lyra-orpheus",
+   "title": "노래로 숲을 잠재운 거문고 — 오르페우스와 거문고자리",
+   "culture": "western",
+   "constellations": [
+    "Lyr",
+    "Cyg"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "lyra-orpheus.json"
   },
   {
    "id": "orion-scorpius",
@@ -59,6 +169,19 @@
    "minutes": 4,
    "rev": 1,
    "file": "orion-scorpius.json"
+  },
+  {
+   "id": "pegasus-bellerophon",
+   "title": "하늘을 나는 하얀 말 — 페가수스와 벨레로폰",
+   "culture": "western",
+   "constellations": [
+    "Peg",
+    "And",
+    "Cyg"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "pegasus-bellerophon.json"
   },
   {
    "id": "persephone-virgo",
@@ -86,6 +209,43 @@
    "minutes": 4,
    "rev": 1,
    "file": "perseus-andromeda.json"
+  },
+  {
+   "id": "pisces-aphrodite-eros",
+   "title": "끈으로 묶은 두 마리 물고기 — 아프로디테와 에로스",
+   "culture": "western",
+   "constellations": [
+    "Psc",
+    "Peg",
+    "And",
+    "Aqr"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "pisces-aphrodite-eros.json"
+  },
+  {
+   "id": "pleiades-seven-sisters",
+   "title": "하늘에 모인 일곱 자매 — 플레이아데스",
+   "culture": "western",
+   "constellations": [
+    "Tau",
+    "Ori"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "pleiades-seven-sisters.json"
+  },
+  {
+   "id": "taurus-europa",
+   "title": "하얀 황소의 등을 타고 — 제우스와 에우로페",
+   "culture": "western",
+   "constellations": [
+    "Tau"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "taurus-europa.json"
   },
   {
    "id": "ursa-major-minor",

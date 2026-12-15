@@ -56,6 +56,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLanguage => 'Language';
 
   @override
+  String get homeCountry => 'Country';
+
+  @override
+  String get homeCity => 'City';
+
+  @override
+  String get homePlaceNote =>
+      'No location permission is used. The skies inside the stories are always as seen from Seoul.';
+
+  @override
   String get settingsMode => 'Mode';
 
   @override
@@ -141,6 +151,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storyNext => 'Next';
+
+  @override
+  String get storyListen => 'Read aloud';
+
+  @override
+  String get storyListenStop => 'Stop reading';
+
+  @override
+  String get storyNoVoice =>
+      'This device has no voice for this story\'s language. Please install one in the device settings.';
 
   @override
   String storySceneOf(int current, int total) {

@@ -11,11 +11,11 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   Widget app(Widget home, {Locale locale = const Locale('ko')}) => MaterialApp(
-        locale: locale,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: home,
-      );
+    locale: locale,
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: home,
+  );
 
   void bigScreen(WidgetTester tester) {
     tester.view.physicalSize = const Size(800, 1600);
@@ -30,14 +30,18 @@ void main() {
     final meta = (await tester.runAsync(repo.index))!.firstWhere((s) => s.id == 'gyeonu-jiknyeo');
     final story = (await tester.runAsync(() => repo.load(meta)))!;
 
-    await tester.pumpWidget(app(StoryScreen(
-      meta: meta,
-      data: data,
-      story: story,
-      observer: Observer.seoul,
-      clock: () => DateTime.utc(2026, 12, 15, 13),
-      autoRefresh: false,
-    )));
+    await tester.pumpWidget(
+      app(
+        StoryScreen(
+          meta: meta,
+          data: data,
+          story: story,
+          observer: Observer.seoul,
+          clock: () => DateTime.utc(2026, 12, 15, 13),
+          autoRefresh: false,
+        ),
+      ),
+    );
     await tester.pump();
     expect(find.text(story.scenes.first.title), findsOneWidget);
     expect(find.text('1 / ${story.scenes.length}'), findsOneWidget);
@@ -61,12 +65,16 @@ void main() {
   testWidgets('별자리 카드의 이야기 단추로 이야기 화면이 열린다', (tester) async {
     bigScreen(tester);
     final data = (await tester.runAsync(SkyData.load))!;
-    await tester.pumpWidget(app(SkyScreen(
-      data: data,
-      observer: Observer.seoul,
-      clock: () => DateTime.utc(2026, 12, 15, 13),
-      autoRefresh: false,
-    )));
+    await tester.pumpWidget(
+      app(
+        SkyScreen(
+          data: data,
+          observer: Observer.seoul,
+          clock: () => DateTime.utc(2026, 12, 15, 13),
+          autoRefresh: false,
+        ),
+      ),
+    );
     await tester.pump();
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
     await tester.pump();
@@ -89,17 +97,27 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('영어 로케일에서도 한국어 이야기로 열리고 화면 문구는 영어다', (tester) async {
+  testWidgets('영어 로케일에서는 영어 이야기가 열리고 화면 문구도 영어다', (tester) async {
     bigScreen(tester);
     final data = (await tester.runAsync(SkyData.load))!;
-    final repo = StoryRepository(language: 'en'); // 영어 이야기가 없으면 한국어로 대신한다
+    final repo = StoryRepository(language: 'en');
     final meta = (await tester.runAsync(repo.index))!.first;
     final story = (await tester.runAsync(() => repo.load(meta)))!;
     expect(story.scenes, isNotEmpty);
-    await tester.pumpWidget(app(
-      StoryScreen(meta: meta, data: data, story: story, clock: () => DateTime.utc(2026, 12, 15, 13), autoRefresh: false),
-      locale: const Locale('en'),
-    ));
+    expect(story.lang, 'en');
+    expect(RegExp(r'[가-힣]').hasMatch(story.scenes.first.text.join()), isFalse);
+    await tester.pumpWidget(
+      app(
+        StoryScreen(
+          meta: meta,
+          data: data,
+          story: story,
+          clock: () => DateTime.utc(2026, 12, 15, 13),
+          autoRefresh: false,
+        ),
+        locale: const Locale('en'),
+      ),
+    );
     await tester.pump();
     expect(find.byTooltip('Next'), findsOneWidget);
     expect(find.text('1 / ${story.scenes.length}'), findsOneWidget);

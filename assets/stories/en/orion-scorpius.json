@@ -1,0 +1,143 @@
+{
+ "v": 1,
+ "lang": "en",
+ "id": "orion-scorpius",
+ "title": "Two Who Can Never Meet in the Sky — Orion and the Scorpion",
+ "scenes": [
+  {
+   "title": "The Mighty Hunter",
+   "text": [
+    "Long ago in Greece, there lived a hunter named Orion. He was tall and strong. The animals of the mountains and fields ran away at the sound of his footsteps. No one could handle a bow or a club as well as he could.",
+    "People looked up to Orion. It is said that even Artemis, the goddess of the hunt, admired his skill. But Orion had one weakness. He trusted his own strength too much."
+   ],
+   "sky": {
+    "constellations": [
+     "Ori"
+    ],
+    "stars": [
+     27989,
+     24436
+    ],
+    "caption": "The constellation Orion, with red Betelgeuse and blue-white Rigel",
+    "time": null
+   }
+  },
+  {
+   "title": "Too Much Boasting",
+   "text": [
+    "One day Orion stood in an open field and spoke in a loud voice. He said that there was no animal in the world he could not catch. He said that lions, bears, and wild boars would all tremble before him.",
+    "His words traveled far on the wind. They reached the ears of Gaia, the goddess of the earth, who feeds all living things from beneath the ground. Gaia was silent for a long time. Then, quietly, she made up her mind."
+   ],
+   "sky": {
+    "constellations": [
+     "Ori"
+    ],
+    "stars": [],
+    "caption": "The hunter with three stars in a row at his waist",
+    "time": null
+   }
+  },
+  {
+   "title": "A Small Visitor from the Earth",
+   "text": [
+    "What Gaia called up from under the ground was not a huge monster. It was one scorpion, no bigger than the palm of a hand. The scorpion broke through the earth and climbed up. It hid itself in the tall grass and waited for Orion to pass by.",
+    "Big and strong is not the only way to be powerful. At the tip of the little scorpion's tail was a stinger. Not even the greatest hero could stand against its poison."
+   ],
+   "sky": {
+    "constellations": [
+     "Sco"
+    ],
+    "stars": [
+     80763
+    ],
+    "caption": "The constellation Scorpius, with red Antares",
+    "time": "07-15 22:00"
+   }
+  },
+  {
+   "title": "One Single Sting",
+   "text": [
+    "Orion walked across the field and suspected nothing. Just then the scorpion sprang out of the grass and stung him on the heel. Orion tried to lift his club, but the poison had already spread through his whole body.",
+    "So the hunter who could shake mountains fell down. It is said that only then did Orion understand how light and empty his boasting had been."
+   ],
+   "sky": {
+    "constellations": [
+     "Ori"
+    ],
+    "stars": [],
+    "caption": "The fallen hunter",
+    "time": null
+   }
+  },
+  {
+   "title": "The Decision of Zeus",
+   "text": [
+    "Zeus, the king of the sky, looked down on all this. He felt sorry for Orion's great skill. But he could not treat the scorpion's task as a small thing either. So Zeus lifted both Orion and the scorpion into the sky as constellations.",
+    "But one worry remained. If he placed the two close together, they might begin to fight again. So Zeus set them on opposite sides of the sky."
+   ],
+   "sky": {
+    "constellations": [
+     "Ori"
+    ],
+    "stars": [
+     26727,
+     26311,
+     25930
+    ],
+    "caption": "The three stars of the hunter's belt",
+    "time": null
+   }
+  },
+  {
+   "title": "The Sky Where They Chase Each Other",
+   "text": [
+    "That is why Orion and Scorpius still cannot be seen together in the same sky. When Scorpius climbs over the eastern horizon, Orion sinks in the west, as if he were running away. Orion rules the winter sky. The Scorpion rules the summer sky.",
+    "The two constellations share one thing. Betelgeuse, on Orion's shoulder, and Antares, in the Scorpion's heart, both shine red. Find Orion in winter and the Scorpion in summer, and compare the two red stars."
+   ],
+   "sky": {
+    "constellations": [
+     "Sco"
+    ],
+    "stars": [
+     80763
+    ],
+    "caption": "The scorpion of the summer sky, red Antares",
+    "time": "07-15 22:00"
+   }
+  }
+ ],
+ "parents": [
+  {
+   "title": "Sources and versions of the tale",
+   "body": [
+    "There are many stories about the death of Orion. The story above follows the version in which Gaia sent the scorpion after Orion boasted. In other versions he is struck by an arrow from Artemis, or the one who sends the scorpion is Hera or Artemis."
+   ]
+  },
+  {
+   "title": "Why they never rise together in the real sky",
+   "body": [
+    "The two constellations lie in almost opposite directions in the sky. So when one comes up over the horizon, the other goes down. Orion appears in the southern sky on winter evenings. Scorpius appears low in the southern sky on summer evenings. In Korea, Scorpius hangs low, so it is best to look for it from a place with an open view to the south."
+   ]
+  },
+  {
+   "title": "Two red stars",
+   "body": [
+    "Betelgeuse and Antares are both old, swollen red stars (red supergiants). The name Antares is said to mean \"rival of Mars (Ares)\". This is because its red color is like that of Mars."
+   ]
+  },
+  {
+   "title": "Finding them in the sky",
+   "body": [
+    "On a winter evening, look in the southern sky for three stars standing in a row. That is Orion's belt. The red star at the upper left is Betelgeuse. The blue-white star at the lower right is Rigel."
+   ]
+  }
+ ],
+ "culture": "western",
+ "constellations": [
+  "Ori",
+  "Sco"
+ ],
+ "minutes": 4,
+ "rev": 1,
+ "skyTime": "01-15 22:00"
+}

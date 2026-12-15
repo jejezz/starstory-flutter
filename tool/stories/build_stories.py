@@ -94,11 +94,11 @@ def paragraphs(lines: list) -> list:
     return out
 
 
-def parse(file: Path, constellations: set, hips: set) -> dict:
+def parse(file: Path, constellations: set, hips: set, lang: str = "ko") -> dict:
     lines = file.read_text(encoding="utf-8").splitlines()
     if not lines or not lines[0].startswith("# "):
         fail(file, "첫 줄은 '# 제목'이어야 합니다")
-    story = {"v": 1, "id": file.stem, "title": lines[0][2:].strip(), "scenes": [], "parents": []}
+    story = {"v": 1, "lang": lang, "id": file.stem, "title": lines[0][2:].strip(), "scenes": [], "parents": []}
     meta, i = {}, 1
     while i < len(lines) and lines[i].strip() != "---":
         m = re.match(r"-\s*([^:]+):\s*(.*)$", lines[i])
@@ -126,11 +126,11 @@ def parse(file: Path, constellations: set, hips: set) -> dict:
         elif current is not None:
             current["lines"].append(ln)
     for sec in sections:
-        if sec["heading"].startswith("부모님께"):
+        if sec["heading"].startswith(("부모님께", "For parents")):
             note = None
             for ln in sec["lines"]:
                 s = ln.strip()
-                if not s or s == "---" or s.startswith("*초안"):
+                if not s or s == "---" or s.startswith(("*초안", "*Draft")):
                     continue
                 m = re.match(r"\*\*(.+?)\*\*\s*—\s*(.*)$", s)
                 if m:
@@ -157,7 +157,7 @@ def parse(file: Path, constellations: set, hips: set) -> dict:
     if not story["scenes"]:
         fail(file, "장면이 없습니다")
     if not story["parents"]:
-        fail(file, "'## 부모님께' 구역이 없습니다")
+        fail(file, "'## 부모님께' (영어는 '## For parents') 구역이 없습니다")
     return story
 
 
@@ -172,7 +172,7 @@ def main() -> None:
     for lang_dir in sorted(p for p in SRC.iterdir() if p.is_dir()):
         index = []
         for file in sorted(lang_dir.glob("*.md")):
-            story = parse(file, constellations, hips)
+            story = parse(file, constellations, hips, lang_dir.name)
             dump(OUT / lang_dir.name / f"{story['id']}.json", story)
             index.append({k: story[k] for k in ("id", "title", "culture", "constellations", "minutes", "rev")}
                          | {"file": f"{story['id']}.json"})

@@ -9,7 +9,12 @@ import 'package:star_story/theme/app_theme.dart';
 
 void main() {
   Future<Brightness?> statusBarIcons(WidgetTester tester, ThemeData theme) async {
-    await tester.pumpWidget(MaterialApp(theme: theme, home: Scaffold(appBar: AppBar())));
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: theme,
+        home: Scaffold(appBar: AppBar()),
+      ),
+    );
     await tester.pump();
     return SystemChrome.latestStyle?.statusBarIconBrightness;
   }

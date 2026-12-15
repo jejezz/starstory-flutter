@@ -19,10 +19,13 @@ void main() {
       index = await repo.index();
     });
 
-    test('목록에 이야기 여덟 편이 있고 서양 여섯 한국 둘로 나뉜다', () {
-      expect(index, hasLength(8));
-      expect(index.where((s) => s.culture == StoryCulture.western), hasLength(6));
-      expect(index.where((s) => s.culture == StoryCulture.korean).map((s) => s.id), unorderedEquals(['gyeonu-jiknyeo', 'bukdu-namdu']));
+    test('목록에 이야기 스물한 편이 있고 서양 열여섯 한국 다섯으로 나뉜다', () {
+      expect(index, hasLength(21));
+      expect(index.where((s) => s.culture == StoryCulture.western), hasLength(16));
+      expect(
+        index.where((s) => s.culture == StoryCulture.korean).map((s) => s.id),
+        unorderedEquals(['gyeonu-jiknyeo', 'bukdu-namdu', 'jomsaengi-star', 'dakbyeol', 'chilseong-brothers']),
+      );
       expect(index.map((s) => s.id), containsAll(['perseus-andromeda', 'gyeonu-jiknyeo']));
       expect(index.firstWhere((s) => s.id == 'gyeonu-jiknyeo').culture, StoryCulture.korean);
       expect(index.firstWhere((s) => s.id == 'perseus-andromeda').culture, StoryCulture.western);
@@ -66,19 +69,26 @@ void main() {
 
     test('별자리별로 이야기를 모은다', () {
       final map = StoryRepository.byConstellation(index);
-      expect(map['Lyr']!.map((s) => s.id), ['gyeonu-jiknyeo']);
-      expect(map['Per']!.map((s) => s.id), ['perseus-andromeda']);
-      expect(map['Ori']!.map((s) => s.id), ['orion-scorpius']);
+      expect(map['Lyr']!.map((s) => s.id), containsAll(['gyeonu-jiknyeo', 'lyra-orpheus']));
+      expect(map['Per']!.map((s) => s.id), contains('perseus-andromeda'));
+      expect(map['Ori']!.map((s) => s.id), contains('orion-scorpius'));
       expect(map['Sgr']!.map((s) => s.id), ['bukdu-namdu']);
-      expect(map['UMa']!.map((s) => s.id), unorderedEquals(['ursa-major-minor', 'bukdu-namdu']));
-      expect(map['Tau'], isNull, reason: '이야기가 없는 별자리');
+      expect(map['UMa']!.map((s) => s.id), containsAll(['ursa-major-minor', 'bukdu-namdu', 'chilseong-brothers']));
+      expect(map['Tau']!.map((s) => s.id), containsAll(['taurus-europa', 'pleiades-seven-sisters', 'jomsaengi-star']));
+      expect(map['Vul'], isNull, reason: '이야기가 없는 별자리');
     });
   });
 
   test('알 수 없는 문화는 오류', () {
     expect(
       () => StoryMeta.fromJson({
-        'id': 'x', 'title': 't', 'culture': 'martian', 'constellations': [], 'minutes': 1, 'rev': 1, 'file': 'x.json',
+        'id': 'x',
+        'title': 't',
+        'culture': 'martian',
+        'constellations': [],
+        'minutes': 1,
+        'rev': 1,
+        'file': 'x.json',
       }),
       throwsFormatException,
     );

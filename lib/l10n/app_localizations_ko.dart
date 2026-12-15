@@ -56,6 +56,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsLanguage => '언어';
 
   @override
+  String get homeCountry => '나라';
+
+  @override
+  String get homeCity => '도시';
+
+  @override
+  String get homePlaceNote => '위치 권한은 쓰지 않아요. 이야기 속 하늘은 언제나 서울 기준이에요.';
+
+  @override
   String get settingsMode => '모드';
 
   @override
@@ -141,6 +150,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get storyNext => '다음';
+
+  @override
+  String get storyListen => '이야기 들려주기';
+
+  @override
+  String get storyListenStop => '멈추기';
+
+  @override
+  String get storyNoVoice => '이 기기에 이 이야기를 읽어 줄 음성이 없어요. 기기 설정에서 음성을 내려받아 주세요.';
 
   @override
   String storySceneOf(int current, int total) {

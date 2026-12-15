@@ -1,0 +1,138 @@
+{
+ "v": 1,
+ "lang": "en",
+ "id": "bukdu-namdu",
+ "title": "Nineteen Made Ninety — The Northern Dipper and the Southern Dipper",
+ "scenes": [
+  {
+   "title": "The Words About Nineteen",
+   "text": [
+    "Long ago, in a certain village, there lived a clever boy. One day he met a fortune teller who was famous for reading faces. The fortune teller looked at the boy's face for a long time. Then, with a sorry look, he said that this child would hardly live past nineteen.",
+    "The boy was badly shocked. He went home and told his parents what he had heard. The whole family sighed all night long."
+   ],
+   "sky": {
+    "constellations": [
+     "UMa"
+    ],
+    "stars": [],
+    "caption": "The Big Dipper",
+    "time": null
+   }
+  },
+  {
+   "title": "The Fortune Teller's Advice",
+   "text": [
+    "The next day the boy went back to the fortune teller and begged to know whether there was any way to live. The fortune teller thought for a long while. Then he told the boy one thing he could try.",
+    "Beyond the mountain, under a big tree, there would be two old men playing a board game called baduk. The boy was to set down rice wine and dried meat quietly beside them. But he must not say a single word. He must wait beside them until they had eaten it all."
+   ],
+   "sky": {
+    "constellations": [
+     "UMa"
+    ],
+    "stars": [],
+    "caption": "The seven stars of the northern sky",
+    "time": null
+   }
+  },
+  {
+   "title": "The Old Men Lost in Their Game",
+   "text": [
+    "The boy packed the wine and the dried meat and crossed the mountain. Sure enough, under a big tree, two old men sat facing each other, playing baduk. One old man sat facing north, and the other sat facing south.",
+    "Without a word, the boy placed the wine and the meat beside the two old men. They were so lost in their game that they picked up the food in front of them without thinking, and ate it."
+   ],
+   "sky": {
+    "constellations": [
+     "Sgr"
+    ],
+    "stars": [],
+    "caption": "The six stars of the southern sky",
+    "time": "08-01 22:00"
+   }
+  },
+  {
+   "title": "The Old Men Notice at Last",
+   "text": [
+    "When one game was over and they raised their heads, the old men finally saw the boy sitting beside them. The wine and the meat were already gone.",
+    "The old men looked at each other with troubled faces. They could not eat a stranger's food and then act as if nothing had happened. They asked the boy what had brought him there. Only then did he open his mouth and tell them all about his trouble."
+   ],
+   "sky": {
+    "constellations": [
+     "UMa",
+     "Sgr"
+    ],
+    "stars": [],
+    "caption": "The two old men of the north and the south",
+    "time": "06-20 23:00"
+   }
+  },
+  {
+   "title": "The Life That Was Rewritten",
+   "text": [
+    "The old man who sat in the north was the one who looked after the deaths of people. The old man who sat in the south was the one who looked after their lives. The two took out the book in which the lifespans of people were written, and searched for the boy's name. There it said nineteen.",
+    "The old man looked at the book for a long time. Then he picked up a brush. He rewrote the word nineteen as ninety. The boy bowed deeply to them, and the old men, without a word, turned their eyes back to the game board."
+   ],
+   "sky": {
+    "constellations": [
+     "UMa"
+    ],
+    "stars": [
+     54061,
+     67301
+    ],
+    "caption": "The two ends of the Big Dipper's bowl",
+    "time": null
+   }
+  },
+  {
+   "title": "The Two Old Men in the Sky",
+   "text": [
+    "After that, it is said, the boy lived a long and healthy life, until he was ninety years old. People came to believe that the two old men were the Big Dipper in the northern sky and the Southern Dipper in the southern sky. They believed that the Big Dipper looks after the deaths of people, and the Southern Dipper looks after their lives.",
+    "So the elders of long ago put their whole hearts into prayers to the Seven Star spirit, hoping that their children would live long. Tonight, look for the seven stars in the northern sky, and in summer, look for the six stars in the southern sky."
+   ],
+   "sky": {
+    "constellations": [
+     "Sgr"
+    ],
+    "stars": [
+     92855
+    ],
+    "caption": "The Southern Dipper, the stars that look after human life",
+    "time": "08-01 22:00"
+   }
+  }
+ ],
+ "parents": [
+  {
+   "title": "Roots of the story",
+   "body": [
+    "This tale shares its main thread with the story of Guan Lu in the Chinese book Soushenji. It is known that the story came from China, met the Korean Seven Star faith, and was passed on again. Details differ from one telling to another, such as the look of the old men who play the board game and the way the lifespan is rewritten."
+   ]
+  },
+  {
+   "title": "The Seven Star faith",
+   "body": [
+    "In Korean folk belief, the Big Dipper was called Chilseongnim, the Seven Star spirit, and was especially the object of prayers for the health and long life of children. There was a custom of setting up a Chilseong altar on the soy-jar terrace or in the kitchen and offering devotion there. The Chilseonggak, a small shrine hall in Buddhist temples, is also linked to the same belief."
+   ]
+  },
+  {
+   "title": "The Southern Dipper",
+   "body": [
+    "East Asians called the small dipper shape made by six stars of Sagittarius (mainly Phi, Lambda, Mu, Sigma, Tau, and Zeta) Namdu Yukseong, the Six Stars of the Southern Dipper. In Western star stories it is part of Sagittarius, but in East Asia it was thought of as the stars tied to human life. It can be found low in the southern sky on summer evenings."
+   ]
+  },
+  {
+   "title": "Finding them in the sky",
+   "body": [
+    "The Big Dipper is a ladle shape of seven stars that can be seen in the northern sky all year round. The Southern Dipper is a small ladle low in the southern sky in summer, set in the opposite direction."
+   ]
+  }
+ ],
+ "culture": "korean",
+ "constellations": [
+  "UMa",
+  "Sgr"
+ ],
+ "minutes": 4,
+ "rev": 1,
+ "skyTime": "04-20 22:00"
+}

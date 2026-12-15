@@ -182,6 +182,24 @@ abstract class AppLocalizations {
   /// **'언어'**
   String get settingsLanguage;
 
+  /// No description provided for @homeCountry.
+  ///
+  /// In ko, this message translates to:
+  /// **'나라'**
+  String get homeCountry;
+
+  /// No description provided for @homeCity.
+  ///
+  /// In ko, this message translates to:
+  /// **'도시'**
+  String get homeCity;
+
+  /// No description provided for @homePlaceNote.
+  ///
+  /// In ko, this message translates to:
+  /// **'위치 권한은 쓰지 않아요. 이야기 속 하늘은 언제나 서울 기준이에요.'**
+  String get homePlaceNote;
+
   /// No description provided for @settingsMode.
   ///
   /// In ko, this message translates to:
@@ -349,6 +367,24 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'다음'**
   String get storyNext;
+
+  /// No description provided for @storyListen.
+  ///
+  /// In ko, this message translates to:
+  /// **'이야기 들려주기'**
+  String get storyListen;
+
+  /// No description provided for @storyListenStop.
+  ///
+  /// In ko, this message translates to:
+  /// **'멈추기'**
+  String get storyListenStop;
+
+  /// No description provided for @storyNoVoice.
+  ///
+  /// In ko, this message translates to:
+  /// **'이 기기에 이 이야기를 읽어 줄 음성이 없어요. 기기 설정에서 음성을 내려받아 주세요.'**
+  String get storyNoVoice;
 
   /// No description provided for @storySceneOf.
   ///

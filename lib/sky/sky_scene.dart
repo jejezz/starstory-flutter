@@ -33,9 +33,9 @@ typedef FocusView = ({double azimuth, double altitude, double fov});
 
 class SkyScene {
   SkyScene({required this.data, required DateTime date})
-      : starVectors = Float64List(data.stars.length * 3),
-        labelVectors = Float64List(data.constellations.length * 3),
-        lineVectors = [] {
+    : starVectors = Float64List(data.stars.length * 3),
+      labelVectors = Float64List(data.constellations.length * 3),
+      lineVectors = [] {
     final jd = julianDate(date);
     void fill(double ra, double dec, Float64List out, int at) {
       final p = precess(ra, dec, jd);

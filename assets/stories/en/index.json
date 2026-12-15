@@ -1,0 +1,263 @@
+{
+ "v": 1,
+ "stories": [
+  {
+   "id": "aquila-ganymede",
+   "title": "The Boy Who Pours the Cup of the Sky — Ganymede and the Eagle",
+   "culture": "western",
+   "constellations": [
+    "Aql",
+    "Aqr"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "aquila-ganymede.json"
+  },
+  {
+   "id": "aries-golden-fleece",
+   "title": "The Golden Ram Who Flew Across the Sky — Aries and the Golden Fleece",
+   "culture": "western",
+   "constellations": [
+    "Ari"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "aries-golden-fleece.json"
+  },
+  {
+   "id": "bukdu-namdu",
+   "title": "Nineteen Made Ninety — The Northern Dipper and the Southern Dipper",
+   "culture": "korean",
+   "constellations": [
+    "UMa",
+    "Sgr"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "bukdu-namdu.json"
+  },
+  {
+   "id": "chilseong-brothers",
+   "title": "The Stepping Stones for Mother's Feet — The Seven Brothers Who Became the Big Dipper",
+   "culture": "korean",
+   "constellations": [
+    "UMa",
+    "UMi"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "chilseong-brothers.json"
+  },
+  {
+   "id": "corona-borealis-ariadne",
+   "title": "A Ball of Thread and a Crown of Stars — Ariadne and the Northern Crown",
+   "culture": "western",
+   "constellations": [
+    "CrB",
+    "Boo",
+    "Her"
+   ],
+   "minutes": 5,
+   "rev": 1,
+   "file": "corona-borealis-ariadne.json"
+  },
+  {
+   "id": "dakbyeol",
+   "title": "The Night the Anchor Star Led Them Home — Dakbyeol and the Pole Star",
+   "culture": "korean",
+   "constellations": [
+    "Cas",
+    "UMi",
+    "UMa"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "dakbyeol.json"
+  },
+  {
+   "id": "delphinus-arion",
+   "title": "The Dolphin Who Loved a Song — Arion and Delphinus",
+   "culture": "western",
+   "constellations": [
+    "Del",
+    "Cyg",
+    "Lyr",
+    "Aql"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "delphinus-arion.json"
+  },
+  {
+   "id": "gemini-twins",
+   "title": "Brothers Together in the Sky — Castor and Pollux",
+   "culture": "western",
+   "constellations": [
+    "Gem"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "gemini-twins.json"
+  },
+  {
+   "id": "gyeonu-jiknyeo",
+   "title": "Once a Year, the Magpie Bridge — Gyeonu and Jiknyeo",
+   "culture": "korean",
+   "constellations": [
+    "Lyr",
+    "Aql",
+    "Cyg"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "gyeonu-jiknyeo.json"
+  },
+  {
+   "id": "hercules-hydra",
+   "title": "The Head That Kept Growing Back — Heracles and the Water Serpent of Lerna",
+   "culture": "western",
+   "constellations": [
+    "Hya",
+    "Cnc"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "hercules-hydra.json"
+  },
+  {
+   "id": "jomsaengi-star",
+   "title": "The Little Stars Beside the Moon — Watching the Jomsaengi",
+   "culture": "korean",
+   "constellations": [
+    "Tau"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "jomsaengi-star.json"
+  },
+  {
+   "id": "leo-nemea",
+   "title": "The Lion Met with Bare Hands: Heracles and the Nemean Lion",
+   "culture": "western",
+   "constellations": [
+    "Leo"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "leo-nemea.json"
+  },
+  {
+   "id": "lyra-orpheus",
+   "title": "The Lyre That Hushed the Forest — Orpheus and the Lyre in the Sky",
+   "culture": "western",
+   "constellations": [
+    "Lyr",
+    "Cyg"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "lyra-orpheus.json"
+  },
+  {
+   "id": "orion-scorpius",
+   "title": "Two Who Can Never Meet in the Sky — Orion and the Scorpion",
+   "culture": "western",
+   "constellations": [
+    "Ori",
+    "Sco"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "orion-scorpius.json"
+  },
+  {
+   "id": "pegasus-bellerophon",
+   "title": "The White Horse That Flew Among the Stars — Pegasus and Bellerophon",
+   "culture": "western",
+   "constellations": [
+    "Peg",
+    "And",
+    "Cyg"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "pegasus-bellerophon.json"
+  },
+  {
+   "id": "persephone-virgo",
+   "title": "The Story That Made the Seasons: Demeter and Persephone",
+   "culture": "western",
+   "constellations": [
+    "Vir"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "persephone-virgo.json"
+  },
+  {
+   "id": "perseus-andromeda",
+   "title": "The Chained Princess Who Became a Star — Perseus and Andromeda",
+   "culture": "western",
+   "constellations": [
+    "Cas",
+    "Cet",
+    "Per",
+    "And",
+    "Cep",
+    "Peg"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "perseus-andromeda.json"
+  },
+  {
+   "id": "pisces-aphrodite-eros",
+   "title": "Two Fish Tied Together — Aphrodite and Eros",
+   "culture": "western",
+   "constellations": [
+    "Psc",
+    "Peg",
+    "And",
+    "Aqr"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "pisces-aphrodite-eros.json"
+  },
+  {
+   "id": "pleiades-seven-sisters",
+   "title": "Seven Sisters in the Sky — The Pleiades",
+   "culture": "western",
+   "constellations": [
+    "Tau",
+    "Ori"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "pleiades-seven-sisters.json"
+  },
+  {
+   "id": "taurus-europa",
+   "title": "On the Back of a White Bull — Zeus and Europa",
+   "culture": "western",
+   "constellations": [
+    "Tau"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "taurus-europa.json"
+  },
+  {
+   "id": "ursa-major-minor",
+   "title": "The Bears That Never Rest — Callisto and Arcas",
+   "culture": "western",
+   "constellations": [
+    "UMa",
+    "UMi"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "ursa-major-minor.json"
+  }
+ ]
+}

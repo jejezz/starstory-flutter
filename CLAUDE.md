@@ -13,7 +13,8 @@ https://github.com/jejezz/application-release-templates/tree/main/conventions
   위치는 쓰더라도 기기 안에서만 계산하고, 권한은 대략적 위치(coarse)만 요청한다. 새 SDK를 넣기 전에 이 원칙을 먼저 확인한다.
 - **카메라·ARCore 미사용**: 하늘은 위치·시각으로 계산해 직접 그린다. 폰을 들어 보는 모드는 나중에 센서(회전 벡터)만으로 추가한다.
 - 콘텐츠(이야기 문장)는 직접 쓴다. 출간된 번역·각색본의 문장과 그림은 가져오지 않는다. 한국 별자리·설화는 근거 출처를 남긴다.
-- 아이콘은 임시 별 글리프다 (`assets/icon/source_glyph.png`). Icons8 글리프로 교체 예정.
+- 아이콘 소품은 직접 그린 "별과 펼친 책" 글리프다(`python tool/icon/make_glyph.py` → `assets/icon/source_glyph.png`). 판 hue는 356°로 고정(해시값 332°는 allwinner-phoenix 336°와 겹침). 다시 만들 때: `python tool/icon/generate_icons.py tool/icon/icons8-grinning-cat-1024.png` (유료 고양이 원본은 gitignore, 커밋 금지). Icons8 글리프로 바꾸려면 `source_glyph.png`만 교체하고 같은 명령을 실행한다.
+- README 스크린샷·데모는 영어 UI로 Windows 앱 창을 캡처해 `tool/readme/frame.py`로 다듬었다(창 바깥 투명 테두리 8px는 미리 잘라낸다). `docs/screenshots/raw/`에 원본이 있다.
 - `tool/icon/icons8-grinning-cat-1024.png`는 유료 원본이라 커밋하지 않는다(.gitignore).
 
 ## 하늘 데이터
@@ -54,4 +55,24 @@ https://github.com/jejezz/application-release-templates/tree/main/conventions
 - 앱은 기준 별(anchors)들이 화면에서 있는 곳에 맞춰 그림을 회전·확대·이동한다(`lib/sky/constellation_art.dart`, 닮음 변환 최소제곱). 렌더링은 `flutter_svg`.
 - 그림 규칙(flutter_svg 호환): `<g> <path> <ellipse> <circle> <rect> <polygon> <polyline> <defs> <use> 그라디언트`, fill/stroke/opacity/transform 만. style·filter·mask·clipPath·text·image·외부 참조 금지. 배경색으로 덮지 않고, 몸 전체를 `<g opacity>` 한 겹에 넣어 반투명으로 고르게 하며 테두리는 그 안에서 맨 아래 층으로 그린다.
 - 새 별자리 그림 만들기: `python3 tool/art/make_tasks.py <작업폴더> <id...>` 로 별 좌표(task.json)와 `render.py` 를 만들고, 그린 조각을 `render.py <폴더> 조각.svg out.png` 로 별 위에 얹어 보며 다듬는다. 이번 17개는 Opus 모델로 그렸다(모두 직접 그린 그림이라 외부 저작권 없음).
+- **지금은 그림을 끈다**(`showConstellationArt = false`, `constellation_art.dart`). 앱을 완성한 뒤 그림 문제를 다시 정한다. 후보: 하늘과 떼어 카드에 보여 주기, 선을 이어 가는 애니메이션, 생성 AI·외주 그림. 큰곰·사자·페가수스는 옛 도판(Urania's Mirror, 퍼블릭 도메인)을 `tool/art/plate.py` 로 변환해 시험했다.
 - 이야기에 나오는 별자리에 그림이 없으면 `test/constellation_art_test.dart` 가 실패한다.
+
+## 낭독(TTS)
+- `lib/stories/narrator.dart`: `Narrator` 인터페이스와 `DeviceNarrator`(flutter_tts, 기기 음성, ko-KR, 속도 0.45). 글을 밖으로 보내지 않는다. 시험에서는 가짜를 끼운다(`test/narration_test.dart`).
+- 이야기 화면 아래 줄의 재생 단추: 현재 장면부터 제목·문단을 차례로 읽고 장면을 자동으로 넘긴다. 부모님 칸은 읽지 않는다. 직접 넘기면 그 장면부터 다시 읽는다.
+- 안드로이드는 `<queries>` 에 `TTS_SERVICE` 가 있어야 음성 엔진이 보인다(매니페스트에 넣어 둠).
+
+## 영어 이야기
+- `content/stories/en/*.md` (한국어와 같은 id·장면 수·하늘 표기, 문장만 영어). `build_stories.py` 가 `assets/stories/en/` 를 만들고 JSON 에 `lang` 을 넣는다. 부모님 칸 제목은 `## For parents`.
+- 앱은 화면 언어(`Localizations.localeOf`)로 이야기를 읽고, 없는 언어는 한국어로 대신한다. 낭독 음성은 이야기의 `lang` 으로 고른다(ko-KR / en-US).
+- 영어 원고는 한국어 원고를 번역한 것이다(고유 신화·설화의 영어 표기). 출시 전 영어 원어민 검수가 필요하다.
+
+## 도시 선택
+- `lib/sky/place.dart`: 나라 13곳(`Country`)과 도시 23곳(`Place`, 좌표 내장, 위치 권한·네트워크 없음). 메인 화면의 `PlacePicker`(`lib/sky/place_picker.dart`, 나라→도시 드롭다운)에서 고르고 `AppSettings.place`(키 `place_id`)에 저장한다. 설정 창에는 두지 않는다. 하늘 화면(`SkyScreen`)만 고른 도시를 쓴다.
+- 이야기 속 하늘은 언제나 서울 기준(`Observer.seoul`) — 이야기의 하늘 때와 별자리 가시성 시험이 서울 기준이다.
+- 일광절약시간이 있는 도시는 `utcOffsetHours` 가 null 이라 현지 시각을 적지 않고 날짜만 적는다(시간대 데이터베이스를 넣지 않았다).
+
+## 이야기 추가 방법
+- 이야기는 한국어(`content/stories/ko`)와 영어(`content/stories/en`) 쌍으로 쓴다. 하늘 가시성은 `PYTHONIOENCODING=utf-8 python tool/stories/sky_check.py alt "MM-DD HH:MM" <별자리...>` 로 먼저 본다(서울 기준, 15도 이상 권장). `star <이름>` 으로 별 번호, `ids` 로 별자리 약호를 찾는다.
+- 현재 21편(서양 16, 한국 5). 새 원고는 구전·신화 출처 확인이 끝나지 않았다(원고 끝 `초안 메모` 참고). 출시 전 검수 필요: 좀생이별 속담의 지역별 차이, 닻별·칠성 이본, 영어 원어민 검수.

@@ -1,0 +1,142 @@
+{
+ "v": 1,
+ "lang": "en",
+ "id": "delphinus-arion",
+ "title": "The Dolphin Who Loved a Song — Arion and Delphinus",
+ "scenes": [
+  {
+   "title": "Arion the Singer",
+   "text": [
+    "Long ago in Greece there lived a singer named Arion. He played the harp and sang, and his voice warmed the heart of everyone who heard it. He traveled to faraway lands to sing, and he won many prizes."
+   ],
+   "sky": {
+    "constellations": [
+     "Del"
+    ],
+    "stars": [],
+    "caption": "The small dolphin, like a leap on a summer night sea",
+    "time": null
+   }
+  },
+  {
+   "title": "A Ship Toward Home",
+   "text": [
+    "One day Arion boarded a ship to sail home with the treasure he had won. The sea was calm and the sky was clear.",
+    "But the people on the ship began to want his treasure. They told him to hand it over and jump into the sea. Arion was afraid, but he answered calmly."
+   ],
+   "sky": {
+    "constellations": [
+     "Del"
+    ],
+    "stars": [],
+    "caption": "Delphinus above the sea",
+    "time": null
+   }
+  },
+  {
+   "title": "The Last Song",
+   "text": [
+    "Arion asked to sing just one last song. The people agreed to let him do that much.",
+    "Arion stood at the front of the ship, holding his harp, and he sang. The song spread far over the clear sea. When it ended, Arion, still holding his harp, threw himself into the water."
+   ],
+   "sky": {
+    "constellations": [
+     "Lyr"
+    ],
+    "stars": [
+     91262
+    ],
+    "caption": "Vega in the Lyre",
+    "time": null
+   }
+  },
+  {
+   "title": "The Dolphin Who Heard",
+   "text": [
+    "But deep in the water there was a dolphin who had heard Arion's song. The dolphin loved it very much. So he carried Arion, who had fallen into the sea, on his back.",
+    "Arion was surprised, but soon he held on tight. The dolphin swam on through the waves."
+   ],
+   "sky": {
+    "constellations": [
+     "Del"
+    ],
+    "stars": [
+     101958
+    ],
+    "caption": "Sualocin, a star of Delphinus",
+    "time": null
+   }
+  },
+  {
+   "title": "Safe on Shore",
+   "text": [
+    "The dolphin took Arion safely to the shore. Arion thanked him deeply. Soon he went to the king of that land and told him what had happened.",
+    "Not long after, the ship reached the harbor. The king told the sailors Arion's story, and it is said that they were ashamed and were sorry for what they had done."
+   ],
+   "sky": {
+    "constellations": [
+     "Del",
+     "Cyg"
+    ],
+    "stars": [],
+    "caption": "The dolphin and the swan beside the Milky Way",
+    "time": null
+   }
+  },
+  {
+   "title": "The Dolphin in the Sky",
+   "text": [
+    "The dolphin who loved a song became a constellation in the sky. This is Delphinus. It is easy to find, because it has four small stars in a little diamond and one more star for a tail.",
+    "Near Delphinus are Lyra, Cygnus, and Aquila. People long ago said that Arion's harp also became stars, and that this is Lyra. On a late-summer evening, try to find them in the southern sky."
+   ],
+   "sky": {
+    "constellations": [
+     "Del",
+     "Lyr",
+     "Cyg",
+     "Aql"
+    ],
+    "stars": [
+     101958,
+     101769
+    ],
+    "caption": "Delphinus and its neighbors in the summer sky",
+    "time": null
+   }
+  }
+ ],
+ "parents": [
+  {
+   "title": "Where this differs from the sources",
+   "body": [
+    "Some parts were softened for children.",
+    "In the sources (Herodotus's Histories, Book 1, and Hyginus's Astronomy), the sailors threaten Arion that he must jump into the sea or be killed on shore. The story above softens this to wanting his treasure.",
+    "In some versions the sailors are later punished by the king. The story says only that they were sorry.",
+    "Herodotus says Arion was a court singer for Periander, king of Corinth, and was returning from Sicily and Italy. The story shortens this.",
+    "The dolphin becoming a constellation appears in later writers such as Hyginus."
+   ]
+  },
+  {
+   "title": "Finding it in the sky",
+   "body": [
+    "Below the line between Vega and Altair in the Summer Triangle, look for the little diamond of Delphinus. It is small, but it sits beside the Milky Way and stands out fairly well."
+   ]
+  },
+  {
+   "title": "In the real sky",
+   "body": [
+    "The two stars Sualocin and Rotanev appeared in a star catalog in 1814, from the astronomer Niccolo Cacciatore. It is said that read backward they spell the Latin form of his name, Nicolaus Venator. They look like ancient names, but they are in fact fairly recent."
+   ]
+  }
+ ],
+ "culture": "western",
+ "constellations": [
+  "Del",
+  "Cyg",
+  "Lyr",
+  "Aql"
+ ],
+ "minutes": 4,
+ "rev": 1,
+ "skyTime": "09-01 21:00"
+}

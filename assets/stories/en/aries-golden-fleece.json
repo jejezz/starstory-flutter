@@ -1,0 +1,132 @@
+{
+ "v": 1,
+ "lang": "en",
+ "id": "aries-golden-fleece",
+ "title": "The Golden Ram Who Flew Across the Sky — Aries and the Golden Fleece",
+ "scenes": [
+  {
+   "title": "The Stepmother's Bad Plan",
+   "text": [
+    "Long ago in Greece there lived a brother and sister named Phrixus and Helle. They had lost their mother when they were small, and their stepmother did not love them.",
+    "The stepmother made a bad plan to push the children into danger. All at once, the two of them could no longer be safe at home."
+   ],
+   "sky": {
+    "constellations": [
+     "Ari"
+    ],
+    "stars": [],
+    "caption": "Aries in the autumn sky",
+    "time": null
+   }
+  },
+  {
+   "title": "The Golden Ram Comes Down",
+   "text": [
+    "Then a great ram with golden wool came down from the sky. He had no wings, yet he could fly among the clouds. It is said that the gods took pity on the children and sent him.",
+    "The ram bent low, as if inviting the two to climb on his back. The brother and sister held tight to his warm wool. The ram rose high, cutting through the wind."
+   ],
+   "sky": {
+    "constellations": [
+     "Ari"
+    ],
+    "stars": [
+     9884
+    ],
+    "caption": "Hamal, the brightest star of Aries",
+    "time": null
+   }
+  },
+  {
+   "title": "Across the Sea",
+   "text": [
+    "The ram flew east. Mountains and fields passed beneath him, and soon a blue sea appeared. The wind was strong, and it was very hard for the two children.",
+    "Helle had been holding on for a long time and was tired. The sea was very wide, and the sound of the waves was close."
+   ],
+   "sky": {
+    "constellations": [
+     "Ari"
+    ],
+    "stars": [],
+    "caption": "The golden ram flying over the sea",
+    "time": null
+   }
+  },
+  {
+   "title": "The Narrow Strait",
+   "text": [
+    "As they passed over a narrow stretch of water, Helle lost her grip and fell into the sea. Her brother Phrixus called out to her, but the ram could not stop.",
+    "Helle did not come back. It was a very sad thing. So people long ago named that strait the Sea of Helle, which in Greek is Hellespont. Today it is called the Dardanelles."
+   ],
+   "sky": {
+    "constellations": [
+     "Ari"
+    ],
+    "stars": [],
+    "caption": "The narrow sea where Helle was lost",
+    "time": null
+   }
+  },
+  {
+   "title": "The Grove in Colchis",
+   "text": [
+    "Phrixus wiped away his tears and hugged the ram close. The ram flew on to the very end and landed in Colchis, a far land in the east. The king there welcomed Phrixus warmly.",
+    "Phrixus was thankful to the ram who had saved his life, and he gave the ram to the gods. The golden fleece he hung on a tree in a grove. It is said that a dragon who never slept guarded it."
+   ],
+   "sky": {
+    "constellations": [
+     "Ari"
+    ],
+    "stars": [],
+    "caption": "The ram flying to a far eastern land",
+    "time": null
+   }
+  },
+  {
+   "title": "The Ram in the Sky",
+   "text": [
+    "The ram became a constellation in the sky. This is Aries. On autumn evenings he shines quietly high above.",
+    "The brightest star of Aries is Hamal. It sits near the ram's head. Beside it, two or three more stars form a curved line, like the ram's horns. Tonight, try to find it in the sky."
+   ],
+   "sky": {
+    "constellations": [
+     "Ari"
+    ],
+    "stars": [
+     9884
+    ],
+    "caption": "Aries and Hamal",
+    "time": null
+   }
+  }
+ ],
+ "parents": [
+  {
+   "title": "Where this differs from the sources",
+   "body": [
+    "Some parts were shortened or softened for children.",
+    "In the sources (Apollodorus's Library and Hyginus's Astronomy), the stepmother Ino secretly roasts the seed grain and invents a false oracle so that Phrixus will be sacrificed. The story above says only a bad plan.",
+    "In the sources, Phrixus sacrifices the ram to Zeus, and King Aeetes hangs the fleece in the grove. The story shortens this. The search for this fleece later leads to the tale of Jason and the Argo.",
+    "Helle's fall is kept as in the sources, but told briefly and calmly. If your child asks, you might say that it is sad, but people long ago remembered her by naming the sea after her."
+   ]
+  },
+  {
+   "title": "Finding it in the sky",
+   "body": [
+    "On an autumn evening, look high in the sky between the Great Square of Pegasus and Taurus. Two or three bright stars in a curved line, including Hamal, make the heart of Aries."
+   ]
+  },
+  {
+   "title": "In the real sky",
+   "body": [
+    "Hamal is an orange giant star about 66 light-years away. Its name is said to come from an Arabic word meaning lamb or ram. Aries lies along the ecliptic, the path the Sun travels."
+   ]
+  }
+ ],
+ "culture": "western",
+ "constellations": [
+  "Ari"
+ ],
+ "minutes": 4,
+ "rev": 1,
+ "skyTime": "11-15 21:00"
+}

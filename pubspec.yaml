@@ -20,6 +20,7 @@ dependencies:
   window_manager: ^0.5.1
   screen_retriever: ^0.2.0
   flutter_svg: ^2.6.0
+  flutter_tts: ^4.2.5
 
 dev_dependencies:
   flutter_test:
@@ -36,6 +37,7 @@ flutter:
     - assets/data/art/
     - assets/art/
     - assets/stories/ko/
+    - assets/stories/en/
   fonts:
     - family: GowunDodum
       fonts:

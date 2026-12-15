@@ -20,6 +20,7 @@ import 'app_identity.dart';
 import 'l10n/app_localizations.dart';
 import 'settings/app_settings.dart';
 import 'settings/settings_dialog.dart';
+import 'sky/place_picker.dart';
 import 'sky/sky_screen.dart';
 import 'theme/app_theme.dart';
 import 'window/focus_tint.dart';
@@ -135,11 +136,7 @@ class _AppState extends State<App> with WidgetsBindingObserver {
     final context = _navigatorKey.currentContext;
     if (context == null) return;
     final l10n = AppLocalizations.of(context);
-    showAppAboutDialog(
-      context,
-      tagline: l10n.aboutTagline,
-      description: l10n.aboutDescription,
-    );
+    showAppAboutDialog(context, tagline: l10n.aboutTagline, description: l10n.aboutDescription);
   }
 
   @override
@@ -159,10 +156,7 @@ class _AppState extends State<App> with WidgetsBindingObserver {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           localeResolutionCallback: AppSettings.resolveLocale,
-          builder: (context, child) => AppMenuBar(
-            onAbout: _showAbout,
-            child: child!,
-          ),
+          builder: (context, child) => AppMenuBar(onAbout: _showAbout, child: child!),
           home: HomeScreen(onAbout: _showAbout),
         ),
       ),
@@ -181,9 +175,7 @@ class HomeScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     return CallbackShortcuts(
-      bindings: {
-        const SingleActivator(LogicalKeyboardKey.comma, control: true): () => showSettingsDialog(context),
-      },
+      bindings: {const SingleActivator(LogicalKeyboardKey.comma, control: true): () => showSettingsDialog(context)},
       child: Focus(autofocus: true, child: _scaffold(context, l10n, theme)),
     );
   }
@@ -199,11 +191,7 @@ class HomeScreen extends StatelessWidget {
             icon: const Icon(Icons.settings_rounded),
             onPressed: () => showSettingsDialog(context),
           ),
-          IconButton(
-            tooltip: l10n.aboutTooltip,
-            icon: const Icon(Icons.info_outline_rounded),
-            onPressed: onAbout,
-          ),
+          IconButton(tooltip: l10n.aboutTooltip, icon: const Icon(Icons.info_outline_rounded), onPressed: onAbout),
           const SizedBox(width: AppSpacing.sm),
         ],
       ),
@@ -215,8 +203,23 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: AppSpacing.lg),
             Text(l10n.homeEmptyTitle, style: theme.textTheme.titleMedium),
             const SizedBox(height: AppSpacing.lg),
+            const SizedBox(height: AppSpacing.lg),
+            const PlacePicker(),
+            const SizedBox(height: AppSpacing.lg),
             FilledButton(
-              onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SkyScreen())),
+              onPressed: () {
+                final place = AppSettingsScope.of(context).place;
+                final lang = Localizations.localeOf(context).languageCode;
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => SkyScreen(
+                      observer: place.observer,
+                      placeName: place.name(lang),
+                      showLocalTime: place.utcOffsetHours != null,
+                    ),
+                  ),
+                );
+              },
               child: Text(l10n.homeEmptyAction),
             ),
           ],

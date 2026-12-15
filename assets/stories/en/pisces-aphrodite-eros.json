@@ -1,0 +1,131 @@
+{
+ "v": 1,
+ "lang": "en",
+ "id": "pisces-aphrodite-eros",
+ "title": "Two Fish Tied Together — Aphrodite and Eros",
+ "scenes": [
+  {
+   "title": "A Riverbank Evening",
+   "text": [
+    "Long, long ago, Aphrodite, the goddess of love and beauty, had a son named Eros. Eros was a playful boy with a little bow. The two of them went everywhere together, and they were very close.",
+    "One day they were resting by a river. The wind was gentle, and the water was a lovely color in the evening light."
+   ],
+   "sky": {
+    "constellations": [
+     "Psc"
+    ],
+    "stars": [],
+    "caption": "The Fishes in the autumn evening sky",
+    "time": null
+   }
+  },
+  {
+   "title": "The Shaking Ground",
+   "text": [
+    "Then, far away, the ground began to rumble. A giant monster named Typhon was coming toward the home of the gods. He was as tall as a mountain and very strong, and even the gods were startled and scattered.",
+    "Aphrodite held her son's hand tightly. Eros looked up at his mother. The two of them hurried to find a place to hide."
+   ],
+   "sky": {
+    "constellations": [
+     "Psc",
+     "Peg"
+    ],
+    "stars": [],
+    "caption": "The Fishes and Pegasus in the autumn sky",
+    "time": null
+   }
+  },
+  {
+   "title": "Into the River",
+   "text": [
+    "As they ran, a wide river appeared before them. Aphrodite said to her son that they should jump in together. Hand in hand, they leaped into the water.",
+    "Then something wonderful happened. The two of them turned into two silver fish. As fish, they darted quickly through the ripples."
+   ],
+   "sky": {
+    "constellations": [
+     "Psc",
+     "Aqr"
+    ],
+    "stars": [],
+    "caption": "The two who jumped into the water",
+    "time": null
+   }
+  },
+  {
+   "title": "Not Losing Each Other",
+   "text": [
+    "When the current grew fast, Eros began to worry. He wondered what would happen if he were swept away from his mother. Aphrodite was thinking the very same thing.",
+    "The two fish found a long cord and tied themselves together with it. Now, however strong the water ran, they could not be parted. They swam side by side, and the cord swayed softly in the water."
+   ],
+   "sky": {
+    "constellations": [
+     "Psc"
+    ],
+    "stars": [],
+    "caption": "Two fish joined by a cord",
+    "time": null
+   }
+  },
+  {
+   "title": "The Danger Passes Quietly",
+   "text": [
+    "Typhon wandered about for a long while. He could not find them, and at last he went far away. The river grew calm again. Aphrodite and Eros felt safe, close beside each other.",
+    "Still tied together, they floated quietly for a while. Even after the frightening time had passed, being near each other gave them great strength."
+   ],
+   "sky": {
+    "constellations": [
+     "Psc",
+     "And"
+    ],
+    "stars": [],
+    "caption": "Andromeda, next to the Fishes",
+    "time": null
+   }
+  },
+  {
+   "title": "The Cord in the Sky",
+   "text": [
+    "It is told that the gods placed the two fish in the sky to remember this. They became the constellation Pisces, the Fishes. You can find it in the southern sky on an autumn evening.",
+    "Its stars stretch out in two long lines, and the lines meet in a V shape. That is the knot of the cord that ties the two fish together. Try to find it on an autumn evening. And hold the hand of someone close to you."
+   ],
+   "sky": {
+    "constellations": [
+     "Psc"
+    ],
+    "stars": [],
+    "caption": "The cord of the Fishes, meeting in a V shape",
+    "time": null
+   }
+  }
+ ],
+ "parents": [
+  {
+   "title": "Where this differs from the sources",
+   "body": [
+    "This tale is told in Ovid's Fasti and in Hyginus's Astronomica. In the sources, Aphrodite and Eros, startled by the monster Typhon, jump into a river (said to be the Euphrates) and turn into fish. The story above plays down the danger and puts the weight on two people who do not let go of each other. Versions differ: in some, one fish carries both gods on its back, and the detail of the cord varies too. That is why the story says \"it is told.\" In Roman myth, Aphrodite is called Venus and Eros is called Cupid."
+   ]
+  },
+  {
+   "title": "Finding it in the sky",
+   "body": [
+    "Pisces is made of faint stars and is not easy to see. On an autumn evening, first find the big square of Pegasus high in the sky. The line of stars below the square is one arm of Pisces, and the other arm stretches away in a different direction. A dark place helps."
+   ]
+  },
+  {
+   "title": "In real astronomy",
+   "body": [
+    "Pisces is one of the twelve constellations along the ecliptic, the path of the Sun. The point called the March equinox, where the Sun crosses into the northern spring, is now inside Pisces."
+   ]
+  }
+ ],
+ "culture": "western",
+ "constellations": [
+  "Psc",
+  "Peg",
+  "And",
+  "Aqr"
+ ],
+ "minutes": 4,
+ "rev": 1,
+ "skyTime": "11-05 20:00"
+}

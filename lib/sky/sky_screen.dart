@@ -25,6 +25,8 @@ class SkyScreen extends StatefulWidget {
     super.key,
     this.data,
     this.observer = Observer.seoul,
+    this.placeName,
+    this.showLocalTime = true,
     this.clock = DateTime.now,
     this.autoRefresh = true,
     this.repository,
@@ -36,6 +38,12 @@ class SkyScreen extends StatefulWidget {
   /// 미리 읽은 하늘 데이터. 없으면 번들에서 읽는다 (테스트용).
   final SkyData? data;
   final Observer observer;
+
+  /// 화면에 적는 장소 이름. 없으면 서울.
+  final String? placeName;
+
+  /// 장소의 현지 시각을 함께 적을지(일광절약시간이 있는 곳은 끈다).
+  final bool showLocalTime;
 
   /// 지금 시각. 테스트에서 고정한다.
   final DateTime Function() clock;
@@ -49,17 +57,23 @@ class SkyScreen extends StatefulWidget {
 
 class _SkyScreenState extends State<SkyScreen> {
   late final Future<SkyData> _data = widget.data != null ? SynchronousFuture(widget.data!) : SkyData.load();
-  late final StoryRepository _repository = widget.repository ?? StoryRepository();
+  final _repositories = <String, StoryRepository>{};
+  final _storyLists = <String, Future<Map<String, List<StoryMeta>>>>{};
 
-  /// 별자리별 이야기 목록. 읽지 못해도 하늘은 보이도록 오류는 빈 목록으로 둔다.
-  late final Future<Map<String, List<StoryMeta>>> _stories = _repository.index().then(
-    StoryRepository.byConstellation,
-    onError: (_) => <String, List<StoryMeta>>{},
-  );
+  /// 화면 언어의 이야기를 읽는 곳.
+  StoryRepository _repositoryFor(String lang) =>
+      widget.repository ?? (_repositories[lang] ??= StoryRepository(language: lang));
+
+  /// 별자리별 이야기 목록(화면 언어). 읽지 못해도 하늘은 보이도록 오류는 빈 목록으로 둔다.
+  Future<Map<String, List<StoryMeta>>> _storiesFor(String lang) =>
+      _storyLists[lang] ??= _repositoryFor(lang)
+          .index()
+          .then(StoryRepository.byConstellation, onError: (_) => <String, List<StoryMeta>>{});
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.skyTitle)),
       backgroundColor: const Color(0xFF050A1A),
@@ -74,10 +88,12 @@ class _SkyScreenState extends State<SkyScreen> {
           if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
           final data = snapshot.data!;
           return FutureBuilder<Map<String, List<StoryMeta>>>(
-            future: _stories,
+            future: _storiesFor(lang),
             builder: (context, stories) => SkyView(
               data: data,
               observer: widget.observer,
+              placeName: widget.placeName,
+              showLocalTime: widget.showLocalTime,
               clock: widget.clock,
               autoRefresh: widget.autoRefresh,
               stories: stories.data ?? const {},
@@ -86,8 +102,8 @@ class _SkyScreenState extends State<SkyScreen> {
                   builder: (_) => StoryScreen(
                     meta: meta,
                     data: data,
-                    repository: _repository,
-                    observer: widget.observer,
+                    repository: _repositoryFor(lang),
+                    observer: Observer.seoul, // 이야기 속 하늘은 서울 기준
                     clock: widget.clock,
                     autoRefresh: widget.autoRefresh,
                   ),
@@ -106,6 +122,8 @@ class SkyView extends StatefulWidget {
     super.key,
     required this.data,
     required this.observer,
+    this.placeName,
+    this.showLocalTime = true,
     required this.clock,
     this.autoRefresh = true,
     this.focus,
@@ -117,6 +135,8 @@ class SkyView extends StatefulWidget {
 
   final SkyData data;
   final Observer observer;
+  final String? placeName;
+  final bool showLocalTime;
   final DateTime Function() clock;
   final bool autoRefresh;
 
@@ -146,7 +166,8 @@ class _SkyViewState extends State<SkyView> with TickerProviderStateMixin {
   late final AnimationController _move = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
 
   // 처음에는 남쪽 하늘을 비스듬히 올려다본다.
-  double _azimuth = 180;
+  /// 처음에는 적도 쪽(황도가 지나는 하늘)을 본다: 북반구는 남쪽, 남반구는 북쪽.
+  late double _azimuth = widget.observer.latitude < 0 ? 0 : 180;
   double _altitude = 40;
   double _fov = 90;
   double _fovAtStart = 90;
@@ -168,6 +189,12 @@ class _SkyViewState extends State<SkyView> with TickerProviderStateMixin {
 
   @override
   void initState() {
+    if (showConstellationArt) _loadArt();
+    super.initState();
+    _initView();
+  }
+
+  void _loadArt() {
     _art = ArtLibrary.loaded;
     if (_art != null) _artFade.forward(from: 0);
     ArtLibrary.load().then((lib) {
@@ -176,7 +203,9 @@ class _SkyViewState extends State<SkyView> with TickerProviderStateMixin {
       setState(() => _art = lib);
       _artFade.forward(from: 0);
     }, onError: (Object _) {});
-    super.initState();
+  }
+
+  void _initView() {
     if (widget.focus != null) {
       final v = _viewFor(widget.focus!);
       _azimuth = v.azimuth;
@@ -356,8 +385,14 @@ class _SkyViewState extends State<SkyView> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).toString();
-    final place = l10n.skyPlaceSeoul;
-    final when = DateFormat.MMMd(locale).add_Hm().format(_time.toLocal());
+    final place = widget.placeName ?? l10n.skyPlaceSeoul;
+    // 현지 시각은 일광절약시간이 없는 곳만 적는다. 그 밖에는 날짜만.
+    final shown = widget.showLocalTime
+        ? _time.toUtc().add(Duration(minutes: (widget.observer.utcOffsetHours * 60).round()))
+        : _time.toUtc();
+    final when = widget.showLocalTime
+        ? DateFormat.MMMd(locale).add_Hm().format(shown)
+        : DateFormat.MMMd(locale).format(shown);
     final storyMode = widget.focus != null;
     final selected = _selected == null || storyMode ? null : widget.data.constellations[_selected!];
     final highlighted = storyMode

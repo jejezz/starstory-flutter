@@ -1,0 +1,138 @@
+{
+ "v": 1,
+ "lang": "en",
+ "id": "corona-borealis-ariadne",
+ "title": "A Ball of Thread and a Crown of Stars — Ariadne and the Northern Crown",
+ "scenes": [
+  {
+   "title": "The Maze of Crete",
+   "text": [
+    "Long, long ago, King Minos lived on an island called Crete. Beneath his palace lay a great maze. Once you went in, it was very hard to find your way out. Something fearsome lived inside it.",
+    "At that time, Theseus, a prince of Athens, came to Crete. Theseus decided to face what lived in the maze. But he was worried, because he did not know how he would ever find his way back out."
+   ],
+   "sky": {
+    "constellations": [
+     "CrB"
+    ],
+    "stars": [
+     76267
+    ],
+    "caption": "Gemma, the brightest star of the Northern Crown",
+    "time": null
+   }
+  },
+  {
+   "title": "Ariadne's Kind Heart",
+   "text": [
+    "King Minos had a daughter, Princess Ariadne. When she met Theseus, she saw that he was brave and kind. She wanted to help him.",
+    "She gave Theseus a ball of thread. She told him to tie one end to the door and walk into the maze. Then, when he came back, he could follow the thread home."
+   ],
+   "sky": {
+    "constellations": [
+     "CrB"
+    ],
+    "stars": [],
+    "caption": "Stars in the shape of a half circle",
+    "time": null
+   }
+  },
+  {
+   "title": "Following the Thread",
+   "text": [
+    "Theseus unwound the thread as he went into the maze. The paths twisted and the light was dim, but the thread in his hand led him on.",
+    "There Theseus faced what lived in the maze, and he came through it. Then he followed the thread back the way he had come, and at last he saw the way out. Ariadne was waiting at the door. It was because of her thread that he had found his way."
+   ],
+   "sky": {
+    "constellations": [
+     "CrB",
+     "Boo"
+    ],
+    "stars": [],
+    "caption": "The Northern Crown beside the Herdsman",
+    "time": null
+   }
+  },
+  {
+   "title": "Morning on Naxos",
+   "text": [
+    "The two of them sailed away from Crete together. The ship crossed the sea and reached an island called Naxos. People tell this part in different ways. In some tales, Ariadne fell asleep on the island, and the ship sailed away while she slept.",
+    "When Ariadne woke in the morning, she was alone on the shore. The sea was blue and the waves were calm, but she felt lonely and sad. For a long while she only watched the sea."
+   ],
+   "sky": {
+    "constellations": [
+     "CrB"
+    ],
+    "stars": [],
+    "caption": "A ring of stars shaped like a crown",
+    "time": null
+   }
+  },
+  {
+   "title": "The God of the Vineyards",
+   "text": [
+    "Then Dionysus, the god of grapes and feasts, passed by the island and saw Ariadne. He understood her sadness. He sat beside her and comforted her with kind words.",
+    "The god listened quietly to her story. Little by little, Ariadne's heart grew lighter, and she chose to stay with Dionysus. On an island filled with the scent of grapes, she began to smile again."
+   ],
+   "sky": {
+    "constellations": [
+     "CrB",
+     "Her"
+    ],
+    "stars": [],
+    "caption": "The crown beside Hercules",
+    "time": null
+   }
+  },
+  {
+   "title": "A Crown in the Sky",
+   "text": [
+    "Dionysus gave Ariadne a shining crown. It is told that later the god lifted that crown into the sky and made it a constellation. It is the Northern Crown.",
+    "On a late spring or summer evening, look high in the sky for a small half circle of stars. The brightest star in the middle is called Gemma. The name means jewel. It shines like a jewel set in a crown."
+   ],
+   "sky": {
+    "constellations": [
+     "CrB",
+     "Boo",
+     "Her"
+    ],
+    "stars": [
+     76267
+    ],
+    "caption": "Gemma, the jewel of the crown",
+    "time": null
+   }
+  }
+ ],
+ "parents": [
+  {
+   "title": "Where this differs from the sources",
+   "body": [
+    "Some parts were shortened and softened for children.",
+    "In the sources (Apollodorus's Library, Ovid's Metamorphoses and Fasti), Theseus kills the Minotaur, the creature in the maze. The story above says only that he faced what lived there.",
+    "Why Theseus left Ariadne on Naxos is told differently in different sources. In some, the gods ordered it. In some, he forgot her. In some, he left her on purpose. In one version, Ariadne dies on the island. The story above says openly that this part is told in many ways, and it follows the best-known thread, in which Dionysus comforts her. If your child asks why he left, you can say that old tales tell it differently, and that in some of them it was the gods' decision.",
+    "The marriage of Dionysus and Ariadne is shortened to staying with him. That the crown was his gift appears in Ovid and Hyginus."
+   ]
+  },
+  {
+   "title": "Finding it in the sky",
+   "body": [
+    "On a late spring or summer evening, look between the bright orange star Arcturus (in the Herdsman) and the bright star Vega. A small half circle, the Northern Crown, sits there. One brighter star in the middle of the half circle is its mark."
+   ]
+  },
+  {
+   "title": "In real astronomy",
+   "body": [
+    "The brightest star, Gemma (also called Alphecca), is about 75 light years away. It is also a pair of stars circling each other. The Northern Crown holds a variable star called T Coronae Borealis, sometimes nicknamed the Blaze Star. It is usually faint, but rarely it flares up suddenly."
+   ]
+  }
+ ],
+ "culture": "western",
+ "constellations": [
+  "CrB",
+  "Boo",
+  "Her"
+ ],
+ "minutes": 5,
+ "rev": 1,
+ "skyTime": "06-15 22:00"
+}

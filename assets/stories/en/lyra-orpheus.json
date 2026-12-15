@@ -1,0 +1,137 @@
+{
+ "v": 1,
+ "lang": "en",
+ "id": "lyra-orpheus",
+ "title": "The Lyre That Hushed the Forest — Orpheus and the Lyre in the Sky",
+ "scenes": [
+  {
+   "title": "The Boy with the Lyre",
+   "text": [
+    "Long ago, in the land of Thrace in Greece, there lived a musician named Orpheus. It is told that Apollo, the god of poetry and music, gave him a small lyre, and that the Muses taught him to sing.",
+    "The sounds that came from his fingers were more beautiful than anyone could imitate."
+   ],
+   "sky": {
+    "constellations": [
+     "Lyr"
+    ],
+    "stars": [
+     91262
+    ],
+    "caption": "The constellation Lyra and its bright star Vega",
+    "time": null
+   }
+  },
+  {
+   "title": "The Song the Forest Listened To",
+   "text": [
+    "When Orpheus played his lyre, even wild animals lay down calmly and listened. Birds settled on the branches and stopped their own songs. It is said that even the river flowed more slowly for a while. Even the trees seemed to gather closer to the sound.",
+    "When people heard the song of Orpheus, their hearts grew calm."
+   ],
+   "sky": {
+    "constellations": [
+     "Lyr"
+    ],
+    "stars": [],
+    "caption": "The small parallelogram of Lyra",
+    "time": null
+   }
+  },
+  {
+   "title": "Dear Eurydice",
+   "text": [
+    "Orpheus had a person who was very dear to him. Her name was Eurydice. The two were married and lived happily. But one day Eurydice met with an unexpected accident in the forest, and she went away to the land of the dead.",
+    "Orpheus grieved for a long time. Then he made up his mind. With only his lyre, he would go all the way to the land of the dead to find her."
+   ],
+   "sky": {
+    "constellations": [
+     "Lyr"
+    ],
+    "stars": [],
+    "caption": "The stars of Lyra",
+    "time": null
+   }
+  },
+  {
+   "title": "The Road Below",
+   "text": [
+    "The land of the dead was dark and quiet. The guard dog and the ferryman tried to stop him at first. But when Orpheus played his lyre, they all listened quietly.",
+    "Orpheus stood before Hades, the king of the dead, and Queen Persephone, and he sang. It was a song asking to bring his dear one back into the sunlight. When the song ended, Hades was moved."
+   ],
+   "sky": {
+    "constellations": [
+     "Lyr"
+    ],
+    "stars": [
+     91262
+    ],
+    "caption": "Vega, shining brightly",
+    "time": null
+   }
+  },
+  {
+   "title": "The Promise Not to Look Back",
+   "text": [
+    "Hades agreed, but he set one condition. On the way up to the world above, Orpheus must never look back. Orpheus nodded and began to climb the dark road.",
+    "The road was very long. Just as the light of the exit came into view, Orpheus worried about whether Eurydice was still following, and he looked back. Eurydice, with a very sad face, drifted away again into the dark. Orpheus stood there for a long while, and then he came back to the world above alone."
+   ],
+   "sky": {
+    "constellations": [
+     "Lyr",
+     "Cyg"
+    ],
+    "stars": [],
+    "caption": "Lyra and Cygnus near the Milky Way",
+    "time": null
+   }
+  },
+  {
+   "title": "The Lyre in the Sky",
+   "text": [
+    "Even after that, Orpheus went on playing his lyre, and its sound grew deeper and softer. Later, the Muses took the lyre of Orpheus and placed it in the sky as a constellation. That is the constellation Lyra.",
+    "The brightest star of Lyra is Vega. On late summer and early autumn evenings, it shines white, high in the sky. Beside Vega, a small parallelogram of stars forms the body of the lyre. Look high above you tonight, and you can find the lyre of Orpheus."
+   ],
+   "sky": {
+    "constellations": [
+     "Lyr",
+     "Cyg"
+    ],
+    "stars": [
+     91262
+    ],
+    "caption": "The bright star Vega and the constellation Lyra",
+    "time": null
+   }
+  }
+ ],
+ "parents": [
+  {
+   "title": "Where this differs from the sources",
+   "body": [
+    "Some parts were softened for children.",
+    "In the sources (Ovid's Metamorphoses, Virgil's Georgics), Eurydice dies from a snakebite. The story above says only an unexpected accident.",
+    "Orpheus loses Eurydice for good because he looks back. This is kept, but told gently.",
+    "In the sources, Orpheus is later killed by Thracian women, and his lyre drifts down a river before the Muses place it among the stars. The story leaves this out. Who placed the lyre in the sky differs between sources, and some versions say Zeus did it (Eratosthenes' Catasterisms, Hyginus)."
+   ]
+  },
+  {
+   "title": "Finding it in the sky",
+   "body": [
+    "On late summer and early autumn evenings, look high overhead for one bright white star. That is Vega. The small parallelogram of stars beside it is the body of the lyre. To the east, Cygnus flies along the Milky Way."
+   ]
+  },
+  {
+   "title": "Real astronomy",
+   "body": [
+    "Vega is a white star about 25 light-years away, and one of the brightest stars of the northern sky. Because the direction of the Earth's axis slowly shifts, in about 12,000 years Vega will take the place of the North Star. In Korea this star is called Jiknyeo, the weaver, and it appears in the tale of Gyeonu and Jiknyeo."
+   ]
+  }
+ ],
+ "culture": "western",
+ "constellations": [
+  "Lyr",
+  "Cyg"
+ ],
+ "minutes": 4,
+ "rev": 1,
+ "skyTime": "09-15 21:00"
+}

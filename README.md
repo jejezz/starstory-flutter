@@ -9,13 +9,13 @@
 <h1 align="center">별자리이야기</h1>
 
 <p align="center">
-  A kids-and-parents <b>night-sky storybook for Android</b> — find tonight's constellations and read the Greek, Roman and Korean tales behind them. No accounts, no ads, nothing collected.
+  A free, open-source <b>constellation storybook for kids and parents</b> — a live night sky for your city, plus 21 read-aloud Greek, Roman and Korean folk tales in English and 한국어, with no accounts, ads or tracking.
 </p>
 
 <p align="center">
   <a href="https://github.com/jejezz/starstory-flutter/releases/latest"><img src="https://img.shields.io/github/v/release/jejezz/starstory-flutter?style=flat-square&color=4c9dff" alt="Latest release"></a>
   <a href="https://github.com/jejezz/starstory-flutter/releases"><img src="https://img.shields.io/github/downloads/jejezz/starstory-flutter/total?style=flat-square&color=7c5cff" alt="Downloads"></a>
-  <img src="https://img.shields.io/badge/platform-Android-34d399?style=flat-square" alt="Android">
+  <img src="https://img.shields.io/badge/platform-Windows%20%C2%B7%20Android-34d399?style=flat-square" alt="Windows · Android">
   <img src="https://img.shields.io/badge/built%20with-Flutter-02569b?style=flat-square" alt="Flutter">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/jejezz/starstory-flutter?style=flat-square" alt="MIT license"></a>
 </p>
@@ -25,44 +25,62 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/demo.gif" width="720" alt="별자리이야기 demo: pick a constellation in tonight's sky and read its story">
+  <img src="docs/screenshots/demo.gif" width="720" alt="별자리이야기 demo: pick a city, open tonight's sky, tap the Eagle, read the Magpie Bridge story">
 </p>
 
 ## Features
 
-- **{{TODO: Feature}}** — {{TODO: what it does, concretely (names, numbers, formats)}}
-- **{{TODO: Feature}}** — {{TODO: …}}
-- **{{TODO: Feature}}** — {{TODO: …}}
-- **Light & dark, English & 한국어** — follows the system, or pick one in the toolbar
+- **Tonight's sky, computed on the device** — about 5,000 stars (magnitude ≤ 6) and 88 constellations with their lines, projected for the date, time and city you pick, with a drag-to-look-around view. The sky maths (Julian date, sidereal time, precession, stereographic projection) is plain Dart, so it works offline.
+- **21 stories, each tied to a spot in the sky** — 16 Greek and Roman myths (Orion and the Scorpion, Pegasus and Bellerophon, Hercules and the Hydra, Perseus, Andromeda…) and 5 Korean folk tales (Gyeonu and Jiknyeo, the Big Dipper brothers, Jomsaengi star…). Every scene is a few short paragraphs on a sky view that frames the constellation and highlights the star it is talking about.
+- **Read aloud** — one tap and the phone's own text-to-speech voice reads the story scene by scene and turns the pages for you. Every story has a "For parents" page with the sky-watching tip and the story's background.
+- **Your city, no location permission** — pick a country and city from two dropdowns (13 countries, 23 cities, southern-hemisphere ones included). The app never asks for GPS; story skies are always drawn for Seoul at the time the tale tells.
+- **Private by design** — no account, ads, analytics, crash-reporting SDK or network access for content. Stories are bundled in the app.
+- **Light & dark, English & 한국어** — follows the system, or pick one in settings
 
 <p align="center">
-  <img src="docs/screenshots/home.png" width="360" alt="{{TODO: screen 1}}">
-  <img src="docs/screenshots/detail.png" width="360" alt="{{TODO: screen 2}}">
+  <img src="docs/screenshots/sky-card.png" width="360" alt="Tonight's sky in Seoul with the Eagle selected and its three stories">
+  <img src="docs/screenshots/story.png" width="360" alt="Story reader: scene text next to a sky view of Lyra">
 </p>
 
 ## Install
 
-{{TODO: App Store / Google Play links, or "Internal testing only — ask for a TestFlight invite".}}
+Download from [**Releases**](https://github.com/jejezz/starstory-flutter/releases/latest):
+
+| OS | File |
+|---|---|
+| Windows 10/11 (x64) | `StarStory-<version>-windows-x64-setup.exe` |
+
+**Windows:** the installer isn't code-signed yet, so SmartScreen says "Windows protected your PC" — choose **More info → Run anyway**.
+
+**Android** (8.0 or later) is in internal testing and will be published on Google Play; until then, build it from source (below).
 
 ## How it works
 
-{{TODO: 2–4 sentences for the curious — the one interesting technical choice (e.g. "Dart drives the UI; a 100-line Swift bridge covers Trash and Full Disk Access"). Delete this section if there is nothing interesting to say.}}
+The sky view is a small astronomy engine written in Dart, not a map image: it turns a date, time and latitude/longitude into sidereal time, applies precession, and projects the star catalogue ([d3-celestial](https://github.com/ofrohn/d3-celestial) data) with a stereographic projection. Stories are Markdown files in `content/stories/<lang>/` with a sky cue per scene (date, time, constellations, focus star); `tool/stories/build_stories.py` compiles them to JSON, and a test checks that every scene's focus is above the horizon at the time it names.
 
 ## Development
 
 ```bash
 flutter pub get
-flutter run -d <device-id>
+flutter run -d windows
 ```
 
-{{TODO: Anything else needed to build (native tools, env vars). Link docs/ for architecture: [ARCHITECTURE.md](ARCHITECTURE.md), [UI_UX.md](UI_UX.md).}}
+Android builds need the Android SDK (min SDK 26); the Windows build needs Visual Studio with the "Desktop development with C++" workload. After editing a story, regenerate the JSON (Python 3):
+
+```bash
+python tool/stories/build_stories.py
+flutter test
+```
+
+Project notes, the story format and "adding a story" are in [CLAUDE.md](CLAUDE.md).
 
 Releasing: `scripts/bump-version.sh patch`, merge, then tag `vX.Y.Z`. CI releases (public repositories) run `gh workflow run release-ci.yml --ref vX.Y.Z -f publish=true` on that tag; local releases (private) run `scripts/package.sh --upload vX.Y.Z` on each supported OS and then publish the draft. Rules: [application-release-templates/conventions](https://github.com/jejezz/application-release-templates/tree/main/conventions).
 
 ## Credits
 
 - Font: [Gowun Dodum](https://github.com/yangheeryu/Gowun-Dodum) (SIL OFL 1.1)
-- Icons: [Icons8](https://icons8.com)
+- Icon: drawn for this app (`tool/icon/make_glyph.py`) with the cat badge from [Icons8](https://icons8.com)
+- Star data: [d3-celestial](https://github.com/ofrohn/d3-celestial) (BSD-3-Clause)
 
 ## License
 

@@ -1,0 +1,140 @@
+{
+ "v": 1,
+ "lang": "en",
+ "id": "hercules-hydra",
+ "title": "The Head That Kept Growing Back — Heracles and the Water Serpent of Lerna",
+ "scenes": [
+  {
+   "title": "The Second Task",
+   "text": [
+    "The Greek hero Heracles served King Eurystheus and had to carry out twelve hard tasks. When he finished the first one, a second task was given to him.",
+    "This time he had to defeat a water serpent that lived in a marsh called Lerna. The serpent's name was Hydra. Heracles set out with his nephew Iolaus. Iolaus drove the chariot and was a faithful helper to his uncle."
+   ],
+   "sky": {
+    "constellations": [
+     "Hya"
+    ],
+    "stars": [],
+    "caption": "The Sea Serpent, stretching across the spring sky",
+    "time": null
+   }
+  },
+  {
+   "title": "The Misty Marsh",
+   "text": [
+    "The marsh of Lerna was always misty and thick with reeds. The Hydra that lived there was a huge water serpent with many heads. Its poisonous breath kept everyone away.",
+    "First Heracles shot flaming arrows to call the Hydra out of the marsh. Then he covered his mouth and nose with a cloth and came close. He did this so that he would not breathe the poison."
+   ],
+   "sky": {
+    "constellations": [
+     "Hya"
+    ],
+    "stars": [
+     46390
+    ],
+    "caption": "Alphard, glowing red in the Serpent's chest",
+    "time": null
+   }
+  },
+  {
+   "title": "The Head That Grew Back",
+   "text": [
+    "Heracles swung his great club and knocked down one of the Hydra's heads. But strangely, two new heads grew in its place. When he knocked one down again, another grew back. No matter how hard he tried, there was no end to it.",
+    "Heracles caught his breath and thought carefully. This was an enemy that strength alone could not beat. Then Iolaus, who had been watching nearby, thought of a plan."
+   ],
+   "sky": {
+    "constellations": [
+     "Hya"
+    ],
+    "stars": [],
+    "caption": "The Hydra whose heads keep growing back",
+    "time": null
+   }
+  },
+  {
+   "title": "The Nephew with the Torch",
+   "text": [
+    "Iolaus came forward with a torch. Whenever Heracles knocked down a head, Iolaus quickly sealed the spot with the flame. After that, no new head grew there. Working together, the two of them made the Hydra's heads fewer and fewer.",
+    "It is told that the last head could never fade away. Heracles pressed it down beneath a great rock. The marsh became quiet again."
+   ],
+   "sky": {
+    "constellations": [
+     "Hya"
+    ],
+    "stars": [],
+    "caption": "Iolaus with his torch",
+    "time": null
+   }
+  },
+  {
+   "title": "The Crab at His Foot",
+   "text": [
+    "But during the struggle something small happened. The goddess Hera did not like Heracles, and she sent a big crab to the marsh. The crab pinched the tip of his foot with its claw.",
+    "Heracles stamped his foot in pain, and the crab was pushed away and slipped down to the bottom of the marsh. The little crab was brave to the end, but its enemy was far too big."
+   ],
+   "sky": {
+    "constellations": [
+     "Cnc"
+    ],
+    "stars": [],
+    "caption": "The Crab, made of faint stars",
+    "time": null
+   }
+  },
+  {
+   "title": "The Serpent and the Crab in the Sky",
+   "text": [
+    "Hera thought the crab had been brave to the end, and she was thankful for its effort. So it is told that she lifted it into the sky as a constellation. That is the Crab. The Hydra also rose to the sky and became the Sea Serpent.",
+    "On a spring evening, look up at the southern sky. The Sea Serpent is the longest constellation in the sky. In its chest shines a red star called Alphard. Higher up is the Crab, whose stars are faint. On a clear and dark night, you can even see a small cloudy cluster of stars there."
+   ],
+   "sky": {
+    "constellations": [
+     "Hya",
+     "Cnc"
+    ],
+    "stars": [
+     46390
+    ],
+    "caption": "The Sea Serpent and the Crab, with red Alphard",
+    "time": null
+   }
+  }
+ ],
+ "parents": [
+  {
+   "title": "Where this differs from the sources",
+   "body": [
+    "Some parts were softened or shortened for children.",
+    "In the source (Apollodorus's Library), Heracles cuts off the Hydra's heads, Iolaus burns the stumps with fire, and the head that cannot die is buried under a rock. Heracles also dips his arrows in the Hydra's poison, which matters greatly in later stories. The story above shortens all of this. In the source the crab is crushed under Heracles's foot. The story above softens that scene and connects it to Hera lifting the crab into the sky. That Hera placed the crab among the stars follows the tradition (Hyginus, Poetic Astronomy, and others).",
+    "The reason Heracles had to do these tasks is not explained in detail, just as in the earlier story.",
+    "That Iolaus helped, and that the heads grew back, are as in the source."
+   ]
+  },
+  {
+   "title": "Finding it in the sky",
+   "body": [
+    "On a spring evening, find faint Cancer to the west (the right side) of Leo. Below it in the south, look for the head of Hydra, which stretches long from west to east. Alphard is a lonely reddish star that stands out in that region. In the middle of Cancer is a faint star group called the Beehive Cluster, or Praesepe, which can be seen with the eyes alone in a dark place."
+   ]
+  },
+  {
+   "title": "The hero's own constellation",
+   "body": [
+    "Heracles himself became the constellation Hercules. It is a summer constellation and is still low on a spring evening, so this story does not use it in a sky scene. It is much easier to see on late spring and summer nights."
+   ]
+  },
+  {
+   "title": "In real astronomy",
+   "body": [
+    "The name Alphard is said to come from an Arabic phrase meaning the solitary one. It is a reddish star about 177 light-years away. The Sea Serpent is the largest of the eighty-eight constellations by area. The Beehive Cluster is about 600 light-years away."
+   ]
+  }
+ ],
+ "culture": "western",
+ "constellations": [
+  "Hya",
+  "Cnc"
+ ],
+ "minutes": 4,
+ "rev": 1,
+ "skyTime": "04-01 21:00"
+}
