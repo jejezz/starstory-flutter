@@ -45,11 +45,11 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   Widget app(Widget home) => MaterialApp(
-        locale: const Locale('ko'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: home,
-      );
+    locale: const Locale('ko'),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: home,
+  );
 
   Future<(StoryScreen, dynamic)> open(WidgetTester tester, Narrator narrator) async {
     tester.view.physicalSize = const Size(800, 1600);
@@ -115,7 +115,7 @@ void main() {
     await tester.pump();
     await tester.pump();
     expect(n.spoken, isEmpty);
-    expect(find.textContaining('한국어 음성이 없어요'), findsOneWidget);
+    expect(find.textContaining('읽어 줄 음성이 없어요'), findsOneWidget);
     expect(find.byTooltip('이야기 들려주기'), findsOneWidget);
   });
 

@@ -149,7 +149,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get storyListenStop => '멈추기';
 
   @override
-  String get storyNoVoice => '이 기기에 한국어 음성이 없어요. 기기 설정에서 한국어 음성을 내려받아 주세요.';
+  String get storyNoVoice => '이 기기에 이 이야기를 읽어 줄 음성이 없어요. 기기 설정에서 음성을 내려받아 주세요.';
 
   @override
   String storySceneOf(int current, int total) {

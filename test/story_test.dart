@@ -22,7 +22,10 @@ void main() {
     test('목록에 이야기 여덟 편이 있고 서양 여섯 한국 둘로 나뉜다', () {
       expect(index, hasLength(8));
       expect(index.where((s) => s.culture == StoryCulture.western), hasLength(6));
-      expect(index.where((s) => s.culture == StoryCulture.korean).map((s) => s.id), unorderedEquals(['gyeonu-jiknyeo', 'bukdu-namdu']));
+      expect(
+        index.where((s) => s.culture == StoryCulture.korean).map((s) => s.id),
+        unorderedEquals(['gyeonu-jiknyeo', 'bukdu-namdu']),
+      );
       expect(index.map((s) => s.id), containsAll(['perseus-andromeda', 'gyeonu-jiknyeo']));
       expect(index.firstWhere((s) => s.id == 'gyeonu-jiknyeo').culture, StoryCulture.korean);
       expect(index.firstWhere((s) => s.id == 'perseus-andromeda').culture, StoryCulture.western);
@@ -78,7 +81,13 @@ void main() {
   test('알 수 없는 문화는 오류', () {
     expect(
       () => StoryMeta.fromJson({
-        'id': 'x', 'title': 't', 'culture': 'martian', 'constellations': [], 'minutes': 1, 'rev': 1, 'file': 'x.json',
+        'id': 'x',
+        'title': 't',
+        'culture': 'martian',
+        'constellations': [],
+        'minutes': 1,
+        'rev': 1,
+        'file': 'x.json',
       }),
       throwsFormatException,
     );

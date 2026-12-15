@@ -106,9 +106,10 @@ abstract final class AppFonts {
   static const userContent = TextStyle(fontFamilyFallback: fallback);
 
   /// 로그, 16진수, 체크섬 (fonts.md §4). 'monospace'는 데스크톱에서 해석되지 않는다.
-  static const mono = TextStyle(fontFamily: 'Menlo', fontFamilyFallback: [
-    'SF Mono', 'Consolas', 'Cascadia Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', 'Courier New',
-  ]);
+  static const mono = TextStyle(
+    fontFamily: 'Menlo',
+    fontFamilyFallback: ['SF Mono', 'Consolas', 'Cascadia Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', 'Courier New'],
+  );
 }
 
 /// [AccentPalette.highContrast] 전용 ColorScheme: 주색만이 아니라 배경·글자·테두리를 순흑/순백 최대
@@ -157,72 +158,75 @@ abstract final class _HighContrast {
 
 abstract final class AppTheme {
   static ThemeData dark({bool dense = true, AccentPalette palette = AccentPalette.saturn}) => _base(
-        palette == AccentPalette.highContrast
-            ? _HighContrast.scheme(Brightness.dark)
-            : palette.apply(const ColorScheme(
-          brightness: Brightness.dark,
-          primary: AppColors.primary,
-          onPrimary: Colors.white,
-          secondary: AppColors.accent,
-          onSecondary: Colors.white,
-          error: AppColors.danger,
-          onError: Colors.white,
-          surface: AppColors.surface,
-          onSurface: AppColors.textHi,
-          onSurfaceVariant: AppColors.textMid,
-          surfaceContainerHighest: AppColors.surfaceHi,
-          surfaceContainerHigh: AppColors.surfaceHi,
-          surfaceContainer: AppColors.surface,
-          surfaceContainerLow: AppColors.surface,
-          surfaceContainerLowest: AppColors.bg,
-          outline: AppColors.strokeStrong,
-          outlineVariant: AppColors.stroke,
-          inverseSurface: AppColors.textHi,
-          onInverseSurface: AppColors.bg,
-          inversePrimary: AppColors.primaryDeep,
-          shadow: Colors.black,
-          scrim: Colors.black,
-        )),
-        background: palette == AccentPalette.highContrast ? Colors.black : AppColors.bg,
-        textLow: palette == AccentPalette.highContrast ? _HighContrast.dimDark : AppColors.textLow,
-        dense: dense,
-      );
+    palette == AccentPalette.highContrast
+        ? _HighContrast.scheme(Brightness.dark)
+        : palette.apply(
+            const ColorScheme(
+              brightness: Brightness.dark,
+              primary: AppColors.primary,
+              onPrimary: Colors.white,
+              secondary: AppColors.accent,
+              onSecondary: Colors.white,
+              error: AppColors.danger,
+              onError: Colors.white,
+              surface: AppColors.surface,
+              onSurface: AppColors.textHi,
+              onSurfaceVariant: AppColors.textMid,
+              surfaceContainerHighest: AppColors.surfaceHi,
+              surfaceContainerHigh: AppColors.surfaceHi,
+              surfaceContainer: AppColors.surface,
+              surfaceContainerLow: AppColors.surface,
+              surfaceContainerLowest: AppColors.bg,
+              outline: AppColors.strokeStrong,
+              outlineVariant: AppColors.stroke,
+              inverseSurface: AppColors.textHi,
+              onInverseSurface: AppColors.bg,
+              inversePrimary: AppColors.primaryDeep,
+              shadow: Colors.black,
+              scrim: Colors.black,
+            ),
+          ),
+    background: palette == AccentPalette.highContrast ? Colors.black : AppColors.bg,
+    textLow: palette == AccentPalette.highContrast ? _HighContrast.dimDark : AppColors.textLow,
+    dense: dense,
+  );
 
   static ThemeData light({bool dense = true, AccentPalette palette = AccentPalette.saturn}) => _base(
-        palette == AccentPalette.highContrast
-            ? _HighContrast.scheme(Brightness.light)
-            : palette.apply(const ColorScheme(
-          brightness: Brightness.light,
-          primary: AppColors.primaryDeep,
-          onPrimary: Colors.white,
-          secondary: AppColors.accent,
-          onSecondary: Colors.white,
-          error: AppColors.dangerTextLight,
-          onError: Colors.white,
-          surface: AppColors.surfaceLight,
-          onSurface: AppColors.textHiLight,
-          onSurfaceVariant: AppColors.textMidLight,
-          surfaceContainerHighest: AppColors.surfaceHiLight,
-          surfaceContainerHigh: AppColors.surfaceHiLight,
-          surfaceContainer: AppColors.surfaceLight,
-          surfaceContainerLow: AppColors.surfaceLight,
-          surfaceContainerLowest: AppColors.bgLight,
-          outline: AppColors.strokeStrongLight,
-          outlineVariant: AppColors.strokeLight,
-          inverseSurface: AppColors.textHiLight,
-          onInverseSurface: AppColors.bgLight,
-          inversePrimary: AppColors.primary,
-          shadow: Colors.black,
-          scrim: Colors.black,
-        )),
-        background: palette == AccentPalette.highContrast ? Colors.white : AppColors.bgLight,
-        textLow: palette == AccentPalette.highContrast ? _HighContrast.dimLight : AppColors.textLowLight,
-        dense: dense,
-      );
+    palette == AccentPalette.highContrast
+        ? _HighContrast.scheme(Brightness.light)
+        : palette.apply(
+            const ColorScheme(
+              brightness: Brightness.light,
+              primary: AppColors.primaryDeep,
+              onPrimary: Colors.white,
+              secondary: AppColors.accent,
+              onSecondary: Colors.white,
+              error: AppColors.dangerTextLight,
+              onError: Colors.white,
+              surface: AppColors.surfaceLight,
+              onSurface: AppColors.textHiLight,
+              onSurfaceVariant: AppColors.textMidLight,
+              surfaceContainerHighest: AppColors.surfaceHiLight,
+              surfaceContainerHigh: AppColors.surfaceHiLight,
+              surfaceContainer: AppColors.surfaceLight,
+              surfaceContainerLow: AppColors.surfaceLight,
+              surfaceContainerLowest: AppColors.bgLight,
+              outline: AppColors.strokeStrongLight,
+              outlineVariant: AppColors.strokeLight,
+              inverseSurface: AppColors.textHiLight,
+              onInverseSurface: AppColors.bgLight,
+              inversePrimary: AppColors.primary,
+              shadow: Colors.black,
+              scrim: Colors.black,
+            ),
+          ),
+    background: palette == AccentPalette.highContrast ? Colors.white : AppColors.bgLight,
+    textLow: palette == AccentPalette.highContrast ? _HighContrast.dimLight : AppColors.textLowLight,
+    dense: dense,
+  );
 
   /// [dense]: 데스크톱 밀도(본문 13)와 모바일 밀도(본문 15), ui-ux.md §4.
-  static ThemeData _base(ColorScheme scheme,
-      {required Color background, required Color textLow, required bool dense}) {
+  static ThemeData _base(ColorScheme scheme, {required Color background, required Color textLow, required bool dense}) {
     final hi = scheme.onSurface;
     final mid = scheme.onSurfaceVariant;
     final body = dense ? 13.0 : 15.0;
@@ -266,7 +270,12 @@ abstract final class AppTheme {
           statusBarBrightness: scheme.brightness, // iOS
           statusBarIconBrightness: scheme.brightness == Brightness.dark ? Brightness.light : Brightness.dark, // Android
         ),
-        titleTextStyle: TextStyle(fontFamily: AppFonts.family, fontSize: dense ? 16 : 20, fontWeight: FontWeight.w700, color: hi),
+        titleTextStyle: TextStyle(
+          fontFamily: AppFonts.family,
+          fontSize: dense ? 16 : 20,
+          fontWeight: FontWeight.w700,
+          color: hi,
+        ),
       ),
       cardTheme: CardThemeData(
         color: scheme.surface,
@@ -294,10 +303,7 @@ abstract final class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: scheme.surfaceContainerHighest,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.button),
-          borderSide: BorderSide.none,
-        ),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.button), borderSide: BorderSide.none),
       ),
       // M3 기본값은 팝업이 배경에 묻힌다 — surfaceHi + 테두리 (daylight).
       popupMenuTheme: PopupMenuThemeData(

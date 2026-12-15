@@ -20,12 +20,15 @@ enum SettingsSection {
   final IconData icon;
 
   String label(AppLocalizations l10n) => switch (this) {
-        appearance => l10n.settingsSectionAppearance,
-      };
+    appearance => l10n.settingsSectionAppearance,
+  };
 }
 
 Future<void> showSettingsDialog(BuildContext context, {SettingsSection initial = SettingsSection.appearance}) {
-  return showDialog<void>(context: context, builder: (_) => SettingsDialog(initial: initial));
+  return showDialog<void>(
+    context: context,
+    builder: (_) => SettingsDialog(initial: initial),
+  );
 }
 
 /// 이 너비(대화상자 안쪽) 이상이면 왼쪽 구역 목록, 미만이면 위쪽 칩 한 줄 (settings.md "크기와 도킹한 창").
@@ -126,9 +129,9 @@ class _Heading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: EdgeInsets.only(top: first ? 4 : 16, bottom: 8),
-        child: Text(text, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
-      );
+    padding: EdgeInsets.only(top: first ? 4 : 16, bottom: 8),
+    child: Text(text, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+  );
 }
 
 /// 고른 구역은 배경을 채우는 대신 왼쪽에 굵은 선(3px, primary)을 그어 표시한다 — 고대비에서도 글자가 읽힌다.
@@ -156,7 +159,9 @@ class _SectionTile extends StatelessWidget {
           children: [
             Icon(icon, size: 20, color: color),
             const SizedBox(width: 10),
-            Expanded(child: Text(label, style: TextStyle(color: selected ? scheme.onSurface : color))),
+            Expanded(
+              child: Text(label, style: TextStyle(color: selected ? scheme.onSurface : color)),
+            ),
           ],
         ),
       ),

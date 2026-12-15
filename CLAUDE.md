@@ -61,3 +61,8 @@ https://github.com/jejezz/application-release-templates/tree/main/conventions
 - `lib/stories/narrator.dart`: `Narrator` 인터페이스와 `DeviceNarrator`(flutter_tts, 기기 음성, ko-KR, 속도 0.45). 글을 밖으로 보내지 않는다. 시험에서는 가짜를 끼운다(`test/narration_test.dart`).
 - 이야기 화면 아래 줄의 재생 단추: 현재 장면부터 제목·문단을 차례로 읽고 장면을 자동으로 넘긴다. 부모님 칸은 읽지 않는다. 직접 넘기면 그 장면부터 다시 읽는다.
 - 안드로이드는 `<queries>` 에 `TTS_SERVICE` 가 있어야 음성 엔진이 보인다(매니페스트에 넣어 둠).
+
+## 영어 이야기
+- `content/stories/en/*.md` (한국어와 같은 id·장면 수·하늘 표기, 문장만 영어). `build_stories.py` 가 `assets/stories/en/` 를 만들고 JSON 에 `lang` 을 넣는다. 부모님 칸 제목은 `## For parents`.
+- 앱은 화면 언어(`Localizations.localeOf`)로 이야기를 읽고, 없는 언어는 한국어로 대신한다. 낭독 음성은 이야기의 `lang` 으로 고른다(ko-KR / en-US).
+- 영어 원고는 한국어 원고를 번역한 것이다(고유 신화·설화의 영어 표기). 출시 전 영어 원어민 검수가 필요하다.

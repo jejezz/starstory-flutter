@@ -12,17 +12,19 @@ void main() {
     tester.view.physicalSize = const Size(800, 1600);
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(MaterialApp(
-      locale: locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: SkyScreen(
-        data: data,
-        observer: Observer.seoul,
-        clock: () => DateTime.utc(2026, 12, 15, 13), // 한국 22시
-        autoRefresh: false,
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SkyScreen(
+          data: data,
+          observer: Observer.seoul,
+          clock: () => DateTime.utc(2026, 12, 15, 13), // 한국 22시
+          autoRefresh: false,
+        ),
       ),
-    ));
+    );
     await tester.pump();
   }
 

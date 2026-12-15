@@ -34,29 +34,34 @@ class AppMenuBar extends StatelessWidget {
         PlatformMenu(
           label: AppIdentity.displayName,
           menus: [
-            PlatformMenuItemGroup(members: [
-              PlatformMenuItem(label: l10n.aboutMenuItem(AppIdentity.displayName), onSelected: onAbout),
-              if (onCheckForUpdates != null)
-                PlatformMenuItem(label: l10n.updateCheckMenuItem, onSelected: onCheckForUpdates),
-            ]),
-            const PlatformMenuItemGroup(members: [
-              PlatformProvidedMenuItem(type: PlatformProvidedMenuItemType.servicesSubmenu),
-            ]),
-            const PlatformMenuItemGroup(members: [
-              PlatformProvidedMenuItem(type: PlatformProvidedMenuItemType.hide),
-              PlatformProvidedMenuItem(type: PlatformProvidedMenuItemType.hideOtherApplications),
-              PlatformProvidedMenuItem(type: PlatformProvidedMenuItemType.showAllApplications),
-            ]),
-            const PlatformMenuItemGroup(members: [
-              PlatformProvidedMenuItem(type: PlatformProvidedMenuItemType.quit),
-            ]),
+            PlatformMenuItemGroup(
+              members: [
+                PlatformMenuItem(label: l10n.aboutMenuItem(AppIdentity.displayName), onSelected: onAbout),
+                if (onCheckForUpdates != null)
+                  PlatformMenuItem(label: l10n.updateCheckMenuItem, onSelected: onCheckForUpdates),
+              ],
+            ),
+            const PlatformMenuItemGroup(
+              members: [PlatformProvidedMenuItem(type: PlatformProvidedMenuItemType.servicesSubmenu)],
+            ),
+            const PlatformMenuItemGroup(
+              members: [
+                PlatformProvidedMenuItem(type: PlatformProvidedMenuItemType.hide),
+                PlatformProvidedMenuItem(type: PlatformProvidedMenuItemType.hideOtherApplications),
+                PlatformProvidedMenuItem(type: PlatformProvidedMenuItemType.showAllApplications),
+              ],
+            ),
+            const PlatformMenuItemGroup(members: [PlatformProvidedMenuItem(type: PlatformProvidedMenuItemType.quit)]),
           ],
         ),
-        const PlatformMenu(label: 'Window', menus: [
-          PlatformProvidedMenuItem(type: PlatformProvidedMenuItemType.minimizeWindow),
-          PlatformProvidedMenuItem(type: PlatformProvidedMenuItemType.zoomWindow),
-          PlatformProvidedMenuItem(type: PlatformProvidedMenuItemType.toggleFullScreen),
-        ]),
+        const PlatformMenu(
+          label: 'Window',
+          menus: [
+            PlatformProvidedMenuItem(type: PlatformProvidedMenuItemType.minimizeWindow),
+            PlatformProvidedMenuItem(type: PlatformProvidedMenuItemType.zoomWindow),
+            PlatformProvidedMenuItem(type: PlatformProvidedMenuItemType.toggleFullScreen),
+          ],
+        ),
       ],
       child: child,
     );

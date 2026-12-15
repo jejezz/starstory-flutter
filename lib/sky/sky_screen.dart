@@ -49,17 +49,23 @@ class SkyScreen extends StatefulWidget {
 
 class _SkyScreenState extends State<SkyScreen> {
   late final Future<SkyData> _data = widget.data != null ? SynchronousFuture(widget.data!) : SkyData.load();
-  late final StoryRepository _repository = widget.repository ?? StoryRepository();
+  final _repositories = <String, StoryRepository>{};
+  final _storyLists = <String, Future<Map<String, List<StoryMeta>>>>{};
 
-  /// 별자리별 이야기 목록. 읽지 못해도 하늘은 보이도록 오류는 빈 목록으로 둔다.
-  late final Future<Map<String, List<StoryMeta>>> _stories = _repository.index().then(
-    StoryRepository.byConstellation,
-    onError: (_) => <String, List<StoryMeta>>{},
-  );
+  /// 화면 언어의 이야기를 읽는 곳.
+  StoryRepository _repositoryFor(String lang) =>
+      widget.repository ?? (_repositories[lang] ??= StoryRepository(language: lang));
+
+  /// 별자리별 이야기 목록(화면 언어). 읽지 못해도 하늘은 보이도록 오류는 빈 목록으로 둔다.
+  Future<Map<String, List<StoryMeta>>> _storiesFor(String lang) =>
+      _storyLists[lang] ??= _repositoryFor(lang)
+          .index()
+          .then(StoryRepository.byConstellation, onError: (_) => <String, List<StoryMeta>>{});
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.skyTitle)),
       backgroundColor: const Color(0xFF050A1A),
@@ -74,7 +80,7 @@ class _SkyScreenState extends State<SkyScreen> {
           if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
           final data = snapshot.data!;
           return FutureBuilder<Map<String, List<StoryMeta>>>(
-            future: _stories,
+            future: _storiesFor(lang),
             builder: (context, stories) => SkyView(
               data: data,
               observer: widget.observer,
@@ -86,7 +92,7 @@ class _SkyScreenState extends State<SkyScreen> {
                   builder: (_) => StoryScreen(
                     meta: meta,
                     data: data,
-                    repository: _repository,
+                    repository: _repositoryFor(lang),
                     observer: widget.observer,
                     clock: widget.clock,
                     autoRefresh: widget.autoRefresh,

@@ -14,8 +14,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   // 창 밝기 맞추기(window_manager)는 테스트에 플러그인이 없으니 받아만 둔다.
   setUp(() {
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(const MethodChannel('window_manager'), (_) async => null);
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('window_manager'),
+      (_) async => null,
+    );
   });
 
   testWidgets('the saved color scheme reaches the app theme, and changes apply at once', (tester) async {

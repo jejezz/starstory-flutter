@@ -365,7 +365,7 @@ abstract class AppLocalizations {
   /// No description provided for @storyNoVoice.
   ///
   /// In ko, this message translates to:
-  /// **'이 기기에 한국어 음성이 없어요. 기기 설정에서 한국어 음성을 내려받아 주세요.'**
+  /// **'이 기기에 이 이야기를 읽어 줄 음성이 없어요. 기기 설정에서 음성을 내려받아 주세요.'**
   String get storyNoVoice;
 
   /// No description provided for @storySceneOf.

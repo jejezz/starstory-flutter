@@ -135,11 +135,7 @@ class _AppState extends State<App> with WidgetsBindingObserver {
     final context = _navigatorKey.currentContext;
     if (context == null) return;
     final l10n = AppLocalizations.of(context);
-    showAppAboutDialog(
-      context,
-      tagline: l10n.aboutTagline,
-      description: l10n.aboutDescription,
-    );
+    showAppAboutDialog(context, tagline: l10n.aboutTagline, description: l10n.aboutDescription);
   }
 
   @override
@@ -159,10 +155,7 @@ class _AppState extends State<App> with WidgetsBindingObserver {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           localeResolutionCallback: AppSettings.resolveLocale,
-          builder: (context, child) => AppMenuBar(
-            onAbout: _showAbout,
-            child: child!,
-          ),
+          builder: (context, child) => AppMenuBar(onAbout: _showAbout, child: child!),
           home: HomeScreen(onAbout: _showAbout),
         ),
       ),
@@ -181,9 +174,7 @@ class HomeScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     return CallbackShortcuts(
-      bindings: {
-        const SingleActivator(LogicalKeyboardKey.comma, control: true): () => showSettingsDialog(context),
-      },
+      bindings: {const SingleActivator(LogicalKeyboardKey.comma, control: true): () => showSettingsDialog(context)},
       child: Focus(autofocus: true, child: _scaffold(context, l10n, theme)),
     );
   }
@@ -199,11 +190,7 @@ class HomeScreen extends StatelessWidget {
             icon: const Icon(Icons.settings_rounded),
             onPressed: () => showSettingsDialog(context),
           ),
-          IconButton(
-            tooltip: l10n.aboutTooltip,
-            icon: const Icon(Icons.info_outline_rounded),
-            onPressed: onAbout,
-          ),
+          IconButton(tooltip: l10n.aboutTooltip, icon: const Icon(Icons.info_outline_rounded), onPressed: onAbout),
           const SizedBox(width: AppSpacing.sm),
         ],
       ),

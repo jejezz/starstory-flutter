@@ -80,8 +80,7 @@ class AppSettings extends ChangeNotifier {
 
 /// `AppSettingsScope.of(context)`로 설정을 읽고, 바뀌면 다시 그린다.
 class AppSettingsScope extends InheritedNotifier<AppSettings> {
-  const AppSettingsScope({super.key, required AppSettings settings, required super.child})
-      : super(notifier: settings);
+  const AppSettingsScope({super.key, required AppSettings settings, required super.child}) : super(notifier: settings);
 
   static AppSettings of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<AppSettingsScope>()!.notifier!;

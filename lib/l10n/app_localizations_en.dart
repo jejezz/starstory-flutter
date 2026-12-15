@@ -150,7 +150,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storyNoVoice =>
-      'No Korean voice is installed on this device. Please install one in the device settings.';
+      'This device has no voice for this story\'s language. Please install one in the device settings.';
 
   @override
   String storySceneOf(int current, int total) {

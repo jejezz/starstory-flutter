@@ -1,0 +1,103 @@
+{
+ "v": 1,
+ "stories": [
+  {
+   "id": "bukdu-namdu",
+   "title": "Nineteen Made Ninety — The Northern Dipper and the Southern Dipper",
+   "culture": "korean",
+   "constellations": [
+    "UMa",
+    "Sgr"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "bukdu-namdu.json"
+  },
+  {
+   "id": "gemini-twins",
+   "title": "Brothers Together in the Sky — Castor and Pollux",
+   "culture": "western",
+   "constellations": [
+    "Gem"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "gemini-twins.json"
+  },
+  {
+   "id": "gyeonu-jiknyeo",
+   "title": "Once a Year, the Magpie Bridge — Gyeonu and Jiknyeo",
+   "culture": "korean",
+   "constellations": [
+    "Lyr",
+    "Aql",
+    "Cyg"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "gyeonu-jiknyeo.json"
+  },
+  {
+   "id": "leo-nemea",
+   "title": "The Lion Met with Bare Hands: Heracles and the Nemean Lion",
+   "culture": "western",
+   "constellations": [
+    "Leo"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "leo-nemea.json"
+  },
+  {
+   "id": "orion-scorpius",
+   "title": "Two Who Can Never Meet in the Sky — Orion and the Scorpion",
+   "culture": "western",
+   "constellations": [
+    "Ori",
+    "Sco"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "orion-scorpius.json"
+  },
+  {
+   "id": "persephone-virgo",
+   "title": "The Story That Made the Seasons: Demeter and Persephone",
+   "culture": "western",
+   "constellations": [
+    "Vir"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "persephone-virgo.json"
+  },
+  {
+   "id": "perseus-andromeda",
+   "title": "The Chained Princess Who Became a Star — Perseus and Andromeda",
+   "culture": "western",
+   "constellations": [
+    "Cas",
+    "Cet",
+    "Per",
+    "And",
+    "Cep",
+    "Peg"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "perseus-andromeda.json"
+  },
+  {
+   "id": "ursa-major-minor",
+   "title": "The Bears That Never Rest — Callisto and Arcas",
+   "culture": "western",
+   "constellations": [
+    "UMa",
+    "UMi"
+   ],
+   "minutes": 4,
+   "rev": 1,
+   "file": "ursa-major-minor.json"
+  }
+ ]
+}

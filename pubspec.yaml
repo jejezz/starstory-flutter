@@ -37,6 +37,7 @@ flutter:
     - assets/data/art/
     - assets/art/
     - assets/stories/ko/
+    - assets/stories/en/
   fonts:
     - family: GowunDodum
       fonts:

@@ -71,7 +71,7 @@
   "storyNext": "다음",
   "storyListen": "이야기 들려주기",
   "storyListenStop": "멈추기",
-  "storyNoVoice": "이 기기에 한국어 음성이 없어요. 기기 설정에서 한국어 음성을 내려받아 주세요.",
+  "storyNoVoice": "이 기기에 이 이야기를 읽어 줄 음성이 없어요. 기기 설정에서 음성을 내려받아 주세요.",
   "storySceneOf": "{current} / {total}",
   "storyLoadError": "이야기를 불러오지 못했어요",
   "@storySceneOf": {

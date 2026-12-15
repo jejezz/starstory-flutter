@@ -100,6 +100,7 @@ class Story {
     required this.scenes,
     required this.parents,
     this.skyTime,
+    this.lang = 'ko',
   });
 
   final String id;
@@ -111,6 +112,9 @@ class Story {
 
   /// 이야기의 하늘을 그릴 기본 날짜·시각 ("월-일 시:분"). 별자리가 잘 보이는 때로 정한다. 없으면 지금 시각.
   final String? skyTime;
+
+  /// 글의 언어(ko, en …). 낭독 음성을 고르는 데 쓴다.
+  final String lang;
   final List<StoryScene> scenes;
   final List<ParentNote> parents;
 
@@ -122,6 +126,7 @@ class Story {
     minutes: (j['minutes'] as num).toInt(),
     rev: (j['rev'] as num).toInt(),
     skyTime: j['skyTime'] as String?,
+    lang: j['lang'] as String? ?? 'ko',
     scenes: [for (final s in (j['scenes'] as List<dynamic>).cast<Map<String, dynamic>>()) StoryScene.fromJson(s)],
     parents: [for (final p in (j['parents'] as List<dynamic>).cast<Map<String, dynamic>>()) ParentNote.fromJson(p)],
   );

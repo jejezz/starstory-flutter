@@ -47,9 +47,14 @@ class StoryScreen extends StatefulWidget {
 }
 
 class _StoryScreenState extends State<StoryScreen> {
-  late final Future<Story> _story = widget.story != null
+  Future<Story>? _loaded;
+
+  /// 이야기 글. 화면 언어로 읽는다(그 언어 이야기가 없으면 한국어).
+  Future<Story> _story(BuildContext context) => _loaded ??= widget.story != null
       ? SynchronousFuture(widget.story!)
-      : (widget.repository ?? StoryRepository()).load(widget.meta);
+      : (widget.repository ?? StoryRepository(language: Localizations.localeOf(context).languageCode)).load(
+          widget.meta,
+        );
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +62,7 @@ class _StoryScreenState extends State<StoryScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(widget.meta.title, maxLines: 1, overflow: TextOverflow.ellipsis)),
       body: FutureBuilder<Story>(
-        future: _story,
+        future: _story(context),
         builder: (context, snapshot) {
           if (snapshot.hasError) return Center(child: Text(l10n.storyLoadError));
           if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
@@ -105,7 +110,7 @@ class _StoryReaderState extends State<_StoryReader> {
   bool get _isParentsPage => _page >= _story.scenes.length;
   StoryScene get _scene => _story.scenes[_isParentsPage ? _story.scenes.length - 1 : _page];
 
-  late final Narrator _narrator = widget.narrator ?? DeviceNarrator();
+  late final Narrator _narrator = widget.narrator ?? DeviceNarrator(language: _story.lang == 'en' ? 'en-US' : 'ko-KR');
 
   /// 낭독 중인지, 지금 읽는 장면, 낭독 한 번(시작~멈춤)을 가리는 번호.
   bool _listening = false;
