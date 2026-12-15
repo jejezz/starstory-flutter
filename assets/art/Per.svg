@@ -1,0 +1,62 @@
+<defs>
+  <path id="cape" d="M -5.5,-11.8 C -9,-14 -14.5,-14 -18,-12.4 C -22.4,-10.6 -24.6,-6.6 -24.4,-2.2 C -24.2,0.8 -22.6,2.6 -21.2,1.8 C -21.4,0 -21,-1.4 -20,-1.8 C -19.6,-0.2 -18,0.8 -16.8,0 C -16.6,-1 -15.6,-1.6 -14.6,-1.2 L -9,-6 Z"/>
+  <path id="legB" d="M -12.6,1.5 L -17.4,9.5 L -17.6,18.2"/>
+  <path id="legF" d="M -9.8,1.8 L -6.2,10.2 L -7.4,18"/>
+  <path id="footB" d="M -19,17.4 C -19.2,20.6 -16,21.3 -13,20.7 C -11.9,20.4 -12.1,18.9 -13.4,18.6 C -15,18.3 -15.9,17.3 -16.1,16.8 Z"/>
+  <path id="footF" d="M -8.8,17.2 C -9,20.2 -6.2,20.6 -3.4,20.1 C -2.4,19.9 -2.6,18.5 -3.8,18.3 C -5.4,18 -6.1,17.1 -6.2,16.6 Z"/>
+  <path id="tunic" d="M -7.2,-11.4 C -4.6,-12.2 -1.8,-11.6 -0.8,-10.2 C -0.6,-6 -3.2,-1.5 -5.6,1.2 L -4.8,4.8 C -8.6,6.4 -14.4,6.8 -18.2,5.8 L -15.4,1.2 C -15.2,-3 -11.5,-8.8 -7.2,-11.4 Z"/>
+  <path id="armR" d="M -1.6,-9.6 L 4.7,-9.4 L 17.6,-14"/>
+  <path id="armL" d="M -3,-8.6 L -2.2,-1.6 L -1.4,2.6"/>
+  <path id="neck" d="M -3.4,-11.4 L -1.4,-13.6"/>
+  <circle id="head" cx="0.4" cy="-16.9" r="4.3"/>
+  <circle id="fist" cx="18.9" cy="-14.5" r="1.45"/>
+  <circle id="shield" cx="0" cy="6.6" r="3.5"/>
+  <path id="sword" d="M 19.4,-15.6 C 21.4,-17.2 22.6,-19.6 22.6,-23 C 24.4,-20.4 23.8,-17.6 20.6,-14.6 Z"/>
+  <path id="guard" d="M 18.4,-16.4 L 21.6,-13.4"/>
+  <path id="hair" d="M -4,-15.6 C -5.2,-20.2 -2,-22.6 1.4,-22 C 4,-21.6 5.4,-19.6 4.8,-18 C 3.6,-19.2 2,-19.4 0.6,-19 C 0.4,-18 -0.6,-17.2 -1.6,-17 C -1.8,-16.2 -2.4,-15.2 -4,-15.6 Z"/>
+  <path id="wing" d="M 0,0 C -1.6,-0.4 -3.6,-1.6 -4.8,-3.6 C -3.8,-3.4 -3.2,-3.6 -2.8,-4.2 C -2.4,-3.2 -1.8,-3 -1.3,-3.5 C -1.1,-2.4 -0.4,-1.8 0.5,-1.6 Z"/>
+</defs>
+<g opacity="0.6">
+  <g fill="#f3d9a8" stroke="#f3d9a8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#cape"/><use href="#footB"/><use href="#footF"/>
+    <use href="#wing" transform="translate(-17.9,17.6) scale(1.35)"/><use href="#wing" transform="translate(-8,17.3) scale(1.35)"/>
+    <use href="#tunic"/><use href="#head"/><use href="#shield"/><use href="#sword"/><use href="#hair"/><use href="#fist"/>
+  </g>
+  <g fill="none" stroke="#f3d9a8" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#legB" stroke-width="3.1"/><use href="#legF" stroke-width="3.1"/>
+    <use href="#armR" stroke-width="2.8"/><use href="#armL" stroke-width="2.8"/><use href="#neck" stroke-width="2.6"/>
+    <use href="#guard" stroke-width="1.5"/>
+  </g>
+  <use href="#cape" fill="#ff8a78"/>
+  <g fill="none" stroke="#ffd2a8" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#legB" stroke-width="2.4"/><use href="#legF" stroke-width="2.4"/>
+    <use href="#armR" stroke-width="2.1"/><use href="#neck" stroke-width="1.9"/>
+  </g>
+  <use href="#footB" fill="#d39a5e"/><use href="#footF" fill="#d39a5e"/>
+  <use href="#wing" transform="translate(-17.9,17.6) scale(1.35)" fill="#ffffff"/><use href="#wing" transform="translate(-8,17.3) scale(1.35)" fill="#ffffff"/>
+  <use href="#tunic" fill="#7fd6bd"/>
+  <use href="#sword" fill="#e8eef6"/>
+  <use href="#guard" fill="none" stroke="#f2c14e" stroke-width="0.9" stroke-linecap="round"/>
+  <use href="#fist" fill="#ffd2a8"/>
+  <use href="#head" fill="#ffd2a8"/>
+  <use href="#hair" fill="#c2844a"/>
+  <use href="#armL" fill="none" stroke="#ffd2a8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <use href="#shield" fill="#b89ae6"/>
+  <circle cx="0" cy="6.6" r="2.4" fill="#d2bdf2"/>
+  <path d="M -14.9,-0.3 L -4.4,-1.5" fill="none" stroke="#f2c14e" stroke-width="0.9" stroke-linecap="round"/>
+</g>
+<g opacity="0.85" fill="none" stroke-linecap="round">
+  <ellipse cx="2.2" cy="-16.9" rx="0.42" ry="0.55" fill="#3b2a26"/>
+  <circle cx="2.35" cy="-17.1" r="0.14" fill="#ffffff"/>
+  <path d="M 1.2,-14.4 C 2,-13.6 3.1,-13.7 3.7,-14.6" stroke="#a04a3a" stroke-width="0.25"/>
+  <ellipse cx="3.3" cy="-15.6" rx="0.7" ry="0.45" fill="#f59a8a"/>
+  <path d="M 4.6,-16.6 C 5,-16.2 4.9,-15.7 4.5,-15.6" stroke="#d99a78" stroke-width="0.22"/>
+  <path d="M -8,-4 C -9,-1.5 -10.8,1 -12.2,3.6" stroke="#5aab95" stroke-width="0.25"/>
+  <path d="M -15.6,-9.5 C -17.4,-7.4 -18.4,-5.6 -19,-3" stroke="#d8665a" stroke-width="0.25"/>
+  <path d="M -11,-11.2 C -13,-9 -14,-6 -14.4,-3.4" stroke="#d8665a" stroke-width="0.25"/>
+  <ellipse cx="-1.6" cy="-16.2" rx="0.8" ry="1" fill="#f5b894"/>
+  <path d="M 2.2,-19.2 C 2.8,-20 3.8,-20.2 4.4,-19.8" stroke="#8f5a2c" stroke-width="0.25"/>
+  <path d="M -16.6,12.4 L -18.4,13.4 M -16.6,14.6 L -18.4,15.6 M -6.1,12.6 L -7.9,13.4 M -6.3,14.8 L -8.1,15.6" stroke="#b8804a" stroke-width="0.35"/>
+  <path d="M -20.4,-9 C -22.2,-6.4 -22.6,-3 -22,-0.4" stroke="#d8665a" stroke-width="0.25"/>
+  <path d="M 21.2,-16.2 C 22.2,-18 22.6,-19.6 22.6,-21.4" stroke="#ffffff" stroke-width="0.2"/>
+</g>

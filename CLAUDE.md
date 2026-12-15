@@ -47,3 +47,11 @@ https://github.com/jejezz/application-release-templates/tree/main/conventions
 - 설치 파일은 `installer/windows/app.iss`(Inno Setup), 릴리스는 `.github/workflows/release-windows.yml`(공개 저장소 = CI 방식, 직접 실행하는 workflow_dispatch). 릴리스와 태그는 사용자의 몫이다. 안드로이드(`v*.*.*` 태그에서 자동 시작)와 태그 규칙을 어떻게 나눌지는 아직 정하지 않았다.
 - `windows/runner/flutter_window.cpp`의 자동 `Show()`는 지웠다(창은 main.dart가 위치를 잡은 뒤 보인다).
 - macOS는 이 PC에서 빌드할 수 없어 아직 추가하지 않았다.
+
+## 별자리 그림
+- 선만으로는 아이들이 형태를 떠올리기 어려워서, 이야기에 나오는 별자리(17개)마다 단순한 동화풍 일러스트를 선·별 아래에 깐다. 이야기 장면에서는 그 장면의 별자리, 하늘 화면에서는 눌러서 고른 별자리에 서서히 나타난다.
+- 원본은 `content/art/<id>.svg` (svg 루트 없는 조각, 좌표계는 `tool/art/make_tasks.py` 의 차트 공간: viewBox -38 -26 76 52, 동쪽이 왼쪽). `python3 tool/art/build_art.py` 가 `assets/art/` 와 기준 별 좌표 `assets/data/art/art.json` 을 만든다. 그림이 없는 별자리는 그냥 선만 그린다.
+- 앱은 기준 별(anchors)들이 화면에서 있는 곳에 맞춰 그림을 회전·확대·이동한다(`lib/sky/constellation_art.dart`, 닮음 변환 최소제곱). 렌더링은 `flutter_svg`.
+- 그림 규칙(flutter_svg 호환): `<g> <path> <ellipse> <circle> <rect> <polygon> <polyline> <defs> <use> 그라디언트`, fill/stroke/opacity/transform 만. style·filter·mask·clipPath·text·image·외부 참조 금지. 배경색으로 덮지 않고, 몸 전체를 `<g opacity>` 한 겹에 넣어 반투명으로 고르게 하며 테두리는 그 안에서 맨 아래 층으로 그린다.
+- 새 별자리 그림 만들기: `python3 tool/art/make_tasks.py <작업폴더> <id...>` 로 별 좌표(task.json)와 `render.py` 를 만들고, 그린 조각을 `render.py <폴더> 조각.svg out.png` 로 별 위에 얹어 보며 다듬는다. 이번 17개는 Opus 모델로 그렸다(모두 직접 그린 그림이라 외부 저작권 없음).
+- 이야기에 나오는 별자리에 그림이 없으면 `test/constellation_art_test.dart` 가 실패한다.

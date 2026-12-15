@@ -1,0 +1,71 @@
+<defs>
+  <path id="tail" d="M-18.5,-5.5 C-23,-7.5 -27.5,-4.5 -27,0.5 C-26.6,4.5 -28.5,8 -31,9.8 C-25.5,10.6 -22.6,6.4 -22.6,2.2 C-22.6,-1 -21.2,-3 -18.5,-2.5 Z"/>
+  <path id="horse" d="M-3,-7.6 C-7,-9 -11,-8.8 -14.5,-7.8 C-18,-7 -20,-4.5 -19.8,-0.8 C-19.6,2.5 -18,5 -15,5.6 C-11,6.4 -6,6.4 -2.5,5.6 C0.5,4.8 2.4,2 2.4,-1.2 C2.4,-3.5 1,-5.5 -3,-7.6 Z"/>
+  <path id="legF" d="M-2,3.5 L-4.6,11 L-5.6,14.6 L-5.3,19.4" fill="none"/>
+  <path id="legF2" d="M0.6,3.2 L3.8,8.2 L2.4,11.6" fill="none"/>
+  <path id="legH" d="M-16.2,2.5 L-16.6,8.2 L-14,17 L-13.9,19.4" fill="none"/>
+  <path id="legH2" d="M-12.5,4 L-11.4,10.5 L-9.6,17.6 L-9.5,19.4" fill="none"/>
+  <path id="hoofs" d="M-6.9,19 L-3.7,19 L-3.9,21.0 L-6.7,21.0 Z M-15.5,19 L-12.3,19 L-12.5,21.0 L-15.3,21.0 Z M-11.1,19 L-7.9,19 L-8.1,21.0 L-10.9,21.0 Z M1.0,10.6 L3.6,12.2 L2.6,13.8 L0.2,12.4 Z"/>
+  <path id="torso" d="M-2.4,-1.2 C-2.8,-4 -2.8,-6.6 -1.9,-8.4 C-0.6,-9.5 2.1,-9.5 3.5,-8.4 C4.3,-6.6 4.1,-4 3.7,-1.2 Z"/>
+  <path id="hair" d="M3.4,-14.6 C2.4,-16.4 -1.2,-16.8 -3.4,-15.4 C-6.6,-14.4 -8.4,-11.8 -8.2,-9 C-8.2,-7.4 -7.4,-6.2 -6.6,-5.8 C-6.9,-7 -6.5,-8 -5.6,-8.4 C-5.4,-7.4 -4.6,-6.9 -3.8,-6.9 C-4.3,-8 -4.0,-9 -3.0,-9.4 C-2.8,-10.8 -2.4,-12 -1.6,-12.8 C-1.2,-13.8 -0.2,-14.4 0.6,-14.4 C1.4,-14.0 2.4,-14.0 3.4,-14.6 Z"/>
+  <path id="quiver" d="M-1.9,-6.4 L-5.0,-17.6 L-7.6,-16.8 L-4.4,-5.6 Z"/>
+  <circle id="head" cx="0.3" cy="-12.3" r="3.7"/>
+  <path id="armF" d="M2.6,-7.6 L7.4,-4.4 L11.6,-0.8" fill="none"/>
+  <path id="armB" d="M0.2,-7.4 L1.4,-3.8 L5.2,-2.6" fill="none"/>
+  <path id="bow" d="M15.6,-12.3 C13.4,-11.6 11.2,-9.2 10.8,-6.6 C10.4,-4.2 11.8,-2.2 11.8,-0.4 C11.8,1.6 10.6,3.6 10.9,6 C11.1,7.6 11.8,8.8 12.8,9.7" fill="none"/>
+</defs>
+<g opacity="0.6" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="#f3d9a8" stroke="#f3d9a8" stroke-width="0.7">
+    <use href="#tail"/>
+    <use href="#quiver"/>
+    <use href="#legH2" stroke-width="3.1"/>
+    <use href="#legF2" stroke-width="3.1"/>
+    <use href="#hoofs"/>
+    <use href="#horse"/>
+    <use href="#legH" stroke-width="3.3"/>
+    <use href="#legF" stroke-width="3.3"/>
+    <use href="#torso"/>
+    <use href="#armB" stroke-width="2.2"/>
+    <use href="#armF" stroke-width="2.2"/>
+    <use href="#hair"/>
+    <use href="#head"/>
+    <use href="#bow" stroke-width="1.6"/>
+  </g>
+  <use href="#tail" fill="#e8955e"/>
+  <use href="#quiver" fill="#9cc2f0"/>
+  <use href="#legH2" stroke="#e0a874" stroke-width="2.4"/>
+  <use href="#legF2" stroke="#e0a874" stroke-width="2.4"/>
+  <use href="#hoofs" fill="#a77b5c"/>
+  <use href="#horse" fill="#f3c089"/>
+  <use href="#legH" stroke="#f3c089" stroke-width="2.6"/>
+  <use href="#legF" stroke="#f3c089" stroke-width="2.6"/>
+  <use href="#torso" fill="#9fd8ab"/>
+  <use href="#armB" stroke="#ffd8b6" stroke-width="1.5"/>
+  <use href="#armF" stroke="#ffd8b6" stroke-width="1.5"/>
+  <use href="#head" fill="#ffdcbc"/>
+  <use href="#hair" fill="#e8955e"/>
+  <use href="#bow" stroke="#f2a07c" stroke-width="0.9"/>
+</g>
+<g opacity="0.75" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path d="M15.4,-12.2 L5.2,-2.6 L12.7,9.6" stroke="#fff1d6" stroke-width="0.16"/>
+  <path d="M5.6,-2.5 L16.2,0.85" stroke="#ffe3a0" stroke-width="0.35"/>
+  <path d="M16.9,1.05 L15.4,-0.1 L15.1,1.5 Z" fill="#ffe3a0"/>
+  <path d="M5.6,-2.5 L4.6,-3.5 M5.6,-2.5 L4.3,-2.0 M6.5,-2.2 L5.5,-3.2 M6.5,-2.2 L5.2,-1.7" stroke="#ff9fb8" stroke-width="0.35"/>
+  <path d="M-5.6,-17.0 L-6.6,-20.2 M-6.3,-16.8 L-7.6,-19.4" stroke="#ffe3a0" stroke-width="0.3"/>
+  <path d="M-6.6,-20.2 L-7.2,-19.2 M-6.6,-20.2 L-6.0,-19.3 M-7.6,-19.4 L-8.1,-18.4 M-7.6,-19.4 L-6.9,-18.6" stroke="#ff9fb8" stroke-width="0.3"/>
+  <path d="M-2.3,-8.0 L3.7,-2.0" stroke="#7f9fd6" stroke-width="0.5"/>
+  <path d="M-2.3,-1.6 L3.8,-1.6" stroke="#f2c46a" stroke-width="0.5"/>
+  <!-- face -->
+  <path d="M3.6,-14.2 C4.6,-12.6 4.4,-10.2 2.6,-9.0 C1.2,-8.4 -0.4,-9.0 -1.2,-10.2 C-1.4,-11.6 -0.8,-13.2 0.6,-14.0 C1.6,-14.2 2.6,-14.4 3.6,-14.2 Z" fill="#ffe2c6" opacity="0.35" stroke="none"/>
+  <circle cx="2.4" cy="-12.1" r="0.5" fill="#4a3326" stroke="none"/>
+  <circle cx="2.55" cy="-12.25" r="0.13" fill="#ffffff" stroke="none"/>
+  <path d="M0.9,-10.1 Q1.7,-9.5 2.6,-9.9" stroke="#b55a48" stroke-width="0.24"/>
+  <circle cx="0.6" cy="-11.1" r="0.65" fill="#ff9c9c" opacity="0.55" stroke="none"/>
+  <path d="M3.9,-11.6 Q4.4,-11.1 3.95,-10.8" stroke="#d08a6c" stroke-width="0.2"/>
+  <!-- hair strands -->
+  <path d="M-6.4,-12.5 C-6.8,-10.5 -6.4,-9 -5.6,-8.4 M-4,-14.4 C-5,-12.6 -4.6,-10.6 -3.6,-9.6" stroke="#c4703e" stroke-width="0.2"/>
+  <!-- horse details -->
+  <path d="M-15.2,-4 C-13,-2 -13,1 -14.6,3" stroke="#c98a58" stroke-width="0.22"/>
+  <path d="M-24,-4 C-25,-1 -24.6,3 -26,6.5" stroke="#c4703e" stroke-width="0.2"/>
+  <path d="M-1.6,2.6 C0.4,1.6 1.4,0 1.6,-2" stroke="#c98a58" stroke-width="0.22"/>
+</g>

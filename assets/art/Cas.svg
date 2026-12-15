@@ -1,0 +1,100 @@
+<defs>
+  <linearGradient id="casGown" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e58bb0"/>
+    <stop offset="1" stop-color="#c76a9c"/>
+  </linearGradient>
+  <linearGradient id="casThrone" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ab95e6"/>
+    <stop offset="1" stop-color="#8471cc"/>
+  </linearGradient>
+  <path id="casBack" d="M10.5,19.5 L26.8,3.6 C 25.5,0.5 27,-2.5 30,-2.2 C 30.8,-4.6 34,-5 35.2,-2.6 C 37.6,-2.2 38,1 36.4,3 C 37.4,5 36.6,6.5 35.6,7.2 L 18.5,23 Z"/>
+  <path id="casBackInner" d="M14.2,19.2 L28.6,5.2 C 28.4,2.6 30,1 32,1.4 C 33.6,1.2 34.6,2.6 34.2,4.4 L 18.6,19.6 Z"/>
+  <rect id="casSeat" x="-3" y="17.6" width="22" height="4.2" rx="1.4"/>
+  <path id="casLegs" d="M-1.6,21 L-1.8,25.4 M17,21 L17.4,25.4"/>
+  <path id="casHairBack" d="M-2,-11 C 2,-16 10.5,-14 9.6,-7 C 9.8,-3 11.6,0 11,4.5 C 9,5.5 7,3.5 6,1 L 0,-5 Z"/>
+  <path id="casGownP" d="M1.5,7 C -2,10 -8,11 -10.5,14 C -13,18 -15,22 -16,24.3 L 8,24.3 C 7.5,22 9.5,19.5 15,18.5 C 15,14 12.5,10 10.5,7 Z"/>
+  <path id="casBodice" d="M-2.5,-0.5 C -3,3.5 -0.5,7 1.5,8 L10.5,8 C 11.5,4 9.5,0 7.5,-1.5 C 4,-2.5 0,-2 -2.5,-0.5 Z"/>
+  <path id="casArmL" d="M-2,0.6 Q -8,3.6 -14.4,1"/>
+  <path id="casArmR" d="M8.4,0.8 Q 11.6,4.4 12.4,8.6"/>
+  <ellipse id="casPuffL" cx="-2.4" cy="0.8" rx="2.4" ry="2.1"/>
+  <ellipse id="casPuffR" cx="8.2" cy="0.6" rx="2.3" ry="2.1"/>
+  <circle id="casHead" cx="2.6" cy="-8.4" r="5.6"/>
+  <rect id="casNeck" x="1" y="-4" width="3.2" height="3.4" rx="1"/>
+  <path id="casCrown" d="M-1.2,-13 L-1.8,-17 L0.6,-15.2 L2.8,-18.4 L5,-15.2 L7.4,-17 L6.8,-13 Z"/>
+  <path id="casHandle" d="M-15.6,0.4 L-26.8,-14.6"/>
+  <ellipse id="casMirror" cx="-30" cy="-18.3" rx="4" ry="4.8" transform="rotate(-38 -30 -18.3)"/>
+  <circle id="casHandL" cx="-15.6" cy="0.6" r="1.5"/>
+  <ellipse id="casHandR" cx="13.2" cy="9.4" rx="1.6" ry="1.2"/>
+  <path id="casShoe" d="M-13.6,25.8 C -13.6,23.6 -9.6,23.4 -9.2,25.8 Z"/>
+  <path id="casArmrest" d="M11.5,9.2 C 10.4,9.4 10.4,12.4 11.8,12.4 L 13,12.4 L 13,17.8 L 15,17.8 L 15,12.4 L 19.4,12.4 L 22.4,9.2 Z"/>
+</defs>
+<g opacity="0.55">
+  <g fill="#f3d9a8" stroke="#f3d9a8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#casBack"/>
+    <use href="#casSeat"/>
+    <use href="#casLegs" fill="none" stroke-width="2.4"/>
+    <use href="#casArmrest"/>
+    <use href="#casHairBack"/>
+    <use href="#casShoe"/>
+    <use href="#casGownP"/>
+    <use href="#casBodice"/>
+    <use href="#casArmL" fill="none" stroke-width="3.3"/>
+    <use href="#casArmR" fill="none" stroke-width="3.1"/>
+    <use href="#casPuffL"/>
+    <use href="#casPuffR"/>
+    <use href="#casHandle" fill="none" stroke-width="1.7"/>
+    <use href="#casMirror"/>
+    <use href="#casNeck"/>
+    <use href="#casHead"/>
+    <use href="#casCrown"/>
+    <use href="#casHandL"/>
+    <use href="#casHandR"/>
+  </g>
+  <use href="#casBack" fill="url(#casThrone)"/>
+  <use href="#casBackInner" fill="#c4b2f0"/>
+  <use href="#casSeat" fill="#8f7ad1"/>
+  <use href="#casLegs" fill="none" stroke="#e9c46a" stroke-width="1.7" stroke-linecap="round"/>
+  <use href="#casArmrest" fill="#9c86dc"/>
+  <use href="#casHairBack" fill="#c97b4b"/>
+  <use href="#casShoe" fill="#f0c75e"/>
+  <use href="#casGownP" fill="url(#casGown)"/>
+  <use href="#casBodice" fill="#d9779f"/>
+  <use href="#casArmL" fill="none" stroke="#d9779f" stroke-width="2.6" stroke-linecap="round"/>
+  <use href="#casArmR" fill="none" stroke="#d9779f" stroke-width="2.4" stroke-linecap="round"/>
+  <use href="#casPuffL" fill="#e897b8"/>
+  <use href="#casPuffR" fill="#e897b8"/>
+  <use href="#casHandle" fill="none" stroke="#e9c46a" stroke-width="1" stroke-linecap="round"/>
+  <use href="#casMirror" fill="#e9c46a"/>
+  <ellipse cx="-30" cy="-18.3" rx="3" ry="3.8" transform="rotate(-38 -30 -18.3)" fill="#bfe3f2"/>
+  <use href="#casNeck" fill="#fde3cb"/>
+  <use href="#casHead" fill="#fde3cb"/>
+  <path d="M-2.9,-7.6 C -3.6,-12.6 1,-15.2 5,-13.8 C 8.2,-12.6 8.9,-9.4 8.1,-6.6 C 6.6,-9.6 4.4,-11.4 1.4,-11.2 C -0.6,-10.6 -2,-9.4 -2.9,-7.6 Z" fill="#c97b4b"/>
+  <use href="#casCrown" fill="#f0c75e"/>
+  <use href="#casHandL" fill="#fde3cb"/>
+  <use href="#casHandR" fill="#fde3cb"/>
+</g>
+<g opacity="0.8">
+  <circle cx="2.8" cy="-14.9" r="0.6" fill="#e0607e"/>
+  <circle cx="0.2" cy="-14.4" r="0.4" fill="#8fd0e8"/>
+  <circle cx="5.4" cy="-14.4" r="0.4" fill="#8fd0e8"/>
+  <ellipse cx="0" cy="-8" rx="0.55" ry="0.75" fill="#4a3030"/>
+  <ellipse cx="3.9" cy="-8" rx="0.55" ry="0.75" fill="#4a3030"/>
+  <circle cx="-0.2" cy="-8.3" r="0.2" fill="#ffffff"/>
+  <circle cx="3.7" cy="-8.3" r="0.2" fill="#ffffff"/>
+  <path d="M-0.8,-9.4 L-1.2,-9.9 M0.3,-9.6 L0.2,-10.1 M3.4,-9.6 L3.3,-10.1 M4.5,-9.4 L4.8,-9.9" fill="none" stroke="#4a3030" stroke-width="0.18" stroke-linecap="round"/>
+  <path d="M0.6,-5.3 Q 1.9,-4 3.2,-5.3" fill="none" stroke="#b34d5e" stroke-width="0.32" stroke-linecap="round"/>
+  <ellipse cx="-1.3" cy="-6.2" rx="0.95" ry="0.6" fill="#f19aa6"/>
+  <ellipse cx="5.4" cy="-6.2" rx="0.95" ry="0.6" fill="#f19aa6"/>
+  <path d="M-0.6,1.2 Q 4,3.2 8.6,1.2" fill="none" stroke="#f0c75e" stroke-width="0.4"/>
+  <circle cx="4" cy="2.6" r="0.5" fill="#8fd0e8"/>
+  <path d="M1.5,8 L10.5,8" fill="none" stroke="#f0c75e" stroke-width="0.45"/>
+  <path d="M-6,14 Q -2,15 2,16 M-10,20 Q -4,19 1,22 M4,18 Q 4,21 4,23.6" fill="none" stroke="#a85483" stroke-width="0.25" stroke-linecap="round"/>
+  <path d="M-15.7,24 Q -12,23.2 -6,24 Q 0,23.4 7.8,24" fill="none" stroke="#f0c75e" stroke-width="0.35"/>
+  <path d="M14.2,19.2 L28.6,5.2 C 28.4,2.6 30,1 32,1.4 C 33.6,1.2 34.6,2.6 34.2,4.4 L 18.6,19.6" fill="none" stroke="#f0c75e" stroke-width="0.3"/>
+  <circle cx="32.6" cy="-4.4" r="1.1" fill="#f0c75e"/>
+  <circle cx="27" cy="-1.4" r="0.7" fill="#f0c75e"/>
+  <circle cx="37" cy="1.6" r="0.7" fill="#f0c75e"/>
+  <path d="M14.6,18.6 L19,18.6" fill="none" stroke="#f0c75e" stroke-width="0.3"/>
+  <path d="M12.4,10.4 L20.6,10.4" fill="none" stroke="#f0c75e" stroke-width="0.3"/>
+  <path d="M-31.4,-20 Q -30.6,-21 -29.6,-20.8" fill="none" stroke="#ffffff" stroke-width="0.35" stroke-linecap="round"/>
+</g>

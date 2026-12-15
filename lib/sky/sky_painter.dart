@@ -6,6 +6,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show listEquals, setEquals;
 import 'package:flutter/widgets.dart';
 
+import 'constellation_art.dart';
 import 'sky_math.dart';
 import 'sky_scene.dart';
 import 'sky_transform.dart';
@@ -45,6 +46,9 @@ class SkyPainter extends CustomPainter {
     this.markedStars = const [],
     this.showBelowHorizon = false,
     this.maxMagnitude = 6.0,
+    this.art,
+    this.artIds = const [],
+    this.artAlpha = 1,
   });
 
   final SkyScene scene;
@@ -71,6 +75,11 @@ class SkyPainter extends CustomPainter {
   final bool showBelowHorizon;
   final double maxMagnitude;
 
+  /// 별자리 그림 모음과, 지금 보여 줄 그림들의 별자리 id, 나타남 정도(0~1).
+  final ArtLibrary? art;
+  final List<String> artIds;
+  final double artAlpha;
+
   static const _sky = [Color(0xFF050A1A), Color(0xFF0B1636)];
   static const _accent = Color(0xFFFFC857);
 
@@ -88,16 +97,45 @@ class SkyPainter extends CustomPainter {
     final rect = Offset.zero & size;
     canvas.drawRect(
       rect,
-      Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: _sky).createShader(rect),
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: _sky,
+        ).createShader(rect),
     );
     canvas.clipRect(rect);
 
     _paintHorizon(canvas, t, size);
+    _paintArt(canvas, t);
     _paintLines(canvas, t, selected: false);
     if (highlighted.isNotEmpty) _paintLines(canvas, t, selected: true);
     _paintStars(canvas, t, size);
     _paintMarkers(canvas, t);
     _paintLabels(canvas, t);
+  }
+
+  /// 별자리 그림을 선·별 아래에 깐다. 기준 별들이 화면에서 있는 곳에 맞춰 회전·확대해 놓는다.
+  void _paintArt(Canvas canvas, SkyTransform t) {
+    final lib = art;
+    if (lib == null || artIds.isEmpty || artAlpha <= 0) return;
+    for (final id in artIds) {
+      final a = lib[id];
+      if (a == null) continue;
+      final screen = <int, ({double x, double y})>{};
+      for (final anchor in a.anchors) {
+        final i = scene.starIndexByHip[anchor.hip];
+        if (i == null) continue;
+        final v = scene.starVectors;
+        if (t.mapEq(v[i * 3], v[i * 3 + 1], v[i * 3 + 2])) screen[anchor.hip] = (x: t.sx, y: t.sy);
+      }
+      final f = ConstellationArt.fit(a.anchors, screen);
+      if (f == null) continue;
+      canvas.saveLayer(null, Paint()..color = Color.fromRGBO(255, 255, 255, artAlpha));
+      canvas.transform(ConstellationArt.matrix(f));
+      canvas.drawPicture(a.picture);
+      canvas.restore();
+    }
   }
 
   void _paintHorizon(Canvas canvas, SkyTransform t, Size size) {
@@ -216,6 +254,9 @@ class SkyPainter extends CustomPainter {
       !setEquals(old.highlighted, highlighted) ||
       !listEquals(old.markedStars, markedStars) ||
       old.showBelowHorizon != showBelowHorizon ||
+      old.art != art ||
+      old.artAlpha != artAlpha ||
+      !listEquals(old.artIds, artIds) ||
       old.constellationLabels != constellationLabels ||
       old.directionLabels != directionLabels;
 }

@@ -13,6 +13,7 @@ import '../l10n/app_localizations.dart';
 import '../stories/story.dart';
 import '../stories/story_repository.dart';
 import '../stories/story_screen.dart';
+import 'constellation_art.dart';
 import 'sky_data.dart';
 import 'sky_math.dart';
 import 'sky_painter.dart';
@@ -136,7 +137,7 @@ class SkyView extends StatefulWidget {
   State<SkyView> createState() => _SkyViewState();
 }
 
-class _SkyViewState extends State<SkyView> with SingleTickerProviderStateMixin {
+class _SkyViewState extends State<SkyView> with TickerProviderStateMixin {
   static const _minFov = 20.0, _maxFov = 120.0;
 
   late DateTime _time = widget.time ?? widget.clock();
@@ -150,6 +151,14 @@ class _SkyViewState extends State<SkyView> with SingleTickerProviderStateMixin {
   double _fov = 90;
   double _fovAtStart = 90;
   int? _selected;
+
+  /// 별자리 그림 모음(비동기로 읽는다)과, 그림이 서서히 나타나게 하는 애니메이션.
+  ArtLibrary? _art;
+  late final AnimationController _artFade = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 700),
+  );
+  List<String> _artIds = const [];
   Size _size = Size.zero;
 
   List<TextPainter> _labels = const [];
@@ -159,6 +168,14 @@ class _SkyViewState extends State<SkyView> with SingleTickerProviderStateMixin {
 
   @override
   void initState() {
+    _art = ArtLibrary.loaded;
+    if (_art != null) _artFade.forward(from: 0);
+    ArtLibrary.load().then((lib) {
+      if (_art != null) return;
+      if (!mounted) return;
+      setState(() => _art = lib);
+      _artFade.forward(from: 0);
+    }, onError: (Object _) {});
     super.initState();
     if (widget.focus != null) {
       final v = _viewFor(widget.focus!);
@@ -178,6 +195,7 @@ class _SkyViewState extends State<SkyView> with SingleTickerProviderStateMixin {
   void dispose() {
     _timer?.cancel();
     _move.dispose();
+    _artFade.dispose();
     super.dispose();
   }
 
@@ -345,6 +363,15 @@ class _SkyViewState extends State<SkyView> with SingleTickerProviderStateMixin {
     final highlighted = storyMode
         ? {for (final id in widget.focus!.constellations) ?_scene.constellationIndexById[id]}
         : {?_selected};
+    // 그림을 보여 줄 별자리: 이야기 장면의 별자리들, 또는 눌러서 고른 별자리.
+    final artIds = [for (final i in highlighted) widget.data.constellations[i].id];
+    final artChanged = !listEquals(artIds, _artIds);
+    if (artChanged) {
+      _artIds = artIds;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _artFade.forward(from: 0);
+      });
+    }
     final marked = storyMode ? [for (final hip in widget.focus!.stars) ?_scene.starIndexByHip[hip]] : const <int>[];
     return Stack(
       fit: StackFit.expand,
@@ -362,20 +389,26 @@ class _SkyViewState extends State<SkyView> with SingleTickerProviderStateMixin {
                   onScaleStart: _onScaleStart,
                   onScaleUpdate: _onScaleUpdate,
                   onTapUp: _onTapUp,
-                  child: CustomPaint(
-                    painter: SkyPainter(
-                      scene: _scene,
-                      time: _time,
-                      observer: widget.observer,
-                      azimuth: _azimuth,
-                      altitude: _altitude,
-                      fov: _fov,
-                      constellationLabels: _labels,
-                      selectedLabel: _selectedLabels,
-                      directionLabels: _directions,
-                      highlighted: highlighted,
-                      markedStars: marked,
-                      showBelowHorizon: widget.showBelowHorizon,
+                  child: AnimatedBuilder(
+                    animation: _artFade,
+                    builder: (context, _) => CustomPaint(
+                      painter: SkyPainter(
+                        art: _art,
+                        artIds: artIds,
+                        artAlpha: artChanged ? 0 : Curves.easeOut.transform(_artFade.value),
+                        scene: _scene,
+                        time: _time,
+                        observer: widget.observer,
+                        azimuth: _azimuth,
+                        altitude: _altitude,
+                        fov: _fov,
+                        constellationLabels: _labels,
+                        selectedLabel: _selectedLabels,
+                        directionLabels: _directions,
+                        highlighted: highlighted,
+                        markedStars: marked,
+                        showBelowHorizon: widget.showBelowHorizon,
+                      ),
                     ),
                   ),
                 ),
