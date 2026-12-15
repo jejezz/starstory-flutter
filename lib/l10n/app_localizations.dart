@@ -182,23 +182,23 @@ abstract class AppLocalizations {
   /// **'언어'**
   String get settingsLanguage;
 
-  /// No description provided for @settingsSectionPlace.
+  /// No description provided for @homeCountry.
   ///
   /// In ko, this message translates to:
-  /// **'관측 장소'**
-  String get settingsSectionPlace;
+  /// **'나라'**
+  String get homeCountry;
 
-  /// No description provided for @settingsPlace.
+  /// No description provided for @homeCity.
   ///
   /// In ko, this message translates to:
-  /// **'하늘을 보는 곳'**
-  String get settingsPlace;
+  /// **'도시'**
+  String get homeCity;
 
-  /// No description provided for @settingsPlaceNote.
+  /// No description provided for @homePlaceNote.
   ///
   /// In ko, this message translates to:
-  /// **'위치 권한은 쓰지 않아요. 고른 도시의 밤하늘이 보이고, 이야기 속 하늘은 언제나 서울 기준이에요.'**
-  String get settingsPlaceNote;
+  /// **'위치 권한은 쓰지 않아요. 이야기 속 하늘은 언제나 서울 기준이에요.'**
+  String get homePlaceNote;
 
   /// No description provided for @settingsMode.
   ///

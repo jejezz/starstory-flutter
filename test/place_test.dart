@@ -3,8 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:star_story/l10n/app_localizations.dart';
 import 'package:star_story/settings/app_settings.dart';
-import 'package:star_story/settings/settings_dialog.dart';
 import 'package:star_story/sky/place.dart';
+import 'package:star_story/sky/place_picker.dart';
 import 'package:star_story/sky/sky_data.dart';
 import 'package:star_story/sky/sky_screen.dart';
 
@@ -17,6 +17,12 @@ void main() {
     expect(Place.byId('없는곳').id, 'seoul');
     expect(Place.byId('sydney').latitude, lessThan(0));
     expect(Place.all.first.id, Place.defaultId);
+    for (final p in Place.all) {
+      expect(Country.all.map((c) => c.code), contains(p.country), reason: p.id);
+    }
+    for (final c in Country.all) {
+      expect(Place.inCountry(c.code), isNotEmpty, reason: c.code);
+    }
   });
 
   test('고른 도시는 저장되고 다시 읽힌다', () async {
@@ -28,32 +34,41 @@ void main() {
     expect(b.place.id, 'busan');
   });
 
-  testWidgets('설정 창의 관측 장소 구역에서 도시를 고른다', (tester) async {
+  testWidgets('메인의 나라·도시 드롭다운으로 고른다(나라를 바꾸면 그 나라 첫 도시)', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final settings = await AppSettings.load();
-    tester.view.physicalSize = const Size(1200, 720);
+    tester.view.physicalSize = const Size(800, 1200);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       AppSettingsScope(
         settings: settings,
-        child: MaterialApp(
-          locale: const Locale('ko'),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: Builder(
-            builder: (context) => TextButton(onPressed: () => showSettingsDialog(context), child: const Text('open')),
+        child: ListenableBuilder(
+          listenable: settings,
+          builder: (context, _) => MaterialApp(
+            locale: const Locale('ko'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const Scaffold(body: Center(child: PlacePicker())),
           ),
         ),
       ),
     );
-    await tester.tap(find.text('open'));
+    expect(find.text('대한민국'), findsOneWidget);
+    expect(find.text('서울'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('city-dropdown-KR')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('관측 장소'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('제주'));
+    await tester.tap(find.text('제주').last);
     await tester.pumpAndSettle();
     expect(settings.place.id, 'jeju');
+
+    await tester.tap(find.byKey(const ValueKey('country-dropdown')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('일본').last);
+    await tester.pumpAndSettle();
+    expect(settings.place.id, 'tokyo');
+    expect(find.text('도쿄'), findsOneWidget);
     expect(find.textContaining('이야기 속 하늘은 언제나 서울 기준'), findsOneWidget);
   });
 

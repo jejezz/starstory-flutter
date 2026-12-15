@@ -10,13 +10,10 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../l10n/app_localizations.dart';
-import '../sky/place.dart';
-import 'app_settings.dart';
 import 'settings_menus.dart';
 
 enum SettingsSection {
-  appearance(Icons.palette_outlined),
-  place(Icons.place_outlined);
+  appearance(Icons.palette_outlined);
 
   const SettingsSection(this.icon);
 
@@ -24,7 +21,6 @@ enum SettingsSection {
 
   String label(AppLocalizations l10n) => switch (this) {
     appearance => l10n.settingsSectionAppearance,
-    place => l10n.settingsSectionPlace,
   };
 }
 
@@ -62,7 +58,6 @@ class _SettingsDialogState extends State<SettingsDialog> {
       padding: EdgeInsets.only(left: wide ? 16 : 0, bottom: 16),
       child: switch (_section) {
         SettingsSection.appearance => const _AppearanceSection(),
-        SettingsSection.place => const _PlaceSection(),
       },
     );
 
@@ -189,39 +184,6 @@ class _AppearanceSection extends StatelessWidget {
         const AccentPaletteChips(),
         _Heading(l10n.settingsLanguage),
         const LanguageSegmentedButton(),
-      ],
-    );
-  }
-}
-
-/// 하늘을 보는 도시. 위치 권한 없이 목록에서 고른다.
-class _PlaceSection extends StatelessWidget {
-  const _PlaceSection();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final settings = AppSettingsScope.of(context);
-    final lang = Localizations.localeOf(context).languageCode;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _Heading(l10n.settingsPlace, first: true),
-        Wrap(
-          spacing: 8,
-          runSpacing: 4,
-          children: [
-            for (final p in Place.all)
-              ChoiceChip(
-                label: Text(p.name(lang)),
-                selected: p.id == settings.place.id,
-                showCheckmark: false,
-                onSelected: (_) => settings.setPlace(p),
-              ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        Text(l10n.settingsPlaceNote, style: Theme.of(context).textTheme.bodySmall),
       ],
     );
   }

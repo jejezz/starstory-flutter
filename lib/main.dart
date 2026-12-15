@@ -20,6 +20,7 @@ import 'app_identity.dart';
 import 'l10n/app_localizations.dart';
 import 'settings/app_settings.dart';
 import 'settings/settings_dialog.dart';
+import 'sky/place_picker.dart';
 import 'sky/sky_screen.dart';
 import 'theme/app_theme.dart';
 import 'window/focus_tint.dart';
@@ -201,6 +202,9 @@ class HomeScreen extends StatelessWidget {
             Image.asset(AppIdentity.iconAsset, width: 48, height: 48),
             const SizedBox(height: AppSpacing.lg),
             Text(l10n.homeEmptyTitle, style: theme.textTheme.titleMedium),
+            const SizedBox(height: AppSpacing.lg),
+            const SizedBox(height: AppSpacing.lg),
+            const PlacePicker(),
             const SizedBox(height: AppSpacing.lg),
             FilledButton(
               onPressed: () {

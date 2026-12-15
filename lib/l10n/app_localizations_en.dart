@@ -56,14 +56,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLanguage => 'Language';
 
   @override
-  String get settingsSectionPlace => 'Location';
+  String get homeCountry => 'Country';
 
   @override
-  String get settingsPlace => 'Where to look at the sky';
+  String get homeCity => 'City';
 
   @override
-  String get settingsPlaceNote =>
-      'No location permission is used. The live sky follows the city you pick; the skies inside the stories are always as seen from Seoul.';
+  String get homePlaceNote =>
+      'No location permission is used. The skies inside the stories are always as seen from Seoul.';
 
   @override
   String get settingsMode => 'Mode';

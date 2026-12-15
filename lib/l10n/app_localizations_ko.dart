@@ -56,14 +56,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsLanguage => '언어';
 
   @override
-  String get settingsSectionPlace => '관측 장소';
+  String get homeCountry => '나라';
 
   @override
-  String get settingsPlace => '하늘을 보는 곳';
+  String get homeCity => '도시';
 
   @override
-  String get settingsPlaceNote =>
-      '위치 권한은 쓰지 않아요. 고른 도시의 밤하늘이 보이고, 이야기 속 하늘은 언제나 서울 기준이에요.';
+  String get homePlaceNote => '위치 권한은 쓰지 않아요. 이야기 속 하늘은 언제나 서울 기준이에요.';
 
   @override
   String get settingsMode => '모드';
