@@ -8,6 +8,9 @@ import 'package:star_story/sky/sky_scene.dart';
 import 'package:star_story/sky/sky_transform.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  focusViewTests();
+
   test('율리우스 일: J2000.0 = 2451545.0', () {
     expect(julianDate(DateTime.utc(2000, 1, 1, 12)), 2451545.0);
     expect(julianDate(DateTime.utc(1970, 1, 1)), 2440587.5);
@@ -119,5 +122,56 @@ void main() {
     expect(hit, isNotNull);
     expect(math.max(0, hit!), 0);
     expect(scene.hitTest(t, const Offset(5, 5)), isNull);
+  });
+}
+
+void focusViewTests() {
+  group('SkyScene.focusView', () {
+    late SkyData data;
+    late SkyScene scene;
+    final time = DateTime.utc(2026, 12, 15, 13);
+    setUpAll(() async {
+      data = await SkyData.load();
+      scene = SkyScene(data: data, date: time);
+    });
+
+    test('거문고자리를 비추면 시야 가운데 가까이에 그 별자리 이름표가 온다', () {
+      final lst = localSiderealDegrees(time, Observer.seoul.longitude);
+      final v = scene.focusView(const SkyFocus(constellations: {'Lyr'}), lstDegrees: lst, latitude: Observer.seoul.latitude);
+      expect(v.fov, inInclusiveRange(40, 110));
+      final t = SkyTransform(
+        lstDegrees: lst,
+        latitude: Observer.seoul.latitude,
+        azimuth: v.azimuth,
+        altitude: v.altitude,
+        fov: v.fov,
+        size: const Size(400, 400),
+      );
+      final i = scene.constellationIndexById['Lyr']!;
+      expect(t.mapEq(scene.labelVectors[i * 3], scene.labelVectors[i * 3 + 1], scene.labelVectors[i * 3 + 2]), isTrue);
+      expect((Offset(t.sx, t.sy) - const Offset(200, 200)).distance, lessThan(120));
+    });
+
+    test('별 하나만 비추면 그 별이 정확히 가운데에 온다', () {
+      final lst = localSiderealDegrees(time, Observer.seoul.longitude);
+      final v = scene.focusView(const SkyFocus(stars: {32349}), lstDegrees: lst, latitude: Observer.seoul.latitude);
+      final t = SkyTransform(
+        lstDegrees: lst,
+        latitude: Observer.seoul.latitude,
+        azimuth: v.azimuth,
+        altitude: v.altitude,
+        fov: v.fov,
+        size: const Size(400, 400),
+      );
+      final i = scene.starIndexByHip[32349]!;
+      t.mapEq(scene.starVectors[i * 3], scene.starVectors[i * 3 + 1], scene.starVectors[i * 3 + 2]);
+      expect(t.sx, closeTo(200, 0.5));
+      expect(t.sy, closeTo(200, 0.5));
+    });
+
+    test('SkyFocus 는 같은 내용이면 같다', () {
+      expect(const SkyFocus(constellations: {'A', 'B'}, stars: {1}), const SkyFocus(constellations: {'B', 'A'}, stars: {1}));
+      expect(const SkyFocus(constellations: {'A'}) == const SkyFocus(constellations: {'B'}), isFalse);
+    });
   });
 }

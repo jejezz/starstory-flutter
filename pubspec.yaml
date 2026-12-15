@@ -32,6 +32,7 @@ flutter:
     - assets/icon/app_icon.png
     - assets/licenses/
     - assets/data/
+    - assets/stories/ko/
   fonts:
     - family: GowunDodum
       fonts:

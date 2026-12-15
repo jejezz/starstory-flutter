@@ -325,6 +325,42 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'하늘 데이터를 불러오지 못했어요'**
   String get skyLoadError;
+
+  /// No description provided for @storyRead.
+  ///
+  /// In ko, this message translates to:
+  /// **'이야기 읽기'**
+  String get storyRead;
+
+  /// No description provided for @storyParents.
+  ///
+  /// In ko, this message translates to:
+  /// **'부모님께'**
+  String get storyParents;
+
+  /// No description provided for @storyPrev.
+  ///
+  /// In ko, this message translates to:
+  /// **'이전'**
+  String get storyPrev;
+
+  /// No description provided for @storyNext.
+  ///
+  /// In ko, this message translates to:
+  /// **'다음'**
+  String get storyNext;
+
+  /// No description provided for @storySceneOf.
+  ///
+  /// In ko, this message translates to:
+  /// **'{current} / {total}'**
+  String storySceneOf(int current, int total);
+
+  /// No description provided for @storyLoadError.
+  ///
+  /// In ko, this message translates to:
+  /// **'이야기를 불러오지 못했어요'**
+  String get storyLoadError;
 }
 
 class _AppLocalizationsDelegate

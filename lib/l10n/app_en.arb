@@ -37,5 +37,11 @@
   "skyObserverInfo": "{place} · {time}",
   "skyHint": "Drag to look around, tap a constellation",
   "skyStoryComingSoon": "This constellation's story is coming soon",
-  "skyLoadError": "Couldn't load the sky data"
+  "skyLoadError": "Couldn't load the sky data",
+  "storyRead": "Read the story",
+  "storyParents": "For parents",
+  "storyPrev": "Previous",
+  "storyNext": "Next",
+  "storySceneOf": "{current} / {total}",
+  "storyLoadError": "Couldn't load the story"
 }

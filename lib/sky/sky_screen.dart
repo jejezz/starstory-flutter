@@ -8,6 +8,9 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../l10n/app_localizations.dart';
+import '../stories/story.dart';
+import '../stories/story_repository.dart';
+import '../stories/story_screen.dart';
 import 'sky_data.dart';
 import 'sky_math.dart';
 import 'sky_painter.dart';
@@ -21,7 +24,11 @@ class SkyScreen extends StatefulWidget {
     this.observer = Observer.seoul,
     this.clock = DateTime.now,
     this.autoRefresh = true,
+    this.repository,
   });
+
+  /// 이야기를 읽어 오는 곳. 테스트에서 바꾼다.
+  final StoryRepository? repository;
 
   /// 미리 읽은 하늘 데이터. 없으면 번들에서 읽는다 (테스트용).
   final SkyData? data;
@@ -39,6 +46,11 @@ class SkyScreen extends StatefulWidget {
 
 class _SkyScreenState extends State<SkyScreen> {
   late final Future<SkyData> _data = widget.data != null ? SynchronousFuture(widget.data!) : SkyData.load();
+  late final StoryRepository _repository = widget.repository ?? StoryRepository();
+
+  /// 별자리별 이야기 목록. 읽지 못해도 하늘은 보이도록 오류는 빈 목록으로 둔다.
+  late final Future<Map<String, List<StoryMeta>>> _stories =
+      _repository.index().then(StoryRepository.byConstellation, onError: (_) => <String, List<StoryMeta>>{});
 
   @override
   Widget build(BuildContext context) {
@@ -53,11 +65,26 @@ class _SkyScreenState extends State<SkyScreen> {
             return Center(child: Text(l10n.skyLoadError, style: const TextStyle(color: Colors.white70)));
           }
           if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
-          return SkyView(
-            data: snapshot.data!,
-            observer: widget.observer,
-            clock: widget.clock,
-            autoRefresh: widget.autoRefresh,
+          final data = snapshot.data!;
+          return FutureBuilder<Map<String, List<StoryMeta>>>(
+            future: _stories,
+            builder: (context, stories) => SkyView(
+              data: data,
+              observer: widget.observer,
+              clock: widget.clock,
+              autoRefresh: widget.autoRefresh,
+              stories: stories.data ?? const {},
+              onOpenStory: (meta) => Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (_) => StoryScreen(
+                  meta: meta,
+                  data: data,
+                  repository: _repository,
+                  observer: widget.observer,
+                  clock: widget.clock,
+                  autoRefresh: widget.autoRefresh,
+                ),
+              )),
+            ),
           );
         },
       ),
@@ -72,6 +99,10 @@ class SkyView extends StatefulWidget {
     required this.observer,
     required this.clock,
     this.autoRefresh = true,
+    this.focus,
+    this.showBelowHorizon = false,
+    this.stories = const {},
+    this.onOpenStory,
   });
 
   final SkyData data;
@@ -79,16 +110,27 @@ class SkyView extends StatefulWidget {
   final DateTime Function() clock;
   final bool autoRefresh;
 
+  /// 이야기 장면이 비추는 곳. 주어지면 별자리 선택 대신 이 곳을 강조하고 시야가 그리로 움직인다.
+  final SkyFocus? focus;
+
+  /// 지평선 아래도 그린다 (이야기 화면).
+  final bool showBelowHorizon;
+
+  /// 별자리(IAU 약호)별 이야기. 선택한 별자리 카드에 이야기 열기 단추가 붙는다.
+  final Map<String, List<StoryMeta>> stories;
+  final ValueChanged<StoryMeta>? onOpenStory;
+
   @override
   State<SkyView> createState() => _SkyViewState();
 }
 
-class _SkyViewState extends State<SkyView> {
+class _SkyViewState extends State<SkyView> with SingleTickerProviderStateMixin {
   static const _minFov = 20.0, _maxFov = 120.0;
 
   late DateTime _time = widget.clock();
   late final SkyScene _scene = SkyScene(data: widget.data, date: _time);
   Timer? _timer;
+  late final AnimationController _move = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
 
   // 처음에는 남쪽 하늘을 비스듬히 올려다본다.
   double _azimuth = 180;
@@ -106,6 +148,12 @@ class _SkyViewState extends State<SkyView> {
   @override
   void initState() {
     super.initState();
+    if (widget.focus != null) {
+      final v = _viewFor(widget.focus!);
+      _azimuth = v.azimuth;
+      _altitude = v.altitude;
+      _fov = v.fov;
+    }
     if (widget.autoRefresh) {
       _timer = Timer.periodic(const Duration(seconds: 30), (_) => setState(() => _time = widget.clock()));
     }
@@ -114,7 +162,39 @@ class _SkyViewState extends State<SkyView> {
   @override
   void dispose() {
     _timer?.cancel();
+    _move.dispose();
     super.dispose();
+  }
+
+  FocusView _viewFor(SkyFocus focus) => _scene.focusView(
+        focus,
+        lstDegrees: localSiderealDegrees(_time, widget.observer.longitude),
+        latitude: widget.observer.latitude,
+      );
+
+  @override
+  void didUpdateWidget(SkyView old) {
+    super.didUpdateWidget(old);
+    final focus = widget.focus;
+    if (focus != null && focus != old.focus) _flyTo(_viewFor(focus));
+  }
+
+  /// 지금 시야에서 [target] 으로 부드럽게 옮긴다. 방위는 가까운 쪽으로 돈다.
+  void _flyTo(FocusView target) {
+    final az0 = _azimuth, alt0 = _altitude, fov0 = _fov;
+    final dAz = ((target.azimuth - az0 + 540) % 360) - 180;
+    final curve = CurvedAnimation(parent: _move, curve: Curves.easeInOut);
+    void tick() => setState(() {
+          final t = curve.value;
+          _azimuth = (az0 + dAz * t) % 360.0;
+          _altitude = alt0 + (target.altitude - alt0) * t;
+          _fov = fov0 + (target.fov - fov0) * t;
+        });
+    curve.addListener(tick);
+    _move.forward(from: 0).whenComplete(() {
+      curve.removeListener(tick);
+      curve.dispose();
+    });
   }
 
   @override
@@ -146,7 +226,10 @@ class _SkyViewState extends State<SkyView> {
     ];
   }
 
-  void _onScaleStart(ScaleStartDetails details) => _fovAtStart = _fov;
+  void _onScaleStart(ScaleStartDetails details) {
+    _move.stop(); // 손가락이 닿으면 자동 이동을 멈춘다.
+    _fovAtStart = _fov;
+  }
 
   void _onScaleUpdate(ScaleUpdateDetails details) {
     final dpp = SkyTransform(
@@ -174,6 +257,7 @@ class _SkyViewState extends State<SkyView> {
       fov: _fov,
       size: _size,
     );
+    if (widget.focus != null) return; // 이야기 장면에서는 고르지 않는다.
     setState(() => _selected = _scene.hitTest(t, details.localPosition));
   }
 
@@ -183,7 +267,18 @@ class _SkyViewState extends State<SkyView> {
     final locale = Localizations.localeOf(context).toString();
     final place = l10n.skyPlaceSeoul;
     final when = DateFormat.MMMd(locale).add_Hm().format(_time.toLocal());
-    final selected = _selected == null ? null : widget.data.constellations[_selected!];
+    final storyMode = widget.focus != null;
+    final selected = _selected == null || storyMode ? null : widget.data.constellations[_selected!];
+    final highlighted = storyMode
+        ? {
+            for (final id in widget.focus!.constellations) ?_scene.constellationIndexById[id],
+          }
+        : {?_selected};
+    final marked = storyMode
+        ? [
+            for (final hip in widget.focus!.stars) ?_scene.starIndexByHip[hip],
+          ]
+        : const <int>[];
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -206,12 +301,15 @@ class _SkyViewState extends State<SkyView> {
                   constellationLabels: _labels,
                   selectedLabel: _selectedLabels,
                   directionLabels: _directions,
-                  selected: _selected,
+                  highlighted: highlighted,
+                  markedStars: marked,
+                  showBelowHorizon: widget.showBelowHorizon,
                 ),
               ),
             );
           },
         ),
+        if (!storyMode)
         Positioned(
           left: 16,
           top: 12,
@@ -222,6 +320,7 @@ class _SkyViewState extends State<SkyView> {
             ),
           ),
         ),
+        if (!storyMode)
         Positioned(
           left: 16,
           right: 16,
@@ -236,6 +335,8 @@ class _SkyViewState extends State<SkyView> {
                 )
               : _ConstellationCard(
                   constellation: selected,
+                  stories: widget.stories[selected.id] ?? const [],
+                  onOpenStory: widget.onOpenStory,
                   korean: Localizations.localeOf(context).languageCode == 'ko',
                   onClose: () => setState(() => _selected = null),
                 ),
@@ -246,10 +347,18 @@ class _SkyViewState extends State<SkyView> {
 }
 
 class _ConstellationCard extends StatelessWidget {
-  const _ConstellationCard({required this.constellation, required this.korean, required this.onClose});
+  const _ConstellationCard({
+    required this.constellation,
+    required this.korean,
+    required this.onClose,
+    this.stories = const [],
+    this.onOpenStory,
+  });
 
   final Constellation constellation;
   final bool korean;
+  final List<StoryMeta> stories;
+  final ValueChanged<StoryMeta>? onOpenStory;
   final VoidCallback onClose;
 
   @override
@@ -275,7 +384,22 @@ class _ConstellationCard extends StatelessWidget {
                   ),
                   Text(subtitle, style: const TextStyle(color: Colors.white60, fontSize: 13)),
                   const SizedBox(height: 8),
-                  Text(l10n.skyStoryComingSoon, style: const TextStyle(color: Colors.white, fontSize: 15)),
+                  if (stories.isEmpty)
+                    Text(l10n.skyStoryComingSoon, style: const TextStyle(color: Colors.white, fontSize: 15))
+                  else
+                    for (final story in stories)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: FilledButton.tonalIcon(
+                          onPressed: onOpenStory == null ? null : () => onOpenStory!(story),
+                          icon: const Icon(Icons.menu_book_rounded),
+                          label: Text(
+                            '${l10n.storyRead} · ${story.title.split(' — ').first}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ),
                 ],
               ),
             ),

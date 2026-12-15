@@ -129,4 +129,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skyLoadError => 'Couldn\'t load the sky data';
+
+  @override
+  String get storyRead => 'Read the story';
+
+  @override
+  String get storyParents => 'For parents';
+
+  @override
+  String get storyPrev => 'Previous';
+
+  @override
+  String get storyNext => 'Next';
+
+  @override
+  String storySceneOf(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get storyLoadError => 'Couldn\'t load the story';
 }

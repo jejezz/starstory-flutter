@@ -129,4 +129,24 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get skyLoadError => '하늘 데이터를 불러오지 못했어요';
+
+  @override
+  String get storyRead => '이야기 읽기';
+
+  @override
+  String get storyParents => '부모님께';
+
+  @override
+  String get storyPrev => '이전';
+
+  @override
+  String get storyNext => '다음';
+
+  @override
+  String storySceneOf(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get storyLoadError => '이야기를 불러오지 못했어요';
 }

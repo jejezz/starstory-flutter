@@ -3,6 +3,7 @@
 
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show listEquals, setEquals;
 import 'package:flutter/widgets.dart';
 
 import 'sky_math.dart';
@@ -40,7 +41,9 @@ class SkyPainter extends CustomPainter {
     required this.constellationLabels,
     required this.selectedLabel,
     required this.directionLabels,
-    this.selected,
+    this.highlighted = const {},
+    this.markedStars = const [],
+    this.showBelowHorizon = false,
     this.maxMagnitude = 6.0,
   });
 
@@ -57,7 +60,15 @@ class SkyPainter extends CustomPainter {
 
   /// 북·동·남·서 순서.
   final List<TextPainter> directionLabels;
-  final int? selected;
+
+  /// 강조할 별자리 인덱스들 (선택한 별자리, 또는 이야기 장면이 가리키는 별자리).
+  final Set<int> highlighted;
+
+  /// 고리로 표시할 별의 인덱스(`scene.data.stars` 기준).
+  final List<int> markedStars;
+
+  /// 지평선 아래도 그린다. 이야기 화면에서 그 장면의 별자리가 지금 하늘에 없어도 보이게 한다.
+  final bool showBelowHorizon;
   final double maxMagnitude;
 
   static const _sky = [Color(0xFF050A1A), Color(0xFF0B1636)];
@@ -83,8 +94,9 @@ class SkyPainter extends CustomPainter {
 
     _paintHorizon(canvas, t, size);
     _paintLines(canvas, t, selected: false);
-    if (selected != null) _paintLines(canvas, t, selected: true);
+    if (highlighted.isNotEmpty) _paintLines(canvas, t, selected: true);
     _paintStars(canvas, t, size);
+    _paintMarkers(canvas, t);
     _paintLabels(canvas, t);
   }
 
@@ -118,7 +130,7 @@ class SkyPainter extends CustomPainter {
     final path = Path();
     final constellations = scene.lineVectors;
     for (var c = 0; c < constellations.length; c++) {
-      if (selected != (c == this.selected)) continue;
+      if (selected != highlighted.contains(c)) continue;
       for (final line in constellations[c]) {
         double? px, py;
         var pUp = 0.0;
@@ -127,7 +139,7 @@ class SkyPainter extends CustomPainter {
             px = null;
             continue;
           }
-          if (px != null && py != null && (t.up > -0.04 || pUp > -0.04)) {
+          if (px != null && py != null && (showBelowHorizon || t.up > -0.04 || pUp > -0.04)) {
             path.moveTo(px, py);
             path.lineTo(t.sx, t.sy);
           }
@@ -157,7 +169,7 @@ class SkyPainter extends CustomPainter {
     for (var i = 0; i < stars.length; i++) {
       final star = stars[i];
       if (star.mag > maxMagnitude) break; // 밝은 순으로 정렬돼 있다.
-      if (!t.mapEq(v[i * 3], v[i * 3 + 1], v[i * 3 + 2]) || t.up < 0) continue;
+      if (!t.mapEq(v[i * 3], v[i * 3 + 1], v[i * 3 + 2]) || (t.up < 0 && !showBelowHorizon)) continue;
       if (t.sx < -12 || t.sx > size.width + 12 || t.sy < -12 || t.sy > size.height + 12) continue;
       final bright = (6.6 - star.mag).clamp(0.0, 8.0);
       final radius = (0.55 + bright * 0.36) * zoom;
@@ -172,11 +184,24 @@ class SkyPainter extends CustomPainter {
     }
   }
 
+  void _paintMarkers(Canvas canvas, SkyTransform t) {
+    if (markedStars.isEmpty) return;
+    final v = scene.starVectors;
+    final ring = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2
+      ..color = _accent;
+    for (final i in markedStars) {
+      if (!t.mapEq(v[i * 3], v[i * 3 + 1], v[i * 3 + 2])) continue;
+      canvas.drawCircle(Offset(t.sx, t.sy), 15, ring);
+    }
+  }
+
   void _paintLabels(Canvas canvas, SkyTransform t) {
     final v = scene.labelVectors;
     for (var c = 0; c < constellationLabels.length; c++) {
-      if (!t.mapEq(v[c * 3], v[c * 3 + 1], v[c * 3 + 2]) || t.up < 0.03) continue;
-      final label = c == selected ? selectedLabel[c] : constellationLabels[c];
+      if (!t.mapEq(v[c * 3], v[c * 3 + 1], v[c * 3 + 2]) || (t.up < 0.03 && !showBelowHorizon)) continue;
+      final label = highlighted.contains(c) ? selectedLabel[c] : constellationLabels[c];
       label.paint(canvas, Offset(t.sx - label.width / 2, t.sy - label.height / 2));
     }
   }
@@ -188,7 +213,9 @@ class SkyPainter extends CustomPainter {
       old.azimuth != azimuth ||
       old.altitude != altitude ||
       old.fov != fov ||
-      old.selected != selected ||
+      !setEquals(old.highlighted, highlighted) ||
+      !listEquals(old.markedStars, markedStars) ||
+      old.showBelowHorizon != showBelowHorizon ||
       old.constellationLabels != constellationLabels ||
       old.directionLabels != directionLabels;
 }

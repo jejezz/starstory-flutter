@@ -29,3 +29,12 @@ https://github.com/jejezz/application-release-templates/tree/main/conventions
   `sky_transform.dart`(입체각 투영, 동쪽이 오른쪽) → `sky_painter.dart`(그리기) → `sky_screen.dart`(끌기·핀치·카드).
 - 관측 지점은 위치 권한 없이 `Observer.seoul` 고정이다. 도시 선택은 아직 없다 — 넣을 때도 기기 안에서만 저장한다.
 - 하늘은 테마와 상관없이 항상 어둡게 그린다(밤 시력 보호).
+
+## 이야기 콘텐츠
+
+- 원고는 `content/stories/<언어>/*.md`에 쓰고(담담한 서술체, 한 사람 목소리 낭독용), `python3 tool/stories/build_stories.py`가
+  `assets/stories/<언어>/*.json`과 `index.json`을 만든다. JSON은 직접 고치지 않는다. 별자리 약호·별 번호가 하늘 데이터에 없으면 변환이 멈춘다.
+- 장면마다 `▸하늘: 별자리=Per,And; 별=14576; 설명=...` 한 줄로 하늘 화면이 비출 곳을 정한다. 이야기 글이 바뀌면 `- 판:` 번호를 올린다.
+- 낭독 규칙(테스트가 검사): 장면 본문에 따옴표 대사, 괄호, 영문을 쓰지 않는다. 말은 "~라고 말했습니다"로 옮긴다. 부모님 칸은 낭독 대상이 아니라 예외.
+- 이야기는 앱에 내장한다. 서버는 두지 않는다. 나중에 새 판을 받더라도 정적 호스팅의 `index.json`에서 `rev`만 비교하고, 아무것도 보내지 않으며, 내장 이야기는 접속 없이 항상 열려야 한다.
+- 화면: 별자리 카드 → `StoryScreen`(위 하늘, 아래 장면 글, 마지막 쪽 부모님 칸). 코드는 `lib/stories/`.
