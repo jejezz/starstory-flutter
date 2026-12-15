@@ -45,4 +45,13 @@ void main() {
       }
     }
   });
+
+  test('옛 도판 PNG 그림도 불러와 그려진다', () async {
+    final lib = await ArtLibrary.load();
+    for (final id in ['UMa', 'Leo', 'Peg']) {
+      final art = lib[id];
+      expect(art, isNotNull, reason: id);
+      expect(art!.anchors.length, greaterThanOrEqualTo(3));
+    }
+  });
 }

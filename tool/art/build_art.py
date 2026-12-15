@@ -18,20 +18,26 @@ FORBIDDEN = re.compile(r'<\s*(svg|style|filter|mask|clipPath|pattern|marker|text
 src = ROOT / 'content/art'
 dst = ROOT / 'assets/art'
 dst.mkdir(parents=True, exist_ok=True)
-for old in dst.glob('*.svg'):
+for old in list(dst.glob('*.svg')) + list(dst.glob('*.png')):
     old.unlink()
 art = {}
-for f in sorted(src.glob('*.svg')):
-    cid = f.stem
-    text = f.read_text(encoding='utf-8')
-    if FORBIDDEN.search(text):
-        raise SystemExit(f'{f.name}: contains a forbidden element or external reference')
+names = sorted({f.stem for f in src.glob('*.svg')} | {f.stem for f in src.glob('*.png')})
+for cid in names:
+    png, svg = src / f'{cid}.png', src / f'{cid}.svg'
     task = build(cid)
     if len(task['anchors']) < 3:
-        raise SystemExit(f'{f.name}: fewer than 3 anchor stars')
-    shutil.copy(f, dst / f.name)
+        raise SystemExit(f'{cid}: fewer than 3 anchor stars')
+    if png.exists():  # an old-atlas plate warped into chart space (plate.py); wins over a hand-drawn SVG
+        shutil.copy(png, dst / png.name)
+        art[cid] = {'png': True, 'viewBox': [-52, -38, 104, 76], 'anchors': task['anchors']}
+        print(cid, 'png', len(task['anchors']), 'anchors')
+        continue
+    text = svg.read_text(encoding='utf-8')
+    if FORBIDDEN.search(text):
+        raise SystemExit(f'{svg.name}: contains a forbidden element or external reference')
+    shutil.copy(svg, dst / svg.name)
     art[cid] = {'anchors': task['anchors']}
-    print(cid, len(task['anchors']), 'anchors')
+    print(cid, 'svg', len(task['anchors']), 'anchors')
 out = ROOT / 'assets/data/art/art.json'
 out.parent.mkdir(parents=True, exist_ok=True)
 json.dump({'v': 1, 'viewBox': [-38, -26, 76, 52], 'art': art}, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

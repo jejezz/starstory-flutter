@@ -9,15 +9,15 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 /// 별자리 그림 한 장. 별 위치 기준점(anchors)을 화면의 그 별들에 맞춰 놓는다.
 class ConstellationArt {
-  ConstellationArt({required this.id, required this.info, required this.anchors});
+  ConstellationArt({required this.id, required this.picture, required this.anchors});
 
   final String id;
-  final PictureInfo info;
+
+  /// 그림 좌표(왼쪽 위가 원점)로 그려 둔 그림. SVG 일러스트 또는 옛 도판 PNG 를 그린 것.
+  final ui.Picture picture;
 
   /// (히파르코스 번호, 그림 좌표 x, y). 그림 좌표는 viewBox 왼쪽 위가 원점이 되도록 옮겨 둔다.
   final List<({int hip, double x, double y})> anchors;
-
-  ui.Picture get picture => info.picture;
 
   /// 그림 좌표 -> 화면 좌표를 맞추는 닮음 변환(회전·균등 확대·이동). 점이 둘보다 적으면 null.
   /// [screen] 은 기준 별의 화면 좌표(hip -> (x, y)); 화면에 없는 별은 빠져 있다.
@@ -102,19 +102,38 @@ class ArtLibrary {
     } on FlutterError {
       return ArtLibrary._({});
     }
-    final vb = (index['viewBox'] as List).map((e) => (e as num).toDouble()).toList();
+    final defaultVb = (index['viewBox'] as List).map((e) => (e as num).toDouble()).toList();
     final art = <String, ConstellationArt>{};
     for (final e in (index['art'] as Map<String, dynamic>).entries) {
-      final raw = await b.loadString('assets/art/${e.key}.svg');
-      final svg =
-          '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
-          'viewBox="${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}" width="${vb[2]}" height="${vb[3]}">$raw</svg>';
-      final info = await vg.loadPicture(SvgStringLoader(svg), null);
+      final entry = e.value as Map<String, dynamic>;
+      final vb = entry['viewBox'] == null
+          ? defaultVb
+          : (entry['viewBox'] as List).map((v) => (v as num).toDouble()).toList();
+      final ui.Picture picture;
+      if (entry['png'] == true) {
+        final bytes = (await b.load('assets/art/${e.key}.png')).buffer.asUint8List();
+        final codec = await ui.instantiateImageCodec(bytes);
+        final image = (await codec.getNextFrame()).image;
+        final rec = ui.PictureRecorder();
+        ui.Canvas(rec).drawImageRect(
+          image,
+          ui.Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+          ui.Rect.fromLTWH(0, 0, vb[2], vb[3]),
+          ui.Paint()..filterQuality = ui.FilterQuality.medium,
+        );
+        picture = rec.endRecording();
+      } else {
+        final raw = await b.loadString('assets/art/${e.key}.svg');
+        final svg =
+            '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+            'viewBox="${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}" width="${vb[2]}" height="${vb[3]}">$raw</svg>';
+        picture = (await vg.loadPicture(SvgStringLoader(svg), null)).picture;
+      }
       final anchors = [
-        for (final a in (e.value['anchors'] as List))
+        for (final a in (entry['anchors'] as List))
           (hip: (a[0] as num).toInt(), x: (a[1] as num).toDouble() - vb[0], y: (a[2] as num).toDouble() - vb[1]),
       ];
-      art[e.key] = ConstellationArt(id: e.key, info: info, anchors: anchors);
+      art[e.key] = ConstellationArt(id: e.key, picture: picture, anchors: anchors);
     }
     return ArtLibrary._(art);
   }
