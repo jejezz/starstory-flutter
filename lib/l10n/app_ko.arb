@@ -1,0 +1,48 @@
+{
+  "@@locale": "ko",
+  "aboutTooltip": "정보",
+  "aboutVersion": "버전 {version} (빌드 {build})",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "build": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutOpenSourceLicenses": "오픈소스 라이선스",
+  "aboutRepository": "GitHub",
+  "commonClose": "닫기",
+  "aboutMenuItem": "{appName} 정보",
+  "@aboutMenuItem": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "themeSystem": "시스템 설정 따르기",
+  "themeLight": "라이트",
+  "themeDark": "다크",
+  "languageSystemShort": "시스템",
+  "settingsTooltip": "설정",
+  "settingsTitle": "설정",
+  "settingsSectionAppearance": "외형",
+  "settingsLanguage": "언어",
+  "settingsMode": "모드",
+  "settingsModeSystem": "시스템",
+  "settingsPalette": "색 구성",
+  "settingsPaletteSaturn": "새턴",
+  "settingsPaletteTeal": "청록",
+  "settingsPaletteAmber": "호박",
+  "settingsPaletteRose": "장미",
+  "settingsPaletteSlate": "슬레이트",
+  "settingsPaletteHighContrast": "고대비",
+  "aboutTagline": "별자리와 옛이야기를 아이와 함께 읽는 밤하늘 이야기책",
+  "aboutDescription": "오늘 밤 하늘의 별자리를 찾아보고, 그리스·로마 신화와 우리나라 설화를 함께 읽어요. 계정도 광고도 없이 기기 안에서만 동작합니다.",
+  "homeEmptyTitle": "오늘 밤 하늘의 이야기가 곧 찾아와요",
+  "homeEmptyAction": "밤하늘 보기",
+  "updateCheckMenuItem": "업데이트 확인"
+}

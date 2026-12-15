@@ -1,0 +1,100 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Korean (`ko`).
+class AppLocalizationsKo extends AppLocalizations {
+  AppLocalizationsKo([String locale = 'ko']) : super(locale);
+
+  @override
+  String get aboutTooltip => '정보';
+
+  @override
+  String aboutVersion(String version, String build) {
+    return '버전 $version (빌드 $build)';
+  }
+
+  @override
+  String get aboutOpenSourceLicenses => '오픈소스 라이선스';
+
+  @override
+  String get aboutRepository => 'GitHub';
+
+  @override
+  String get commonClose => '닫기';
+
+  @override
+  String aboutMenuItem(String appName) {
+    return '$appName 정보';
+  }
+
+  @override
+  String get themeSystem => '시스템 설정 따르기';
+
+  @override
+  String get themeLight => '라이트';
+
+  @override
+  String get themeDark => '다크';
+
+  @override
+  String get languageSystemShort => '시스템';
+
+  @override
+  String get settingsTooltip => '설정';
+
+  @override
+  String get settingsTitle => '설정';
+
+  @override
+  String get settingsSectionAppearance => '외형';
+
+  @override
+  String get settingsLanguage => '언어';
+
+  @override
+  String get settingsMode => '모드';
+
+  @override
+  String get settingsModeSystem => '시스템';
+
+  @override
+  String get settingsPalette => '색 구성';
+
+  @override
+  String get settingsPaletteSaturn => '새턴';
+
+  @override
+  String get settingsPaletteTeal => '청록';
+
+  @override
+  String get settingsPaletteAmber => '호박';
+
+  @override
+  String get settingsPaletteRose => '장미';
+
+  @override
+  String get settingsPaletteSlate => '슬레이트';
+
+  @override
+  String get settingsPaletteHighContrast => '고대비';
+
+  @override
+  String get aboutTagline => '별자리와 옛이야기를 아이와 함께 읽는 밤하늘 이야기책';
+
+  @override
+  String get aboutDescription =>
+      '오늘 밤 하늘의 별자리를 찾아보고, 그리스·로마 신화와 우리나라 설화를 함께 읽어요. 계정도 광고도 없이 기기 안에서만 동작합니다.';
+
+  @override
+  String get homeEmptyTitle => '오늘 밤 하늘의 이야기가 곧 찾아와요';
+
+  @override
+  String get homeEmptyAction => '밤하늘 보기';
+
+  @override
+  String get updateCheckMenuItem => '업데이트 확인';
+}
