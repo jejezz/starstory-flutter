@@ -66,3 +66,8 @@ https://github.com/jejezz/application-release-templates/tree/main/conventions
 - `content/stories/en/*.md` (한국어와 같은 id·장면 수·하늘 표기, 문장만 영어). `build_stories.py` 가 `assets/stories/en/` 를 만들고 JSON 에 `lang` 을 넣는다. 부모님 칸 제목은 `## For parents`.
 - 앱은 화면 언어(`Localizations.localeOf`)로 이야기를 읽고, 없는 언어는 한국어로 대신한다. 낭독 음성은 이야기의 `lang` 으로 고른다(ko-KR / en-US).
 - 영어 원고는 한국어 원고를 번역한 것이다(고유 신화·설화의 영어 표기). 출시 전 영어 원어민 검수가 필요하다.
+
+## 도시 선택
+- `lib/sky/place.dart`: 도시 23곳(좌표 내장, 위치 권한·네트워크 없음). 설정 창의 "관측 장소" 구역에서 고르고 `AppSettings.place`(키 `place_id`)에 저장한다. 하늘 화면(`SkyScreen`)만 고른 도시를 쓴다.
+- 이야기 속 하늘은 언제나 서울 기준(`Observer.seoul`) — 이야기의 하늘 때와 별자리 가시성 시험이 서울 기준이다.
+- 일광절약시간이 있는 도시는 `utcOffsetHours` 가 null 이라 현지 시각을 적지 않고 날짜만 적는다(시간대 데이터베이스를 넣지 않았다).

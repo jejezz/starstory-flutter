@@ -203,7 +203,19 @@ class HomeScreen extends StatelessWidget {
             Text(l10n.homeEmptyTitle, style: theme.textTheme.titleMedium),
             const SizedBox(height: AppSpacing.lg),
             FilledButton(
-              onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SkyScreen())),
+              onPressed: () {
+                final place = AppSettingsScope.of(context).place;
+                final lang = Localizations.localeOf(context).languageCode;
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => SkyScreen(
+                      observer: place.observer,
+                      placeName: place.name(lang),
+                      showLocalTime: place.utcOffsetHours != null,
+                    ),
+                  ),
+                );
+              },
               child: Text(l10n.homeEmptyAction),
             ),
           ],

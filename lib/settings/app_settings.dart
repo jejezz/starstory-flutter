@@ -8,20 +8,25 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../sky/place.dart';
 import '../theme/app_theme.dart';
 
 class AppSettings extends ChangeNotifier {
-  AppSettings._(this._prefs, this._themeMode, this._locale, this._accentPalette);
+  AppSettings._(this._prefs, this._themeMode, this._locale, this._accentPalette, this._place);
 
   /// 저장 키 — 모든 앱 공통 (localization.md §5, settings-screen.md §4). 바꾸지 않는다.
   static const themeModeKey = 'theme_mode';
   static const localeKey = 'app_locale';
   static const accentPaletteKey = 'accent_palette';
 
+  /// 하늘을 보는 도시(앱 고유 키). 값은 [Place.id].
+  static const placeKey = 'place_id';
+
   final SharedPreferences _prefs;
   ThemeMode _themeMode;
   Locale? _locale;
   AccentPalette _accentPalette;
+  Place _place;
 
   /// 저장된 값을 읽는다. [legacyKeys]는 예전 앱이 쓰던 키를 새 키로 한 번
   /// 옮긴다 — 키를 그냥 바꾸면 사용자 설정이 사라진다.
@@ -36,7 +41,13 @@ class AppSettings extends ChangeNotifier {
     final mode = ThemeMode.values.asNameMap()[prefs.getString(themeModeKey)] ?? ThemeMode.system;
     final code = prefs.getString(localeKey);
     final palette = AccentPalette.values.asNameMap()[prefs.getString(accentPaletteKey)] ?? AccentPalette.saturn;
-    return AppSettings._(prefs, mode, code == null ? null : Locale(code), palette);
+    return AppSettings._(
+      prefs,
+      mode,
+      code == null ? null : Locale(code),
+      palette,
+      Place.byId(prefs.getString(placeKey)),
+    );
   }
 
   ThemeMode get themeMode => _themeMode;
@@ -45,6 +56,9 @@ class AppSettings extends ChangeNotifier {
   Locale? get locale => _locale;
 
   AccentPalette get accentPalette => _accentPalette;
+
+  /// 하늘을 보는 도시.
+  Place get place => _place;
 
   Future<void> setThemeMode(ThemeMode mode) async {
     if (mode == _themeMode) return;
@@ -69,6 +83,13 @@ class AppSettings extends ChangeNotifier {
     _accentPalette = palette;
     notifyListeners();
     await _prefs.setString(accentPaletteKey, palette.name);
+  }
+
+  Future<void> setPlace(Place place) async {
+    if (place.id == _place.id) return;
+    _place = place;
+    notifyListeners();
+    await _prefs.setString(placeKey, place.id);
   }
 
   /// MaterialApp.localeResolutionCallback — OS 언어가 한국어면 한국어,

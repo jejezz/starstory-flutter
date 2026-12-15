@@ -182,6 +182,24 @@ abstract class AppLocalizations {
   /// **'언어'**
   String get settingsLanguage;
 
+  /// No description provided for @settingsSectionPlace.
+  ///
+  /// In ko, this message translates to:
+  /// **'관측 장소'**
+  String get settingsSectionPlace;
+
+  /// No description provided for @settingsPlace.
+  ///
+  /// In ko, this message translates to:
+  /// **'하늘을 보는 곳'**
+  String get settingsPlace;
+
+  /// No description provided for @settingsPlaceNote.
+  ///
+  /// In ko, this message translates to:
+  /// **'위치 권한은 쓰지 않아요. 고른 도시의 밤하늘이 보이고, 이야기 속 하늘은 언제나 서울 기준이에요.'**
+  String get settingsPlaceNote;
+
   /// No description provided for @settingsMode.
   ///
   /// In ko, this message translates to:
