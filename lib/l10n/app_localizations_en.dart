@@ -143,6 +143,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get storyNext => 'Next';
 
   @override
+  String get storyListen => 'Read aloud';
+
+  @override
+  String get storyListenStop => 'Stop reading';
+
+  @override
+  String get storyNoVoice =>
+      'No Korean voice is installed on this device. Please install one in the device settings.';
+
+  @override
   String storySceneOf(int current, int total) {
     return '$current / $total';
   }

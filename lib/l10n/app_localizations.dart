@@ -350,6 +350,24 @@ abstract class AppLocalizations {
   /// **'다음'**
   String get storyNext;
 
+  /// No description provided for @storyListen.
+  ///
+  /// In ko, this message translates to:
+  /// **'이야기 들려주기'**
+  String get storyListen;
+
+  /// No description provided for @storyListenStop.
+  ///
+  /// In ko, this message translates to:
+  /// **'멈추기'**
+  String get storyListenStop;
+
+  /// No description provided for @storyNoVoice.
+  ///
+  /// In ko, this message translates to:
+  /// **'이 기기에 한국어 음성이 없어요. 기기 설정에서 한국어 음성을 내려받아 주세요.'**
+  String get storyNoVoice;
+
   /// No description provided for @storySceneOf.
   ///
   /// In ko, this message translates to:

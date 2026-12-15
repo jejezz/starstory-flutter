@@ -42,6 +42,9 @@
   "storyParents": "For parents",
   "storyPrev": "Previous",
   "storyNext": "Next",
+  "storyListen": "Read aloud",
+  "storyListenStop": "Stop reading",
+  "storyNoVoice": "No Korean voice is installed on this device. Please install one in the device settings.",
   "storySceneOf": "{current} / {total}",
   "storyLoadError": "Couldn't load the story",
   "storySkyTime": "Sky on {time}"

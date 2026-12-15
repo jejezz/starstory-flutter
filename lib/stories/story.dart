@@ -20,11 +20,11 @@ class SkyCue {
   final String? time;
 
   factory SkyCue.fromJson(Map<String, dynamic> j) => SkyCue(
-        constellations: (j['constellations'] as List<dynamic>).cast<String>(),
-        stars: (j['stars'] as List<dynamic>).cast<num>().map((n) => n.toInt()).toList(),
-        caption: j['caption'] as String? ?? '',
-        time: j['time'] as String?,
-      );
+    constellations: (j['constellations'] as List<dynamic>).cast<String>(),
+    stars: (j['stars'] as List<dynamic>).cast<num>().map((n) => n.toInt()).toList(),
+    caption: j['caption'] as String? ?? '',
+    time: j['time'] as String?,
+  );
 }
 
 class StoryScene {
@@ -37,10 +37,10 @@ class StoryScene {
   final SkyCue sky;
 
   factory StoryScene.fromJson(Map<String, dynamic> j) => StoryScene(
-        title: j['title'] as String,
-        text: (j['text'] as List<dynamic>).cast<String>(),
-        sky: SkyCue.fromJson(j['sky'] as Map<String, dynamic>),
-      );
+    title: j['title'] as String,
+    text: (j['text'] as List<dynamic>).cast<String>(),
+    sky: SkyCue.fromJson(j['sky'] as Map<String, dynamic>),
+  );
 }
 
 /// 낭독 뒤 부모가 읽는 칸의 한 항목 (원전과 다른 점, 실제 하늘 이야기, 출처 등).
@@ -79,14 +79,14 @@ class StoryMeta {
   final String file;
 
   factory StoryMeta.fromJson(Map<String, dynamic> j) => StoryMeta(
-        id: j['id'] as String,
-        title: j['title'] as String,
-        culture: _culture(j['culture'] as String),
-        constellations: (j['constellations'] as List<dynamic>).cast<String>(),
-        minutes: (j['minutes'] as num).toInt(),
-        rev: (j['rev'] as num).toInt(),
-        file: j['file'] as String,
-      );
+    id: j['id'] as String,
+    title: j['title'] as String,
+    culture: _culture(j['culture'] as String),
+    constellations: (j['constellations'] as List<dynamic>).cast<String>(),
+    minutes: (j['minutes'] as num).toInt(),
+    rev: (j['rev'] as num).toInt(),
+    file: j['file'] as String,
+  );
 }
 
 class Story {
@@ -115,20 +115,20 @@ class Story {
   final List<ParentNote> parents;
 
   factory Story.fromJson(Map<String, dynamic> j) => Story(
-        id: j['id'] as String,
-        title: j['title'] as String,
-        culture: _culture(j['culture'] as String),
-        constellations: (j['constellations'] as List<dynamic>).cast<String>(),
-        minutes: (j['minutes'] as num).toInt(),
-        rev: (j['rev'] as num).toInt(),
-        skyTime: j['skyTime'] as String?,
-        scenes: [for (final s in (j['scenes'] as List<dynamic>).cast<Map<String, dynamic>>()) StoryScene.fromJson(s)],
-        parents: [for (final p in (j['parents'] as List<dynamic>).cast<Map<String, dynamic>>()) ParentNote.fromJson(p)],
-      );
+    id: j['id'] as String,
+    title: j['title'] as String,
+    culture: _culture(j['culture'] as String),
+    constellations: (j['constellations'] as List<dynamic>).cast<String>(),
+    minutes: (j['minutes'] as num).toInt(),
+    rev: (j['rev'] as num).toInt(),
+    skyTime: j['skyTime'] as String?,
+    scenes: [for (final s in (j['scenes'] as List<dynamic>).cast<Map<String, dynamic>>()) StoryScene.fromJson(s)],
+    parents: [for (final p in (j['parents'] as List<dynamic>).cast<Map<String, dynamic>>()) ParentNote.fromJson(p)],
+  );
 }
 
 StoryCulture _culture(String name) => switch (name) {
-      'western' => StoryCulture.western,
-      'korean' => StoryCulture.korean,
-      _ => throw FormatException('알 수 없는 문화: $name'),
-    };
+  'western' => StoryCulture.western,
+  'korean' => StoryCulture.korean,
+  _ => throw FormatException('알 수 없는 문화: $name'),
+};

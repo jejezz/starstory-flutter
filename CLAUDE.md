@@ -56,3 +56,8 @@ https://github.com/jejezz/application-release-templates/tree/main/conventions
 - 새 별자리 그림 만들기: `python3 tool/art/make_tasks.py <작업폴더> <id...>` 로 별 좌표(task.json)와 `render.py` 를 만들고, 그린 조각을 `render.py <폴더> 조각.svg out.png` 로 별 위에 얹어 보며 다듬는다. 이번 17개는 Opus 모델로 그렸다(모두 직접 그린 그림이라 외부 저작권 없음).
 - **지금은 그림을 끈다**(`showConstellationArt = false`, `constellation_art.dart`). 앱을 완성한 뒤 그림 문제를 다시 정한다. 후보: 하늘과 떼어 카드에 보여 주기, 선을 이어 가는 애니메이션, 생성 AI·외주 그림. 큰곰·사자·페가수스는 옛 도판(Urania's Mirror, 퍼블릭 도메인)을 `tool/art/plate.py` 로 변환해 시험했다.
 - 이야기에 나오는 별자리에 그림이 없으면 `test/constellation_art_test.dart` 가 실패한다.
+
+## 낭독(TTS)
+- `lib/stories/narrator.dart`: `Narrator` 인터페이스와 `DeviceNarrator`(flutter_tts, 기기 음성, ko-KR, 속도 0.45). 글을 밖으로 보내지 않는다. 시험에서는 가짜를 끼운다(`test/narration_test.dart`).
+- 이야기 화면 아래 줄의 재생 단추: 현재 장면부터 제목·문단을 차례로 읽고 장면을 자동으로 넘긴다. 부모님 칸은 읽지 않는다. 직접 넘기면 그 장면부터 다시 읽는다.
+- 안드로이드는 `<queries>` 에 `TTS_SERVICE` 가 있어야 음성 엔진이 보인다(매니페스트에 넣어 둠).
