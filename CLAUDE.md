@@ -76,3 +76,7 @@ https://github.com/jejezz/application-release-templates/tree/main/conventions
 ## 이야기 추가 방법
 - 이야기는 한국어(`content/stories/ko`)와 영어(`content/stories/en`) 쌍으로 쓴다. 하늘 가시성은 `PYTHONIOENCODING=utf-8 python tool/stories/sky_check.py alt "MM-DD HH:MM" <별자리...>` 로 먼저 본다(서울 기준, 15도 이상 권장). `star <이름>` 으로 별 번호, `ids` 로 별자리 약호를 찾는다.
 - 현재 21편(서양 16, 한국 5). 새 원고는 구전·신화 출처 확인이 끝나지 않았다(원고 끝 `초안 메모` 참고). 출시 전 검수 필요: 좀생이별 속담의 지역별 차이, 닻별·칠성 이본, 영어 원어민 검수.
+
+## 제목 표시줄과 앱 바
+
+- 공통 규약 `conventions/title-bar.md` 적용(2026-12-30). OS가 그리는 제목 표시줄을 바로 아래 앱 바와 같은 색으로 잇고, 창 테두리는 구분선 색을 그 위에 섞어 그린다(`lib/window/title_bar_style.dart`, `windows/runner/title_bar.*`). 제목은 숨기고 첫 화면 앱 바에 아이콘과 앱 이름을 둔다(`lib/window/app_bar_title.dart`). 별 하늘 화면(`SkyScreen`)이 보이는 동안에는 그 바탕색으로 바꿨다가 되돌린다. `FocusTint`는 다시 넣지 않는다.

@@ -13,6 +13,8 @@ import '../l10n/app_localizations.dart';
 import '../stories/story.dart';
 import '../stories/story_repository.dart';
 import '../stories/story_screen.dart';
+import '../theme/app_theme.dart';
+import '../window/title_bar_style.dart';
 import 'constellation_art.dart';
 import 'sky_data.dart';
 import 'sky_math.dart';
@@ -70,13 +72,40 @@ class _SkyScreenState extends State<SkyScreen> {
           .index()
           .then(StoryRepository.byConstellation, onError: (_) => <String, List<StoryMeta>>{});
 
+  static const _background = Color(0xFF050A1A);
+  late ThemeData _appTheme;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _appTheme = Theme.of(context);
+    _paintTitleBar();
+  }
+
+  @override
+  void dispose() {
+    unawaited(applyTitleBarStyle(_appTheme));
+    super.dispose();
+  }
+
+  /// 이 화면은 테마와 상관없이 어두우므로 제목 표시줄도 같은 색으로 잇는다 (conventions/title-bar.md §1).
+  void _paintTitleBar() => unawaited(applyTitleBarStyle(AppTheme.dark(), background: _background));
+
+  /// 이야기 화면은 앱 테마로 그리므로 열려 있는 동안 제목 표시줄도 앱 테마로 둔다.
+  Future<void> _pushOverSky(Route<void> route) async {
+    final navigator = Navigator.of(context);
+    unawaited(applyTitleBarStyle(_appTheme));
+    await navigator.push(route);
+    if (mounted) _paintTitleBar();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final lang = Localizations.localeOf(context).languageCode;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.skyTitle)),
-      backgroundColor: const Color(0xFF050A1A),
+      backgroundColor: _background,
       body: FutureBuilder<SkyData>(
         future: _data,
         builder: (context, snapshot) {
@@ -97,7 +126,7 @@ class _SkyScreenState extends State<SkyScreen> {
               clock: widget.clock,
               autoRefresh: widget.autoRefresh,
               stories: stories.data ?? const {},
-              onOpenStory: (meta) => Navigator.of(context).push(
+              onOpenStory: (meta) => _pushOverSky(
                 MaterialPageRoute<void>(
                   builder: (_) => StoryScreen(
                     meta: meta,
